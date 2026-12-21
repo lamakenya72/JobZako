@@ -1,0 +1,7 @@
+Run on 2026-12-21T09:14:28+00:00
+OK   PSC Jobs portal: 5 adverts
+FAIL Public Service Commission: ReadTimeout: HTTPSConnectionPool(host='www.publicservice.go.ke', port=443): Read timed out. (read timeout=40)
+OK   Kisumu County Public Service Board: 23 adverts
+OK   Nakuru County Public Service Board: 37 adverts
+Jobs in app: 65
+FAIL NEA agency list: only 0 rows read, kept the last good list
