@@ -61,7 +61,7 @@ def find_date(text, near=r"clos|deadline|on or before|not later than|by"):
     spots = [m.end() for m in re.finditer(near, text, re.I)] or [0]
     for start in spots:
         chunk = text[start:start + 160]
-        m = re.search(r"(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9}),?\s+(20\d\d)", chunk)
+        m = re.search(r"(\d{1,2})(?:st|nd|rd|th)?[\s-]+([A-Za-z]{3,9}),?[\s-]+(20\d\d)", chunk)
         if m and m.group(2)[:3].lower() in MONTHS:
             try:
                 return dt.date(int(m.group(3)), MONTHS[m.group(2)[:3].lower()], int(m.group(1)))
@@ -125,8 +125,25 @@ def collect(source):
             continue
         if urlparse(href).netloc not in (host, "") and not urlparse(href).netloc.endswith(".go.ke"):
             continue  # only official links
-        if text.lower().strip(" .") in GENERIC or len(text) < 12:
-            continue
+        if text.lower().strip(" .") in GENERIC | {"details", "view details", "more details", "see details", "job details"}:
+            block = a
+            heading = None
+            for _ in range(5):
+                block = block.parent
+                if block is None:
+                    break
+                h = block.find(["h1", "h2", "h3", "h4", "h5", "strong"])
+                if h and h.get_text(strip=True):
+                    heading = clean_title(h.get_text(" "))
+                    break
+            if not heading:
+                continue
+            text = heading
+        if len(text) < 6 or (" " not in text and "-" in text):
+            continue  # too short, or a web address slug
+        years = [int(y) for y in re.findall(r"20\d\d", text + " " + href)]
+        if years and max(years) < TODAY.year - (1 if TODAY.month <= 2 else 0):
+            continue  # old advert
         if a.find_parent(["nav", "header", "footer"]) or any(MENU.search(" ".join(p.get("class", []) or []) + " " + (p.get("id") or "")) for p in list(a.parents)[:4] if getattr(p, "get", None)):
             continue  # skip website menus
         if text.lower() in titles:
