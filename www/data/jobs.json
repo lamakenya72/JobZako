@@ -1,4 +1,236 @@
 {
- "updated": "2026-12-21T09:18:39+00:00",
- "jobs": []
+ "updated": "2026-12-21T09:22:28+00:00",
+ "jobs": [
+  {
+   "id": "3b7656dd1f7e",
+   "type": "national",
+   "title": "Public Universities and Independent Offices Jobs",
+   "org": "PSC Jobs portal",
+   "county": null,
+   "url": "https://pscims.publicservice.go.ke/puio/",
+   "source": "psckjobs.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "a49991890eff",
+   "type": "national",
+   "title": "Public Service Emerging Leaders Fellowship Programme",
+   "org": "PSC Jobs portal",
+   "county": null,
+   "url": "https://psckjobs.go.ke/ELPEXT.aspx",
+   "source": "psckjobs.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "4ded8405dc57",
+   "type": "county",
+   "title": "current-jobs",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/current-jobs",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "14ef3c453e7b",
+   "type": "county",
+   "title": "ADVERT FOR DEPART. OF LAND, HOUSING, PHYSICAL PLANNING & URBAN DEVELOPMENT, CITY OF KISUMU AND KCPSB",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/advert-for-depart-of-land-housing-physical-planning-urban-development-city-of-kisumu-and-kcpsb/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "1de9637c76a6",
+   "type": "county",
+   "title": "JOB VACANCY FOR DIRECTORS COUNTY GOVERNMENT OF KISUMU",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/job-vacancy-for-directors-county-government-of-kisumu/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "21eab6087ac4",
+   "type": "county",
+   "title": "Job Vacancy Early Childhood Development Education Teacher II and Assistant Vocational and Technical Trainer III",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/job-vacancy-early-childhood-development-education-teacher-ii-and-assistant-vocational-and-technical-trainer-iii/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "45ab00d525fd",
+   "type": "county",
+   "title": "Job Vacancy Kisumu Public Service Board",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/job-vacancy-kisumu-public-service-board/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "de598df8ea51",
+   "type": "county",
+   "title": "INTERNAL JOB ADVERT",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/internal-job-advert/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "8af7d3899baa",
+   "type": "county",
+   "title": "Job Advert for ECDE and Vocational Trainers",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/job-advert-for-ecde-and-vocational-trainers/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "ff54322a28ba",
+   "type": "county",
+   "title": "Audit Executive Committee Job Advert",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/audit-executive-committee-job-advert/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "d53d7f41821e",
+   "type": "county",
+   "title": "External Job Advert June 2024",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/external-job-advert-june-2024/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "d375d7dbc05e",
+   "type": "county",
+   "title": "Job Advert for Committee Members",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/job-advert-for-committee-members/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "8f7536d6c389",
+   "type": "county",
+   "title": "Village Administrators Advert",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/village-administrators-advert/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "d09132418a64",
+   "type": "county",
+   "title": "INTERNAL ADVERT",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/internal-advert/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "50641477936c",
+   "type": "county",
+   "title": "Advert Dept Of Public Service,County Admin And Participatory Development",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/advert-dept-of-public-servicecounty-admin-and-particapatory-development/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "25182e80911d",
+   "type": "county",
+   "title": "City Job Advert and Job Description",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/city-job-advert-and-job-description/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "64ac12b826e2",
+   "type": "county",
+   "title": "Revenue Board Advert and JD",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/revenue-board-advert-and-jd/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "0cfe9204bf40",
+   "type": "county",
+   "title": "Agriculture Job Advert 2023 August",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/agriculture-job-advert-2023-august/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "389127ff2f87",
+   "type": "county",
+   "title": "Health Job Advert 2023 May",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/health-job-advert-2023-may/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "0fb80436f216",
+   "type": "county",
+   "title": "Advert PSB January 2023 Vacancies",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/advert-psb-january-2023-vacancies/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "72cbcda188be",
+   "type": "county",
+   "title": "Advert Chief Officers and Directors",
+   "org": "Kisumu County Public Service Board",
+   "county": "Kisumu",
+   "url": "https://cpsb.kisumu.go.ke/index.php/download/advert-chief-officers-and-directors/",
+   "source": "cpsb.kisumu.go.ke",
+   "closes": null,
+   "posted": "2026-12-21"
+  }
+ ]
 }
