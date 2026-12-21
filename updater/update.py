@@ -30,7 +30,7 @@ TODAY = dt.date.today()
 KEEP_CLOSED_DAYS = 30          # closed jobs stay this long, then drop off
 KEEP_UNDATED_DAYS = 45         # jobs with no closing date drop off after this
 JOB_WORDS = re.compile(r"vacanc|advert|recruit|job|position|career|post of|opening|nafasi|kazi|officer|assistant|driver|clerk|nurse|teacher|manager|engineer|technician|director|secretary|accountant|intern|attendant|analyst|lecturer|tutor|\.pdf$", re.I)
-SKIP_WORDS = re.compile(r"shortlist|interview|result|tender|cancel|award|bid|minutes|newsletter|login|log in|register|sign in|skip to|staff mail|webmail|status of|privacy|terms|cookie|contact us|about us|faq|download form|application form|portal", re.I)
+SKIP_WORDS = re.compile(r"guiding steps|how to apply|committee$|shortlist|interview|result|tender|cancel|award|bid|minutes|newsletter|login|log in|register|sign in|skip to|staff mail|webmail|status of|privacy|terms|cookie|contact us|about us|faq|download form|application form|portal", re.I)
 MENU = re.compile(r"(^|[\s_-])(menu|navbar|nav|navigation|breadcrumbs?|topbar|top-bar)([\s_-]|$)", re.I)
 GENERIC = {"jobs", "careers", "vacancies", "current vacancies", "job vacancies", "job vacancy", "advertised jobs", "current jobs", "read more", "more", "apply", "apply now", "view", "download", "click here", "internship opportunities", "opportunities", "recruitment"}
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
@@ -125,7 +125,10 @@ def collect(source):
             continue
         if urlparse(href).netloc not in (host, "") and not urlparse(href).netloc.endswith(".go.ke"):
             continue  # only official links
-        if text.lower().strip(" .") in GENERIC | {"details", "view details", "more details", "see details", "job details"}:
+        ctx_block = None
+        if text.lower().strip(" .") in GENERIC:
+            continue
+        if text.lower().strip(" .") in {"details", "view details", "more details", "see details", "job details", "view job", "read more"}:
             block = a
             heading = None
             for _ in range(5):
@@ -135,8 +138,9 @@ def collect(source):
                 h = block.find(["h1", "h2", "h3", "h4", "h5", "strong"])
                 if h and h.get_text(strip=True):
                     heading = clean_title(h.get_text(" "))
+                    ctx_block = block
                     break
-            if not heading:
+            if not heading or re.match(r"welcome|home|about", heading, re.I):
                 continue
             text = heading
         if len(text) < 6 or (" " not in text and "-" in text):
@@ -150,7 +154,7 @@ def collect(source):
             continue
         titles.add(text.lower())
         seen.add(href)
-        context = a.find_parent(["tr", "li", "article", "div"])
+        context = ctx_block or a.find_parent(["tr", "li", "article", "div"])
         ctx_text = context.get_text(" ") if context else text
         closes = find_date(ctx_text)
         if not closes and href.lower().endswith(".pdf"):
