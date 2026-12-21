@@ -31,7 +31,7 @@ KEEP_CLOSED_DAYS = 30          # closed jobs stay this long, then drop off
 KEEP_UNDATED_DAYS = 45         # jobs with no closing date drop off after this
 JOB_WORDS = re.compile(r"vacanc|advert|recruit|job|position|career|post of|opening|nafasi|kazi|officer|assistant|driver|clerk|nurse|teacher|manager|engineer|technician|director|secretary|accountant|intern|attendant|analyst|lecturer|tutor|\.pdf$", re.I)
 SKIP_WORDS = re.compile(r"shortlist|interview|result|tender|cancel|award|bid|minutes|newsletter|login|log in|register|sign in|skip to|staff mail|webmail|status of|privacy|terms|cookie|contact us|about us|faq|download form|application form|portal", re.I)
-MENU = re.compile(r"menu|nav|header|footer|breadcrumb|sidebar|widget", re.I)
+MENU = re.compile(r"(^|[\s_-])(menu|navbar|nav|navigation|breadcrumbs?|topbar|top-bar)([\s_-]|$)", re.I)
 GENERIC = {"jobs", "careers", "vacancies", "current vacancies", "job vacancies", "job vacancy", "advertised jobs", "current jobs", "read more", "more", "apply", "apply now", "view", "download", "click here", "internship opportunities", "opportunities", "recruitment"}
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 report = []
@@ -127,7 +127,7 @@ def collect(source):
             continue  # only official links
         if text.lower().strip(" .") in GENERIC or len(text) < 12:
             continue
-        if a.find_parent(["nav", "header", "footer"]) or any(MENU.search(" ".join(p.get("class", [])) + " " + (p.get("id") or "")) for p in a.parents if getattr(p, "get", None)):
+        if a.find_parent(["nav", "header", "footer"]) or any(MENU.search(" ".join(p.get("class", []) or []) + " " + (p.get("id") or "")) for p in list(a.parents)[:4] if getattr(p, "get", None)):
             continue  # skip website menus
         if text.lower() in titles:
             continue
@@ -212,6 +212,8 @@ def main():
     for s in cfg["sources"]:
         try:
             found = collect(s)
+            if not found and any(j.get("org") == s["name"] for j in old_jobs):
+                raise RuntimeError("0 adverts today but some yesterday, kept yesterday's")
             ok_sources.add(s["name"])
             for j in found:
                 prev = old_by_id.get(j["id"])
