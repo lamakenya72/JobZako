@@ -1,0 +1,23 @@
+{
+ "updated": "2026-12-20T03:00:00+00:00",
+ "alerts": [
+  {
+   "title": "Fake appointment letters for permanent government jobs",
+   "org": "Public Service Commission",
+   "date": "2026-11-03",
+   "url": "https://www.kenyans.co.ke/news/129112-psc-disowns-letters-approving-permanent-government-jobs-three-departments"
+  },
+  {
+   "title": "Fake KRA job letter asking for KSh 4,500",
+   "org": "Kenya Revenue Authority",
+   "date": "2026-09-18",
+   "url": "https://k24.digital/news/kra-warns-kenyans-over-fake-recruitment-advertisements/amp"
+  },
+  {
+   "title": "Fake poster for 24,000 teacher interns",
+   "org": "Teachers Service Commission",
+   "date": "2026-07-01",
+   "url": "https://www.kenyans.co.ke/news/125127-tsc-warns-kenyans-over-fake-advert-24000-jss-teacher-internship-vacancies"
+  }
+ ]
+}

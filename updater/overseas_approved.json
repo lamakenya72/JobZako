@@ -1,0 +1,20 @@
+{
+  "_help": "Add overseas jobs here after you have checked them. agency must be the agency's exact name as it appears in the Agencies tab (or its licence number). Dates are YYYY-MM-DD. Delete the example below before you go live.",
+  "jobs": [
+    {
+      "title": "EXAMPLE - delete me",
+      "org": "Employer name",
+      "country": "UAE",
+      "agency": "LICENCE-NUMBER",
+      "pay": 2800,
+      "currency": "AED",
+      "months": 24,
+      "housing": true,
+      "costs": "Passport and medical test",
+      "needs": "What the worker needs",
+      "posted": "2026-12-21",
+      "closes": "2027-01-15",
+      "url": ""
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2346e8">
+<title>Job Zako</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="welcome" class="welcome" hidden>
+  <div class="hero">
+    <svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="390" height="300" fill="#2346e8"/>
+      <circle cx="330" cy="40" r="150" fill="#3b5cf0"/>
+      <circle cx="300" cy="100" r="36" fill="#ff5a47"/>
+      <path d="M0 260V230h22v-30h22v30h16v-60h26v60h14v-90l8-14 8 14v90h16v-44h36v44h14V110l14-12 14 12v120h16v-70h32v70h16v-38h26v38h18v-86h26v86h18v-24h28v60H0z" fill="#1a36c4"/>
+      <path d="M0 260q195-30 390 0v40H0z" fill="#17309f"/>
+      <path d="M30 200Q140 80 250 70" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/>
+      <g transform="translate(262 68) rotate(-18)"><path d="M-34 0q0-6 10-6h48q16 2 20 6-4 4-20 6h-48q-10 0-10-6z" fill="#fff"/><path d="M-2-4-20-38h10L18-4z" fill="#dfe6ff"/><path d="M-2 4-20 38h10L18 4z" fill="#c4d0fb"/><path d="M-26-4-38-20h7l14 16z" fill="#ff5a47"/></g>
+    </svg>
+  </div>
+  <div class="wbody">
+    <div class="brand">Job Zako<i></i></div>
+    <h1 data-t="w_h">Find your next job, at home or abroad</h1>
+    <p class="mute" data-t="w_p">Government, county and overseas jobs in one place. Always free for jobseekers. Built in Kenya, for Kenyans.</p>
+    <div class="row"><button class="pill" data-a="lang" data-v="0">English</button><button class="pill" data-a="lang" data-v="1">Kiswahili</button></div>
+    <label class="check"><input type="checkbox" id="agree"><span><span data-t="agree"></span> <a href="#" data-a="terms" data-t="read"></a></span></label>
+    <button class="go big" id="start" data-a="start" disabled data-t="start"></button>
+  </div>
+</section>
+
+<section id="app" class="app" hidden>
+  <header id="hd"></header>
+  <main id="main"></main>
+  <nav id="nav"></nav>
+</section>
+
+<dialog id="sheet"><div id="sh"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

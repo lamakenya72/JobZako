@@ -1,0 +1,6 @@
+{
+  "appId": "ke.jobzako.app",
+  "appName": "Job Zako",
+  "webDir": "www",
+  "android": { "backgroundColor": "#2346e8" }
+}

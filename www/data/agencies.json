@@ -1,0 +1,36 @@
+{
+ "updated": "2026-12-20T03:00:00+00:00",
+ "sample": true,
+ "agencies": [
+  {
+   "id": "SAMPLE-001",
+   "name": "Mfano Manpower Ltd (sample)",
+   "licence": "SAMPLE-001",
+   "status": "valid",
+   "expires": "2027-03-21",
+   "office": "Nairobi",
+   "countries": "UAE, Saudi Arabia",
+   "website": "example.com",
+   "email": "info@example.com",
+   "phone": "0700000000"
+  },
+  {
+   "id": "SAMPLE-002",
+   "name": "Mfano Careers Ltd (sample)",
+   "licence": "SAMPLE-002",
+   "status": "valid",
+   "expires": "2027-07-09",
+   "office": "Mombasa",
+   "countries": "Qatar, UAE"
+  },
+  {
+   "id": "SAMPLE-003",
+   "name": "Mfano Overseas (sample)",
+   "licence": "SAMPLE-003",
+   "status": "expired",
+   "expires": "2026-12-01",
+   "office": "Nairobi",
+   "countries": "UAE"
+  }
+ ]
+}
