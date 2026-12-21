@@ -1,7 +1,7 @@
-Run on 2026-12-21T09:27:16+00:00
-OK   PSC Jobs portal: 3 adverts
+Run on 2026-12-21T09:30:19+00:00
+OK   PSC Jobs portal: 2 adverts
 FAIL Public Service Commission: HTTPError: 500 Server Error: Internal Server Error for url: https://www.publicservice.go.ke/
-OK   Kisumu County Public Service Board: 17 adverts
-OK   Nakuru County Public Service Board: 33 adverts
-Jobs in app: 53
+OK   Kisumu County Public Service Board: 14 adverts
+OK   Nakuru County Public Service Board: 32 adverts
+Jobs in app: 48
 FAIL NEA agency list: only 0 rows read, kept the last good list

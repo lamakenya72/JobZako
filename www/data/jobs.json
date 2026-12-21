@@ -1,17 +1,6 @@
 {
- "updated": "2026-12-21T09:27:16+00:00",
+ "updated": "2026-12-21T09:30:19+00:00",
  "jobs": [
-  {
-   "id": "53656d8dc8d1",
-   "type": "national",
-   "title": "Quick Guiding Steps",
-   "org": "PSC Jobs portal",
-   "county": null,
-   "url": "https://psckjobs.go.ke/ActiveAdvertsInternsInternshipExt.aspx",
-   "source": "psckjobs.go.ke",
-   "closes": null,
-   "posted": "2026-12-21"
-  },
   {
    "id": "3b7656dd1f7e",
    "type": "national",
@@ -35,34 +24,12 @@
    "posted": "2026-12-21"
   },
   {
-   "id": "e82df1d6b051",
-   "type": "county",
-   "title": "Advertised Jobs",
-   "org": "Kisumu County Public Service Board",
-   "county": "Kisumu",
-   "url": "https://cpsb.kisumu.go.ke/index.php/current-jobs#1713767653303-d1bd83f6-02e7",
-   "source": "cpsb.kisumu.go.ke",
-   "closes": null,
-   "posted": "2026-12-21"
-  },
-  {
    "id": "14ef3c453e7b",
    "type": "county",
    "title": "ADVERT FOR DEPART. OF LAND, HOUSING, PHYSICAL PLANNING & URBAN DEVELOPMENT, CITY OF KISUMU AND KCPSB",
    "org": "Kisumu County Public Service Board",
    "county": "Kisumu",
    "url": "https://cpsb.kisumu.go.ke/index.php/download/advert-for-depart-of-land-housing-physical-planning-urban-development-city-of-kisumu-and-kcpsb/",
-   "source": "cpsb.kisumu.go.ke",
-   "closes": null,
-   "posted": "2026-12-21"
-  },
-  {
-   "id": "798ee289740c",
-   "type": "county",
-   "title": "Job Vacancy",
-   "org": "Kisumu County Public Service Board",
-   "county": "Kisumu",
-   "url": "https://cpsb.kisumu.go.ke/index.php/download/job-vacancy/",
    "source": "cpsb.kisumu.go.ke",
    "closes": null,
    "posted": "2026-12-21"
@@ -200,17 +167,6 @@
    "posted": "2026-12-21"
   },
   {
-   "id": "4ded8405dc57",
-   "type": "county",
-   "title": "Town Management Committee",
-   "org": "Kisumu County Public Service Board",
-   "county": "Kisumu",
-   "url": "https://cpsb.kisumu.go.ke/index.php/current-jobs",
-   "source": "cpsb.kisumu.go.ke",
-   "closes": null,
-   "posted": "2026-12-21"
-  },
-  {
    "id": "72cbcda188be",
    "type": "county",
    "title": "Advert Chief Officers and Directors",
@@ -222,17 +178,6 @@
    "posted": "2026-12-21"
   },
   {
-   "id": "63ad5b73d050",
-   "type": "county",
-   "title": "Welcome to Nakuru County Public Service Board",
-   "org": "Nakuru County Public Service Board",
-   "county": "Nakuru",
-   "url": "https://recruitment.nakuru.go.ke/careers/about-us",
-   "source": "recruitment.nakuru.go.ke",
-   "closes": null,
-   "posted": "2026-12-21"
-  },
-  {
    "id": "398d8be9fd74",
    "type": "county",
    "title": "CULTURAL OFFICER II",
@@ -240,7 +185,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/cultural-officer-ii-222026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -251,7 +196,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/assistant-water-engineer-ii-water-and-sewerage-232026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -262,7 +207,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/inspector-water-and-sewerage-232026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -273,7 +218,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/medical-officer-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -284,7 +229,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/pharmacist-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -295,7 +240,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/nursing-officer-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -306,7 +251,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/radiographer-i-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -317,7 +262,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/public-health-officer-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -328,7 +273,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/nutrition-and-dietetics-officer-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -339,7 +284,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/assistant-physiotherapist-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -350,7 +295,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/assistant-health-records-and-information-officer-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -361,7 +306,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/medical-laboratory-technologist-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -372,7 +317,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/assistant-public-health-officer-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -383,7 +328,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/community-oral-health-officer-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -394,7 +339,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/assistant-occupational-therapist-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -405,7 +350,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/radiographer-sonographer-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -416,7 +361,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/dental-technologist-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -427,7 +372,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/medical-engineering-technologist-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -438,7 +383,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/orthopedic-technologist-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -449,7 +394,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/pharmaceutical-technologist-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -460,7 +405,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/medical-social-worker-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -471,7 +416,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/enrolled-nurse-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -482,7 +427,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/health-records-and-information-assistant-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -493,7 +438,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/community-health-assistant-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -504,7 +449,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/public-health-assistant-iii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -515,7 +460,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/orthopaedic-trauma-technician-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -526,7 +471,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/clerical-officer-ii-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -537,7 +482,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/mortuary-attendant-212026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2026-12-24",
    "posted": "2026-12-21"
   },
   {
@@ -548,7 +493,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/principal-supply-chain-management-officer-222026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2027-01-07",
    "posted": "2026-12-21"
   },
   {
@@ -559,7 +504,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/senior-economist-222026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2027-01-07",
    "posted": "2026-12-21"
   },
   {
@@ -570,7 +515,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/principal-finance-officer-222026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2027-01-07",
    "posted": "2026-12-21"
   },
   {
@@ -581,7 +526,7 @@
    "county": "Nakuru",
    "url": "https://recruitment.nakuru.go.ke/jobs/principal-accountant-222026",
    "source": "recruitment.nakuru.go.ke",
-   "closes": null,
+   "closes": "2027-01-07",
    "posted": "2026-12-21"
   }
  ]
