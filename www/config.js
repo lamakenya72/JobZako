@@ -6,10 +6,10 @@ window.JOBZAKO = {
   // Your WhatsApp number in international form, e.g. 254712345678.
   // Worker profiles, job adverts and contact requests are sent here for you to check.
   // Leave empty to receive them by email instead.
-  WHATSAPP: "",
+  WHATSAPP: "254799848552",
   // Support email and phone shown in the app.
   SUPPORT_EMAIL: "support@jobzako.co.ke",
-  SUPPORT_PHONE: "07XX XXX XXX",
+  SUPPORT_PHONE: "0799 848 552",
   // M-Pesa Till for donations. Leave empty to hide the Support button.
   MPESA_TILL: "",
   MPESA_NAME: "Job Zako"
