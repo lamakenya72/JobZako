@@ -3,7 +3,7 @@
 Runs once a day on GitHub. It:
 1. visits each official job page in sources.json and collects job adverts,
 2. copies the NEA list of licensed agencies,
-3. adds overseas jobs you approved in overseas_approved.json,
+3. adds jobs and worker profiles you approved by hand,
 4. writes www/data/jobs.json and www/data/agencies.json for the app.
 
 If a source fails, its jobs from the last good run are kept, so one broken
@@ -246,14 +246,14 @@ def main():
 
     # Keep jobs from sources that failed today, so the app never empties.
     for j in old_jobs:
-        if j.get("type") != "overseas" and j["org"] not in ok_sources and j["id"] not in jobs:
+        if j.get("type") in ("national", "county", "state") and j["org"] not in ok_sources and j["id"] not in jobs:
             jobs[j["id"]] = j
 
-    # Overseas jobs you approved by hand (from licensed agencies).
-    for j in read_json(HERE / "overseas_approved.json", {"jobs": []}).get("jobs", []):
+    # Jobs you approved by hand: overseas (licensed agencies) and private/NGO.
+    for j in read_json(HERE / "approved_jobs.json", {"jobs": []}).get("jobs", []):
         if str(j.get("title", "")).upper().startswith("EXAMPLE"):
             continue
-        j = dict(j, type="overseas")
+        j = dict(j, type=j.get("type") or "overseas")
         j.setdefault("id", hashlib.sha1((j.get("title", "") + j.get("agency", "") + j.get("posted", "")).encode()).hexdigest()[:12])
         j.setdefault("posted", TODAY.isoformat())
         jobs[j["id"]] = j
@@ -278,6 +278,10 @@ def main():
             log(f"FAIL NEA agency list: only {len(ag)} rows read, kept the last good list")
     except Exception as e:
         log(f"FAIL NEA agency list: {e.__class__.__name__}: {str(e)[:120]}")
+
+    wk = read_json(HERE / "workers_approved.json", {"workers": []}).get("workers", [])
+    (DATA / "workers.json").write_text(json.dumps({"updated": now, "workers": wk}, ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"Worker profiles: {len(wk)}")
 
     (HERE / "last_run.txt").write_text(f"Run on {now}\n" + "\n".join(report) + "\n", encoding="utf-8")
     if not ok_sources:

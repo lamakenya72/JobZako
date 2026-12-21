@@ -1,0 +1,58 @@
+{
+ "sample": true,
+ "updated": null,
+ "workers": [
+  {
+   "id": "W001",
+   "name": "James",
+   "profession": "Heavy truck driver",
+   "years": 8,
+   "county": "Mombasa",
+   "learned": [
+    "On the job"
+   ],
+   "certs": "Class CE licence",
+   "skills": "Long-distance driving, basic repairs, cargo handling",
+   "languages": "English, Swahili",
+   "wants": "Kenya or abroad",
+   "passport": "Yes",
+   "available": "Now",
+   "about": "I have driven trucks between Mombasa and Kampala for 8 years. Careful and punctual."
+  },
+  {
+   "id": "W002",
+   "name": "Mutua",
+   "profession": "Mason",
+   "years": 6,
+   "county": "Machakos",
+   "learned": [
+    "On the job",
+    "Apprenticeship"
+   ],
+   "certs": "",
+   "skills": "Block work, plastering, tiling",
+   "languages": "Swahili, Kamba",
+   "wants": "Kenya",
+   "passport": "No",
+   "available": "Now",
+   "about": "I build houses and shops and can lead a small team."
+  },
+  {
+   "id": "W003",
+   "name": "Achieng",
+   "profession": "Caregiver",
+   "years": 4,
+   "county": "Kisumu",
+   "learned": [
+    "Training course"
+   ],
+   "certs": "Caregiving certificate",
+   "skills": "Elderly care, cooking, first aid",
+   "languages": "English, Swahili, Dholuo",
+   "wants": "Abroad",
+   "passport": "Yes",
+   "available": "In 1 month",
+   "about": "Patient and caring. I looked after elderly people in a home for 4 years."
+  }
+ ]
+}

@@ -35,7 +35,7 @@ Every time you change the app files, GitHub builds a new APK by itself.
 This test version is for you and your testers. For the Play Store we will build a signed version later ($25 Google account).
 
 ## 8. Day-to-day
-- **Add an overseas job you have checked:** edit `updater/overseas_approved.json` on github.com. Copy the example block, fill it in, commit. It appears in the app after the next morning update, or straight away if you run the update by hand.
+- **Add an overseas job you have checked:** edit `updater/approved_jobs.json` on github.com. Copy the example block, fill it in, commit. It appears in the app after the next morning update, or straight away if you run the update by hand.
 - **Add a county or other official site:** edit `updater/sources.json` and add a block with its jobs page.
 - **Change words or colours:** ask me, then upload the changed files with GitHub Desktop (**Commit**, then **Push**).
 
