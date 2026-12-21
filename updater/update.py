@@ -30,7 +30,9 @@ TODAY = dt.date.today()
 KEEP_CLOSED_DAYS = 30          # closed jobs stay this long, then drop off
 KEEP_UNDATED_DAYS = 45         # jobs with no closing date drop off after this
 JOB_WORDS = re.compile(r"vacanc|advert|recruit|job|position|career|post of|opening|nafasi|kazi|officer|assistant|driver|clerk|nurse|teacher|manager|engineer|technician|director|secretary|accountant|intern|attendant|analyst|lecturer|tutor|\.pdf$", re.I)
-SKIP_WORDS = re.compile(r"shortlist|interview|result|tender|cancel|award|bid|minutes|newsletter|login|register|sign in", re.I)
+SKIP_WORDS = re.compile(r"shortlist|interview|result|tender|cancel|award|bid|minutes|newsletter|login|log in|register|sign in|skip to|staff mail|webmail|status of|privacy|terms|cookie|contact us|about us|faq|download form|application form|portal", re.I)
+MENU = re.compile(r"menu|nav|header|footer|breadcrumb|sidebar|widget", re.I)
+GENERIC = {"jobs", "careers", "vacancies", "current vacancies", "job vacancies", "job vacancy", "advertised jobs", "current jobs", "read more", "more", "apply", "apply now", "view", "download", "click here", "internship opportunities", "opportunities", "recruitment"}
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 report = []
 
@@ -112,7 +114,7 @@ def collect(source):
     page = get(source["url"])
     soup = BeautifulSoup(page.text, "html.parser")
     host = urlparse(source["url"]).netloc
-    jobs, seen = [], set()
+    jobs, seen, titles = [], set(), set()
     for a in soup.find_all("a", href=True):
         href = urljoin(source["url"], a["href"])
         text = clean_title(a.get_text(" ") or a.get("title") or Path(urlparse(href).path).name)
@@ -123,8 +125,13 @@ def collect(source):
             continue
         if urlparse(href).netloc not in (host, "") and not urlparse(href).netloc.endswith(".go.ke"):
             continue  # only official links
-        if text.lower() in {"jobs", "careers", "vacancies", "current vacancies", "job vacancies", "read more", "more", "apply"}:
+        if text.lower().strip(" .") in GENERIC or len(text) < 12:
             continue
+        if a.find_parent(["nav", "header", "footer"]) or any(MENU.search(" ".join(p.get("class", [])) + " " + (p.get("id") or "")) for p in a.parents if getattr(p, "get", None)):
+            continue  # skip website menus
+        if text.lower() in titles:
+            continue
+        titles.add(text.lower())
         seen.add(href)
         context = a.find_parent(["tr", "li", "article", "div"])
         ctx_text = context.get_text(" ") if context else text
