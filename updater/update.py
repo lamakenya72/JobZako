@@ -194,7 +194,7 @@ def _pick(d, pat, skip=None):
 
 
 def _agency_from(d):
-    name = _pick(d, r"agency.?name|company.?name|business.?name|^name$|organi[sz]ation|^title$", r"user|first|last|contact|county|country")
+    name = _pick(d, r"inst.?name|agency.?name|company.?name|business.?name|^name$|organi[sz]ation|^title$", r"user|first|last|contact|county|country")
     if not name or len(name) < 4:
         return None
     exp = _pick(d, r"expir|valid.?(to|until|till)|end.?date")
@@ -234,8 +234,8 @@ def nea_agencies(url):
             lists = []
             _dict_lists(data, lists)
             log.append(f"{resp.status} {resp.url} lists={[len(x) for x in lists]} keys={list(lists[0][0].keys())[:25] if lists else ''}")
-            for lst in lists:
-                feeds.append(lst)
+            if "neaims.go.ke" in resp.url and "agenc" in resp.url.lower():
+                feeds.extend(lists)
         except Exception:
             pass
 
@@ -267,6 +267,9 @@ def nea_agencies(url):
             text = ""
         b.close()
     (dbg / "nea_info.txt").write_text(f"url: {url}\nfeeds: {len(feeds)}\n" + "\n".join(log[:80]) + "\n\nPAGE TEXT:\n" + text[:6000])
+    stats = sorted({str(_pick(d, r"status") or "") for lst in feeds for d in lst})
+    with open(dbg / "nea_info.txt", "a") as f:
+        f.write("\n\nSTATUS VALUES: " + ", ".join(stats) + "\nSAMPLE: " + (json.dumps(feeds[0][:3], ensure_ascii=False) if feeds else ""))
     agencies, seen = [], set()
     for lst in feeds:
         for d in lst:
