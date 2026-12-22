@@ -1,4 +1,121 @@
-url: https://neaims.go.ke/EmploymentAgencyList.aspx
-title: NEAIMS
-tables: 0
-rows: 0
+url: https://neaims.go.ke/#/home/agencies-info
+feeds: 3
+200 https://translate-pa.googleapis.com/v1/supportedLanguages?client=te&display_language=en-US&key=AIzaSyBWDj0QJvVIx8XOhRegXX5_SrRWxhT5Hs4 lists=[249, 249] keys=['language', 'name']
+200 https://api.neaims.go.ke/api/v1/notices/public lists=[] keys=
+200 https://api.neaims.go.ke/api/v1/agencies/public/list lists=[432] keys=['instId', 'instCode', 'instName', 'instStatus', 'instEmail', 'instWorkTel', 'instExpiryDate', 'instIcon', 'instRegNo', 'instLicenseType']
+
+PAGE TEXT:
+X
+About Us
+Job seekers
+Employers
+Recruitment Agencies
+Partners
+Log in
+Sign up
+EN
+Safety is our No. 1 priority.
+Ensure the Employment Agency you are interested in is trustworthy before you apply.
+Verify Employment Agency
+Verified Employment Agencies have been screened by all relevant authorities
+Registered
+Invalid Licenses
+432 results
+Agency Name	Reg Number	Type of Service	Email	Registration Status	Expiry Date
+
+Agency Name
+	
+Reg Number
+	
+Type of Service
+	
+Email
+	
+Registration Status
+	
+Expiry Date
+
+
+ABC (AFRICAN) BUSINESS COMMUNITY LIMITED
+	PVT-DLULXGQX	N/A	africanbusinesscommunityltd@gmail.com	
+Valid
+	20/09/2027
+
+ABDU-MWALIMU INVESTMENT LIMITED
+	PVT-5JUR28E	BOTH LOCAL & INTERNATIONAL LICENSE	abdumwalimuinvestment@yahoo.com/info@abdumwalimuin	
+Valid
+	29/12/2026
+
+ABSIN RECRUITMENT AGENCY LIMITED
+	PVT-6LUKJQGY	N/A	absinagencyltd2023@gmail.com	
+Valid
+	15/06/2027
+
+ACROSS AFRICA WORK PLACE OPTIONS LTD
+	PVT-JZU6Y9M	N/A	rose@across-africa-wpo.com	
+Valid
+	15/06/2027
+
+AFAQ AL-IKHTYEAR RECRUITMENT
+	284	BOTH LOCAL & INTERNATIONAL LICENSE	afaqalikhtyearrecruitment@gmail.com	
+Valid
+	13/10/2027
+
+AFRIK TOURS AND TRAVEL LIMITED
+	CPR/2010/29416	BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE	afriktoursntravel@gmail.com	
+Valid
+	18/06/2027
+
+AGBLESS RECRUITING AGENCY LIMITED
+	PVT-RXUJ6ED	N/A	agblessrecruitingltd@gmail.com	
+Valid
+	15/01/2027
+
+AGGIE CONSULTANCY COMPANY LIMITED
+	PVT-8LUZQVR	N/A	aggieconsultancy2019@gmail.com	
+Valid
+	29/10/2027
+1
+2
+3
+4
+5
+•••
+54
+PROPERTY OF G.O.K
+SITE MAP
+Home
+Local Jobs
+International Jobs
+Counselling
+Verify Agency
+The Hub
+USEFUL LINKS
+Ministry of Labour and Social Protection
+International Labour Organization
+International Organisation for Migration
+Kenya Labour Market Information System
+National Industrial Training Authority
+Federation of Kenya Employers
+Ministry of Foreign Affairs
+Huduma Kenya
+EACC Kenya
+Vision 2030
+Ajira Digital
+GET IN TOUCH
+Physical Address: National Employment Building,
+Off Mwiki Road, Kasarani, Nairobi
+Postal Address: P.O. Box 25780 - 00100, Nairobi,
+KENYA.
+Telephone: +254208610000
+Toll Free No: +254800222223
+Email: info@nea.go.ke: dg.nea@nea.go.ke
+Working Days/Hours: Mon - Fri/ 8:00 AM - 5:00 PM
+Other NEA Offices
+Follow our socials
+X
+Give Feedback
+Copyright 2024 All Rights Reserved
+Privacy
+Terms of Use
+Legal
