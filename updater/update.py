@@ -179,7 +179,19 @@ def nea_agencies(url):
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(user_agent=UA["User-Agent"])
-        pg.goto(url, wait_until="networkidle", timeout=120_000)
+        dbg = ROOT / "updater" / "debug"
+        dbg.mkdir(exist_ok=True)
+        try:
+            pg.goto(url, wait_until="networkidle", timeout=120_000)
+        except Exception as e:
+            (dbg / "nea_error.txt").write_text(repr(e))
+            raise
+        try:  # keep a copy of what NEA's page looks like, to fix this reader
+            (dbg / "nea.html").write_text(pg.content()[:400_000])
+            pg.screenshot(path=str(dbg / "nea.png"), full_page=False)
+            (dbg / "nea_info.txt").write_text(f"url: {pg.url}\ntitle: {pg.title()}\ntables: {pg.locator('table').count()}\nrows: {pg.locator('table tr').count()}\n")
+        except Exception as e:
+            (dbg / "nea_error.txt").write_text(repr(e))
         for _ in range(60):  # follow up to 60 pages of the table
             data = pg.evaluate("""() => [...document.querySelectorAll('table tr')].map(tr => ({
                 cells: [...tr.querySelectorAll('td')].map(td => td.innerText.trim()),
@@ -219,8 +231,54 @@ def nea_agencies(url):
             "email": email,
             "phone": phone,
             "service": next((c for c in cells if re.search(r"foreign|local", c, re.I)), None),
+            "website": next((c for c in cells if re.fullmatch(r"(https?://)?(www\.)?[a-z0-9\-]+(\.[a-z0-9\-]+)+(/\S*)?", c.strip(), re.I) and "@" not in c), None),
         })
     return agencies
+
+
+SOCIAL = {
+    "facebook": r"facebook\.com/(?!sharer|share|plugins|dialog|tr\b)[A-Za-z0-9_.\-/]+",
+    "instagram": r"instagram\.com/(?!p/|share)[A-Za-z0-9_.\-]+",
+    "tiktok": r"tiktok\.com/@[A-Za-z0-9_.\-]+",
+    "x": r"(?:twitter|x)\.com/(?!intent|share|home)[A-Za-z0-9_]+",
+    "linkedin": r"linkedin\.com/(?:company|in)/[A-Za-z0-9_\-%]+",
+    "youtube": r"youtube\.com/(?:@|channel/|c/|user/)[A-Za-z0-9_\-]+",
+    "whatsapp": r"(?:wa\.me|api\.whatsapp\.com/send)[^\s\"'<>]*",
+}
+
+
+def find_socials(website):
+    """Read an agency's own website and pick out the links to its social media pages."""
+    url = website if website.startswith("http") else "https://" + website
+    html = get(url).text
+    found = {}
+    for name, pat in SOCIAL.items():
+        m = re.search(r"https?://(?:www\.|m\.|web\.)?" + pat, html, re.I)
+        if m:
+            found[name] = m.group(0).rstrip("/\\\"'")
+    return found
+
+
+def add_socials(agencies, old_list):
+    """Keep last week's social links; refresh a few agencies each day so every site is checked about once a week."""
+    old = {a.get("id"): a for a in old_list}
+    todo = []
+    for a in agencies:
+        prev = old.get(a["id"], {})
+        a.setdefault("website", prev.get("website"))
+        a["socials"] = prev.get("socials", {})
+        a["socials_checked"] = prev.get("socials_checked")
+        if a.get("website") and (not a["socials_checked"] or (TODAY - dt.date.fromisoformat(a["socials_checked"])).days >= 7):
+            todo.append(a)
+    done = 0
+    for a in todo[:80]:
+        try:
+            a["socials"] = find_socials(a["website"])
+            done += 1
+        except Exception:
+            pass
+        a["socials_checked"] = TODAY.isoformat()
+    log(f"Agency websites checked for social links today: {done} of {len(todo)} due")
 
 
 def main():
@@ -271,7 +329,9 @@ def main():
 
     try:
         ag = nea_agencies(cfg["nea_agency_list"])
-        if len(ag) >= 20:  # a sensible list; otherwise keep yesterday's
+        if len(ag) >= 20:
+            old_ag = read_json(DATA / "agencies.json", {"agencies": []})
+            add_socials(ag, [] if old_ag.get("sample") else old_ag.get("agencies", []))  # a sensible list; otherwise keep yesterday's
             (DATA / "agencies.json").write_text(json.dumps({"updated": now, "agencies": ag}, ensure_ascii=False, indent=1), encoding="utf-8")
             log(f"OK   NEA agency list: {len(ag)} agencies")
         else:

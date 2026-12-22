@@ -12,7 +12,12 @@
    "countries": "UAE, Saudi Arabia",
    "website": "example.com",
    "email": "info@example.com",
-   "phone": "0700000000"
+   "phone": "0700000000",
+   "socials": {
+    "facebook": "https://www.facebook.com/example",
+    "tiktok": "https://www.tiktok.com/@example",
+    "linkedin": "https://www.linkedin.com/company/example"
+   }
   },
   {
    "id": "SAMPLE-002",
@@ -21,7 +26,10 @@
    "status": "valid",
    "expires": "2027-07-09",
    "office": "Mombasa",
-   "countries": "Qatar, UAE"
+   "countries": "Qatar, UAE",
+   "socials": {
+    "instagram": "https://instagram.com/example"
+   }
   },
   {
    "id": "SAMPLE-003",
