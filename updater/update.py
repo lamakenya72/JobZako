@@ -300,7 +300,7 @@ def nea_agencies(url):
 
 
 SOCIAL = {
-    "facebook": r"facebook\.com/(?!sharer|share|plugins|dialog|tr\b)[A-Za-z0-9_.\-/]+",
+    "facebook": r"facebook\.com/(?!sharer|share|plugins|dialog|tr\b|\d{4}/fbml)[A-Za-z0-9_.\-/]+",
     "instagram": r"instagram\.com/(?!p/|share)[A-Za-z0-9_.\-]+",
     "tiktok": r"tiktok\.com/@[A-Za-z0-9_.\-]+",
     "x": r"(?:twitter|x)\.com/(?!intent|share|home)[A-Za-z0-9_]+",
@@ -325,6 +325,8 @@ def find_socials(website):
 def add_socials(agencies, old_list):
     """Keep last week's social links; refresh a few agencies each day so every site is checked about once a week."""
     old = {a.get("id"): a for a in old_list}
+    for a in old_list:  # drop links that are not real pages
+        a["socials"] = {k: v for k, v in (a.get("socials") or {}).items() if not re.search(r"/\d{4}/fbml|/sharer|/plugins/", v)}
     todo = []
     for a in agencies:
         prev = old.get(a["id"], {})
