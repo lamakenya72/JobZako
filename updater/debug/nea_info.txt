@@ -1,8 +1,10 @@
 url: https://neaims.go.ke/#/home/agencies-info
-feeds: 1
+feeds: 3
 200 https://translate-pa.googleapis.com/v1/supportedLanguages?client=te&display_language=en-US&key=AIzaSyBWDj0QJvVIx8XOhRegXX5_SrRWxhT5Hs4 lists=[249, 249] keys=['language', 'name']
 200 https://api.neaims.go.ke/api/v1/notices/public lists=[] keys=
 200 https://api.neaims.go.ke/api/v1/agencies/public/list lists=[432] keys=['instId', 'instCode', 'instName', 'instStatus', 'instEmail', 'instWorkTel', 'instExpiryDate', 'instIcon', 'instRegNo', 'instLicenseType']
+200 https://api.neaims.go.ke/api/v1/agencies/public/list lists=[432] keys=['instId', 'instCode', 'instName', 'instStatus', 'instEmail', 'instWorkTel', 'instExpiryDate', 'instIcon', 'instRegNo', 'instLicenseType']
+200 https://api.neaims.go.ke/api/v1/agencies/public/list lists=[938] keys=['instId', 'instCode', 'instName', 'instStatus', 'instEmail', 'instWorkTel', 'instExpiryDate', 'instIcon', 'instRegNo', 'instLicenseType']
 
 PAGE TEXT:
 X
@@ -20,7 +22,7 @@ Verify Employment Agency
 Verified Employment Agencies have been screened by all relevant authorities
 Registered
 Invalid Licenses
-432 results
+938 results
 Agency Name	Reg Number	Type of Service	Email	Registration Status	Expiry Date
 
 Agency Name
@@ -36,52 +38,52 @@ Registration Status
 Expiry Date
 
 
-ABC (AFRICAN) BUSINESS COMMUNITY LIMITED
-	PVT-DLULXGQX	N/A	africanbusinesscommunityltd@gmail.com	
-Valid
-	20/09/2027
+ABAMWE INVESTMENTS LIMITED
+	PVT-AJU3DBX	BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE	abamweinvestmentsltd@gmail.com	
+License Expired
+	13/03/2025
 
-ABDU-MWALIMU INVESTMENT LIMITED
-	PVT-5JUR28E	BOTH LOCAL & INTERNATIONAL LICENSE	abdumwalimuinvestment@yahoo.com/info@abdumwalimuin	
-Valid
-	29/12/2026
+ABIGAEL CONSULTANCY LIMITED
+	PVT-9XUGKP89	BOTH LOCAL & INTERNATIONAL LICENSE	abigaelconsultancy.ke@gmail.com	
+License Expired
+	01/11/2024
 
-ABSIN RECRUITMENT AGENCY LIMITED
-	PVT-6LUKJQGY	N/A	absinagencyltd2023@gmail.com	
-Valid
-	15/06/2027
+ABN STAFFING LTD
+	PVT-XYUGKZM	BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE	info@abnstaffing.co.ke	
+License Expired
+	05/10/2024
 
-ACROSS AFRICA WORK PLACE OPTIONS LTD
-	PVT-JZU6Y9M	N/A	rose@across-africa-wpo.com	
-Valid
-	15/06/2027
+ABOUT AFRICA AGENCIES LIMITED
+	PVT-GYUVP63	BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE	aboutafricaagencieslimited@gmail.com	
+License Expired
+	06/12/2024
 
-AFAQ AL-IKHTYEAR RECRUITMENT
-	284	BOTH LOCAL & INTERNATIONAL LICENSE	afaqalikhtyearrecruitment@gmail.com	
-Valid
-	13/10/2027
+ABSOLUTE CONNECTION INTERNATIONAL (K) LIMITED LI
+	PVT-GYUQZE9X	BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE	absolutecinternational@gmail.com	
+License Expired
+	30/12/2024
 
-AFRIK TOURS AND TRAVEL LIMITED
-	CPR/2010/29416	BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE	afriktoursntravel@gmail.com	
-Valid
-	18/06/2027
+ABSOLUTE CONSULTANCY AND SUPPORT ACS SERVICES LTD
+	PVT-Y2U2GZR	LOCAL LICENSE RENEWAL	info@absoluteconsultancyservices.com	
+License Expired
+	13/03/2025
 
-AGBLESS RECRUITING AGENCY LIMITED
-	PVT-RXUJ6ED	N/A	agblessrecruitingltd@gmail.com	
-Valid
-	15/01/2027
+ABU AMINA CONSULTANCY LTD
+	PV-PJUY3PD721	BOTH LOCAL & INTERNATIONAL LICENSE	abuamina731@gmail.com	
+License Expired
+	17/04/2025
 
-AGGIE CONSULTANCY COMPANY LIMITED
-	PVT-8LUZQVR	N/A	aggieconsultancy2019@gmail.com	
-Valid
-	29/10/2027
+ABUDRIMY GROUP LIMITED
+	PVT-5JUJRG3	BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE	gracetienoomondi@gmail.com	
+License Expired
+	20/08/2024
 1
 2
 3
 4
 5
 •••
-54
+118
 PROPERTY OF G.O.K
 SITE MAP
 Home
@@ -120,5 +122,5 @@ Privacy
 Terms of Use
 Legal
 
-STATUS VALUES: LICENSE_PAID
+STATUS VALUES: LICENSE_DEREGISTERED, LICENSE_EXPIRED, LICENSE_PAID
 SAMPLE: [{"instId": "57a5b0e8-6415-4d80-a77e-d1872da608b8", "instCode": null, "instName": "ABC (AFRICAN) BUSINESS COMMUNITY LIMITED", "instStatus": "LICENSE_PAID", "instEmail": "africanbusinesscommunityltd@gmail.com", "instWorkTel": null, "instExpiryDate": "2027-09-20", "instIcon": null, "instRegNo": "PVT-DLULXGQX", "instLicenseType": null}, {"instId": "9b8d9aaa-3883-47ad-85e0-c07dd6e5d67e", "instCode": null, "instName": "ABDU-MWALIMU INVESTMENT LIMITED", "instStatus": "LICENSE_PAID", "instEmail": "abdumwalimuinvestment@yahoo.com/info@abdumwalimuin", "instWorkTel": null, "instExpiryDate": "2026-12-29", "instIcon": null, "instRegNo": "PVT-5JUR28E", "instLicenseType": "BOTH LOCAL & INTERNATIONAL LICENSE"}, {"instId": "b9fdaa60-1048-4f74-9803-458d19ae72c3", "instCode": null, "instName": "ABSIN RECRUITMENT AGENCY LIMITED", "instStatus": "LICENSE_PAID", "instEmail": "absinagencyltd2023@gmail.com", "instWorkTel": null, "instExpiryDate": "2027-06-15", "instIcon": null, "instRegNo": "PVT-6LUKJQGY", "instLicenseType": null}]
