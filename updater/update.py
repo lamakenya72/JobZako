@@ -235,7 +235,7 @@ def nea_agencies(url):
             _dict_lists(data, lists)
             log.append(f"{resp.status} {resp.url} lists={[len(x) for x in lists]} keys={list(lists[0][0].keys())[:25] if lists else ''}")
             if "neaims.go.ke" in resp.url and "agenc" in resp.url.lower():
-                feeds.extend(lists)
+                feeds.extend((resp.url, x) for x in lists)
         except Exception:
             pass
 
@@ -259,6 +259,14 @@ def nea_agencies(url):
                     break
                 if len(feeds) == before:
                     break
+            try:  # NEA's second tab lists agencies whose licence is not valid
+                tab = pg.get_by_text(re.compile(r"invalid licen", re.I)).first
+                if tab.count():
+                    tab.click(timeout=8000)
+                    pg.wait_for_load_state("networkidle", timeout=30_000)
+                    pg.wait_for_timeout(3000)
+            except Exception as e:
+                log.append(f"invalid tab: {e!r}"[:200])
             pg.screenshot(path=str(dbg / "nea.png"))
             (dbg / "nea.html").write_text(pg.content()[:400_000])
             text = pg.inner_text("body")
@@ -267,16 +275,27 @@ def nea_agencies(url):
             text = ""
         b.close()
     (dbg / "nea_info.txt").write_text(f"url: {url}\nfeeds: {len(feeds)}\n" + "\n".join(log[:80]) + "\n\nPAGE TEXT:\n" + text[:6000])
-    stats = sorted({str(_pick(d, r"status") or "") for lst in feeds for d in lst})
+    stats = sorted({str(_pick(d, r"status") or "") for _, lst in feeds for d in lst})
     with open(dbg / "nea_info.txt", "a") as f:
-        f.write("\n\nSTATUS VALUES: " + ", ".join(stats) + "\nSAMPLE: " + (json.dumps(feeds[0][:3], ensure_ascii=False) if feeds else ""))
-    agencies, seen = [], set()
-    for lst in feeds:
+        f.write("\n\nSTATUS VALUES: " + ", ".join(stats) + "\nSAMPLE: " + (json.dumps(feeds[0][1][:3], ensure_ascii=False) if feeds else ""))
+    free = {"gmail.com", "yahoo.com", "yahoo.co.uk", "outlook.com", "hotmail.com", "ymail.com", "icloud.com", "live.com", "aol.com", "mail.com", "protonmail.com"}
+    agencies, seen = [], {}
+    for src, lst in sorted(feeds, key=lambda f: "invalid" in f[0].lower()):  # registered list first
         for d in lst:
             ag = _agency_from(d)
-            if ag and ag["name"].lower() not in seen:
-                seen.add(ag["name"].lower())
-                agencies.append(ag)
+            if not ag:
+                continue
+            if re.search(r"invalid|expired|revoked", src, re.I) or re.search(r"invalid|revok|suspend|expired", str(_pick(d, r"status") or ""), re.I):
+                ag["status"] = "expired"
+            if not ag["website"] and ag["email"] and "@" in ag["email"]:
+                dom = ag["email"].split("@")[-1].split("/")[0].strip().lower()
+                if dom not in free and "." in dom:
+                    ag["website"] = dom
+            k = ag["name"].lower()
+            if k in seen:
+                continue
+            seen[k] = 1
+            agencies.append(ag)
     return agencies
 
 
