@@ -172,67 +172,108 @@ def collect(source):
     return jobs
 
 
+def _dict_lists(o, out):
+    """Find every list of records inside a JSON reply."""
+    if isinstance(o, list):
+        if o and all(isinstance(x, dict) for x in o[:5]):
+            out.append(o)
+        for x in o[:50]:
+            _dict_lists(x, out)
+    elif isinstance(o, dict):
+        for v in o.values():
+            _dict_lists(v, out)
+
+
+def _pick(d, pat, skip=None):
+    for k, v in d.items():
+        if v in (None, "", []) or isinstance(v, (dict, list)):
+            continue
+        if re.search(pat, k, re.I) and not (skip and re.search(skip, k, re.I)):
+            return str(v).strip()
+    return None
+
+
+def _agency_from(d):
+    name = _pick(d, r"agency.?name|company.?name|business.?name|^name$|organi[sz]ation|^title$", r"user|first|last|contact|county|country")
+    if not name or len(name) < 4:
+        return None
+    exp = _pick(d, r"expir|valid.?(to|until|till)|end.?date")
+    status = (_pick(d, r"status|state") or "").lower()
+    expd = find_date(exp, near=r"") if exp else None
+    pending = bool(re.search(r"pend|review|verif(y|ication)|process", status)) and not re.search(r"approved|active|valid|licen[cs]ed", status)
+    bad = bool(re.search(r"revok|suspend|expired|reject|cancel|inactive", status))
+    if expd and expd < dt.date.today():
+        bad = True
+    return {
+        "id": hashlib.sha1(name.lower().encode()).hexdigest()[:10],
+        "name": name,
+        "licence": _pick(d, r"licen[cs]e.?(no|num|code)?$|licen[cs]e.?number|reg.*(no|num)|cert.*(no|num)", r"date|expir|status|type"),
+        "status": "expired" if bad else ("pending" if pending else "valid"),
+        "expires": expd.isoformat() if expd else None,
+        "email": _pick(d, r"e.?mail"),
+        "phone": _pick(d, r"phone|mobile|tel"),
+        "office": _pick(d, r"county|town|city|location|address|physical"),
+        "service": _pick(d, r"service|category|type", r"id$"),
+        "website": _pick(d, r"web|site|url", r"logo|image|photo|doc|file"),
+    }
+
+
 def nea_agencies(url):
-    """Copy NEA's agency list. The page needs a browser, so this uses Playwright."""
+    """Copy NEA's list of registered agencies. NEA's site is an app that loads the list
+    from a hidden data feed, so this opens it in a browser and reads that feed."""
     from playwright.sync_api import sync_playwright
-    rows = []
+    dbg = ROOT / "updater" / "debug"
+    dbg.mkdir(exist_ok=True)
+    feeds, log = [], []
+
+    def grab(resp):
+        try:
+            if "json" not in (resp.headers.get("content-type") or ""):
+                return
+            data = resp.json()
+            lists = []
+            _dict_lists(data, lists)
+            log.append(f"{resp.status} {resp.url} lists={[len(x) for x in lists]} keys={list(lists[0][0].keys())[:25] if lists else ''}")
+            for lst in lists:
+                feeds.append(lst)
+        except Exception:
+            pass
+
     with sync_playwright() as p:
         b = p.chromium.launch()
-        pg = b.new_page(user_agent=UA["User-Agent"])
-        dbg = ROOT / "updater" / "debug"
-        dbg.mkdir(exist_ok=True)
+        pg = b.new_page(user_agent=UA["User-Agent"], viewport={"width": 1280, "height": 900})
+        pg.on("response", grab)
         try:
             pg.goto(url, wait_until="networkidle", timeout=120_000)
-        except Exception as e:
-            (dbg / "nea_error.txt").write_text(repr(e))
-            raise
-        try:  # keep a copy of what NEA's page looks like, to fix this reader
+            pg.wait_for_timeout(6000)
+            for i in range(120):  # follow the pages of the list
+                before = len(feeds)
+                nxt = pg.locator("button[aria-label*='next' i], a[aria-label*='next' i], button:has-text('Next'), li.next a, .pagination-next, button:has-text('›'), button:has-text('>')").first
+                if not nxt.count() or not nxt.is_visible() or not nxt.is_enabled():
+                    break
+                try:
+                    nxt.click(timeout=8000)
+                    pg.wait_for_load_state("networkidle", timeout=30_000)
+                    pg.wait_for_timeout(1200)
+                except Exception:
+                    break
+                if len(feeds) == before:
+                    break
+            pg.screenshot(path=str(dbg / "nea.png"))
             (dbg / "nea.html").write_text(pg.content()[:400_000])
-            pg.screenshot(path=str(dbg / "nea.png"), full_page=False)
-            (dbg / "nea_info.txt").write_text(f"url: {pg.url}\ntitle: {pg.title()}\ntables: {pg.locator('table').count()}\nrows: {pg.locator('table tr').count()}\n")
+            text = pg.inner_text("body")
         except Exception as e:
             (dbg / "nea_error.txt").write_text(repr(e))
-        for _ in range(60):  # follow up to 60 pages of the table
-            data = pg.evaluate("""() => [...document.querySelectorAll('table tr')].map(tr => ({
-                cells: [...tr.querySelectorAll('td')].map(td => td.innerText.trim()),
-                color: getComputedStyle(tr.querySelector('td') || tr).color }))""")
-            rows += [r for r in data if len(r["cells"]) >= 2]
-            nxt = pg.locator("a:has-text('Next'), a:has-text('>'), input[value='Next']").first
-            if not nxt.count() or not nxt.is_visible():
-                break
-            before = pg.content()
-            try:
-                nxt.click(timeout=10_000)
-                pg.wait_for_load_state("networkidle", timeout=60_000)
-            except Exception:
-                break
-            if pg.content() == before:
-                break
+            text = ""
         b.close()
+    (dbg / "nea_info.txt").write_text(f"url: {url}\nfeeds: {len(feeds)}\n" + "\n".join(log[:80]) + "\n\nPAGE TEXT:\n" + text[:6000])
     agencies, seen = [], set()
-    for r in rows:
-        cells = [c for c in r["cells"] if c]
-        if not cells:
-            continue
-        name = max((c for c in cells if not re.search(r"@|^\+?\d[\d\s-]+$|^\d+$", c)), key=len, default="")
-        if len(name) < 4 or name.lower() in seen:
-            continue
-        seen.add(name.lower())
-        email = next((c for c in cells if "@" in c), None)
-        phone = next((c for c in cells if re.fullmatch(r"\+?\d[\d\s/-]{7,}", c)), None)
-        dates = [d for d in (find_date(c, near=r"") for c in cells) if d]
-        red = r["color"].replace(" ", "") in ("rgb(255,0,0)",) or "255, 0, 0" in r["color"]
-        agencies.append({
-            "id": hashlib.sha1(name.lower().encode()).hexdigest()[:10],
-            "name": name,
-            "licence": next((c for c in cells if re.fullmatch(r"[A-Z0-9/\-]{4,}", c)), None),
-            "status": "pending" if red else "valid",
-            "expires": max(dates).isoformat() if dates else None,
-            "email": email,
-            "phone": phone,
-            "service": next((c for c in cells if re.search(r"foreign|local", c, re.I)), None),
-            "website": next((c for c in cells if re.fullmatch(r"(https?://)?(www\.)?[a-z0-9\-]+(\.[a-z0-9\-]+)+(/\S*)?", c.strip(), re.I) and "@" not in c), None),
-        })
+    for lst in feeds:
+        for d in lst:
+            ag = _agency_from(d)
+            if ag and ag["name"].lower() not in seen:
+                seen.add(ag["name"].lower())
+                agencies.append(ag)
     return agencies
 
 

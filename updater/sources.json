@@ -6,5 +6,5 @@
     {"name": "Kisumu County Public Service Board", "type": "county", "county": "Kisumu", "url": "https://cpsb.kisumu.go.ke/index.php/current-jobs"},
     {"name": "Nakuru County Public Service Board", "type": "county", "county": "Nakuru", "url": "https://recruitment.nakuru.go.ke/careers"}
   ],
-  "nea_agency_list": "https://www.neaims.go.ke/EmploymentAgencyList.aspx"
+  "nea_agency_list": "https://neaims.go.ke/#/home/agencies-info"
 }
