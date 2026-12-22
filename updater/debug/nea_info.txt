@@ -1,5 +1,5 @@
 url: https://neaims.go.ke/#/home/agencies-info
-feeds: 3
+feeds: 1
 200 https://translate-pa.googleapis.com/v1/supportedLanguages?client=te&display_language=en-US&key=AIzaSyBWDj0QJvVIx8XOhRegXX5_SrRWxhT5Hs4 lists=[249, 249] keys=['language', 'name']
 200 https://api.neaims.go.ke/api/v1/notices/public lists=[] keys=
 200 https://api.neaims.go.ke/api/v1/agencies/public/list lists=[432] keys=['instId', 'instCode', 'instName', 'instStatus', 'instEmail', 'instWorkTel', 'instExpiryDate', 'instIcon', 'instRegNo', 'instLicenseType']
@@ -119,3 +119,6 @@ Copyright 2024 All Rights Reserved
 Privacy
 Terms of Use
 Legal
+
+STATUS VALUES: LICENSE_PAID
+SAMPLE: [{"instId": "57a5b0e8-6415-4d80-a77e-d1872da608b8", "instCode": null, "instName": "ABC (AFRICAN) BUSINESS COMMUNITY LIMITED", "instStatus": "LICENSE_PAID", "instEmail": "africanbusinesscommunityltd@gmail.com", "instWorkTel": null, "instExpiryDate": "2027-09-20", "instIcon": null, "instRegNo": "PVT-DLULXGQX", "instLicenseType": null}, {"instId": "9b8d9aaa-3883-47ad-85e0-c07dd6e5d67e", "instCode": null, "instName": "ABDU-MWALIMU INVESTMENT LIMITED", "instStatus": "LICENSE_PAID", "instEmail": "abdumwalimuinvestment@yahoo.com/info@abdumwalimuin", "instWorkTel": null, "instExpiryDate": "2026-12-29", "instIcon": null, "instRegNo": "PVT-5JUR28E", "instLicenseType": "BOTH LOCAL & INTERNATIONAL LICENSE"}, {"instId": "b9fdaa60-1048-4f74-9803-458d19ae72c3", "instCode": null, "instName": "ABSIN RECRUITMENT AGENCY LIMITED", "instStatus": "LICENSE_PAID", "instEmail": "absinagencyltd2023@gmail.com", "instWorkTel": null, "instExpiryDate": "2027-06-15", "instIcon": null, "instRegNo": "PVT-6LUKJQGY", "instLicenseType": null}]
