@@ -1,4 +1,5 @@
-/* Job Zako app, version 1. Plain JavaScript, no frameworks. */
+/* Job Zako app, version 2. Plain JavaScript, no frameworks.
+   Every screen is a page on a stack: tap opens a page, Back closes it. */
 (() => {
 const C = window.JOBZAKO || {};
 const $ = id => document.getElementById(id);
@@ -7,53 +8,20 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('jz_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('jz_' + k, JSON.stringify(v)); } catch (e) {} }
 };
+let L = store.get('lang', 0);
+const X = (en, sw) => L ? sw : en;   // English or Kiswahili
 
-/* ---------- Words in English and Kiswahili ---------- */
+/* ---------- Start screen words ---------- */
 const T = {
   s_t1: ['Kazi Kenya', 'Kazi Kenya'], s_t2: ['Ng’ambo', 'Ng’ambo'], s_t3: ['Zero fees. Zero scams.', 'Bila ada. Bila utapeli.'],
   s_h: ['Your next <br>kazi starts <br><b>right here.</b>', 'Kazi yako <br>inayofuata <br><b>inaanzia hapa.</b>'],
   s_p: ['Real jobs in Kenya and abroad, updated every morning. Free, always.', 'Kazi halisi Kenya na ng’ambo, zinasasishwa kila asubuhi. Bure, daima.'],
   s_go: ['Start', 'Anza'],
-  w_h: ['Find your next job, at home or abroad', 'Pata kazi yako ijayo, nyumbani au ng’ambo'],
-  w_p: ['Government, county and overseas jobs in one place. Always free for jobseekers. Built in Kenya, for Kenyans.', 'Kazi za serikali, kaunti na ng’ambo mahali pamoja. Bure kwa wanaotafuta kazi. Imetengenezwa Kenya, kwa Wakenya.'],
-  agree: ['I am 18 or over. I understand Job Zako does not confirm that jobs are real, and I will not pay any money before checking a job myself.', 'Nina miaka 18 au zaidi. Naelewa Job Zako haithibitishi kuwa kazi ni za kweli, na sitalipa pesa yoyote kabla ya kukagua kazi mwenyewe.'],
-  read: ['Read the full notice', 'Soma ilani kamili'], start: ['Get started', 'Anza'],
-  gov: ['Kenya jobs', 'Kazi Kenya'], over: ['Overseas', 'Ng’ambo'], wk: ['Workers', 'Wafanyakazi'], ag: ['Agencies', 'Mawakala'], chk: ['Scam check', 'Kagua'], more: ['More', 'Zaidi'],
-  t_wk: ['Find workers', 'Pata wafanyakazi'], q_wk: ['Search profession or county', 'Tafuta taaluma au kaunti'], private: ['Private and NGO', 'Binafsi na NGO'],
-  t_gov: ['Jobs in Kenya', 'Kazi nchini Kenya'], t_over: ['Overseas jobs', 'Kazi za ng’ambo'], t_ag: ['Check an agency', 'Kagua wakala'], t_chk: ['Scam check', 'Kagua ulaghai'], t_more: ['More ways to find work', 'Njia zaidi za kupata kazi'],
-  q_gov: ['Search job, county or ministry', 'Tafuta kazi, kaunti au wizara'], q_over: ['Search job or country', 'Tafuta kazi au nchi'], q_ag: ['Agency name or licence number', 'Jina la wakala au nambari ya leseni'],
-  upd: ['Updated', 'Imesasishwa'], today: ['today', 'leo'], yest: ['yesterday', 'jana'], new_n: ['new', 'mpya'], New: ['New', 'Mpya'],
-  all: ['All', 'Zote'], national: ['National', 'Kitaifa'], county: ['County', 'Kaunti'], state: ['State corporations', 'Mashirika'], soon: ['Closing soon', 'Zinakaribia kufungwa'], saved: ['Saved', 'Zilizohifadhiwa'],
-  free: ['Free to apply', 'Kuomba ni bure'], closes: ['Closes', 'Inafungwa'], closed: ['Closed', 'Imefungwa'], open: ['Open', 'Wazi'], days: ['days', 'siku'], noDate: ['Closing date not given', 'Tarehe ya mwisho haijatolewa'],
-  advert: ['Advertised', 'Ilitangazwa'], apply: ['Open the official advert', 'Fungua tangazo rasmi'], share: ['Share', 'Shiriki'], save: ['Save', 'Hifadhi'], savedB: ['Saved', 'Imehifadhiwa'], report: ['Report this job', 'Ripoti kazi hii'], close: ['Close', 'Funga'],
-  notgov: ['Job Zako is not a government agency. Always apply on the official site.', 'Job Zako si shirika la serikali. Omba kwenye tovuti rasmi kila wakati.'],
-  nothing: ['Nothing matches. Try another word or filter.', 'Hakuna kilichopatikana. Jaribu neno au kichujio kingine.'],
-  sample: ['Sample data: the first daily update has not run yet.', 'Data ya mfano: sasisho la kwanza la kila siku bado halijafanyika.'],
-  offline: ['You are offline. Showing the jobs saved on your phone.', 'Huna mtandao. Unaona kazi zilizohifadhiwa kwenye simu yako.'],
-  pay: ['Pay a month', 'Mshahara kwa mwezi'], ctr: ['Contract', 'Mkataba'], months: ['months', 'miezi'], house: ['Housing', 'Nyumba'], yes: ['Provided', 'Inatolewa'], no: ['Not provided', 'Haitolewi'],
-  needs: ['You need', 'Unahitaji'], costs: ['Your costs', 'Gharama zako'], agency: ['Agency', 'Wakala'], lic: ['NEA licence', 'Leseni ya NEA'],
-  confirm: ['Confirm this job is real', 'Thibitisha kazi hii ni ya kweli'],
-  c1: ['Search the employer online. Check its own website and reviews.', 'Mtafute mwajiri mtandaoni. Angalia tovuti yake na maoni ya watu.'],
-  c2: ['Confirm the agency and the job on neaims.go.ke.', 'Thibitisha wakala na kazi kwenye neaims.go.ke.'],
-  c3: ['Call or visit the embassy of that country in Nairobi, or the Kenyan embassy there, to confirm the employer and visa.', 'Piga simu au tembelea ubalozi wa nchi hiyo Nairobi, au ubalozi wa Kenya huko, kuthibitisha mwajiri na viza.'],
-  nopay: ['Do not pay any money until you have checked this job.', 'Usilipe pesa yoyote hadi umekagua kazi hii.'],
-  contact: ['Contact the agency', 'Wasiliana na wakala'], copy: ['Copy message', 'Nakili ujumbe'], firstmsg: ['Copy this first message', 'Nakili ujumbe huu wa kwanza'],
-  calc: ['What will I take home?', 'Nitabaki na pesa ngapi?'],
-  valid: ['Licence valid', 'Leseni halali'], expired: ['Licence expired', 'Leseni imeisha'], notfound: ['Not on NEA list', 'Hayupo kwenye orodha ya NEA'], pending: ['Being verified by NEA', 'Inakaguliwa na NEA'],
-  agnote: ['A licence is not a guarantee. Always confirm the job itself before you pay anything.', 'Leseni si hakikisho. Thibitisha kazi yenyewe kabla ya kulipa chochote.'],
-  agnf: ['No agency with that name or number is on the NEA list we copied. It may be a spelling difference. Confirm on neaims.go.ke before you go further.', 'Hakuna wakala mwenye jina au nambari hiyo kwenye orodha ya NEA. Huenda ni tofauti ya tahajia. Thibitisha kwenye neaims.go.ke kabla ya kuendelea.'],
-  agjobs: ['Jobs from this agency', 'Kazi kutoka kwa wakala huyu'], confirmNea: ['Confirm on neaims.go.ke', 'Thibitisha kwenye neaims.go.ke'],
-  hidden: ['Jobs from agencies without a valid licence are hidden.', 'Kazi za mawakala wasio na leseni halali zimefichwa.'],
-  chkp: ['Paste a job message from WhatsApp, TikTok or Facebook.', 'Bandika ujumbe wa kazi kutoka WhatsApp, TikTok au Facebook.'],
-  scan: ['Check message', 'Kagua ujumbe'], example: ['Try an example', 'Jaribu mfano'],
-  found: ['warning signs found', 'dalili za hatari zimepatikana'], none: ['No warning signs found. Still check the agency and the job before you pay anything.', 'Hakuna dalili zilizopatikana. Bado kagua wakala na kazi kabla ya kulipa chochote.'],
-  warns: ['Recent official warnings', 'Tahadhari rasmi za hivi karibuni'],
-  freeJoin: ['Genuine sites are free to join. Never pay anyone for an account or a job.', 'Tovuti halali ni bure kujiunga. Usimlipe mtu yeyote kwa akaunti au kazi.'],
-  outside: ['These sites open outside Job Zako. We are not linked to them.', 'Tovuti hizi hufunguka nje ya Job Zako. Hatuhusiani nazo.'],
-  notice: ['Disclaimer', 'Ilani'], guide: ['How to stay safe', 'Jinsi ya kuwa salama'], support: ['Support Job Zako', 'Saidia Job Zako'], contactUs: ['Contact us', 'Wasiliana nasi'], lang: ['Kiswahili', 'English'],
-  copied: ['Copied', 'Imenakiliwa'], reported: ['Thank you. Your report email is ready to send.', 'Asante. Barua pepe ya ripoti iko tayari kutumwa.']
+  w_h: ['Before you start', 'Kabla ya kuanza'],
+  w_p: ['Job Zako shows jobs from official sites and advertisers. It is always free for jobseekers.', 'Job Zako inaonyesha kazi kutoka tovuti rasmi na watangazaji. Ni bure kwa wanaotafuta kazi.'],
+  agree: ['I am 18 or over. I understand Job Zako does not confirm that jobs are real, and I will not pay anyone before checking.', 'Nina miaka 18 au zaidi. Naelewa Job Zako haithibitishi kuwa kazi ni za kweli, na sitamlipa mtu kabla ya kukagua.'],
+  start: ['Continue', 'Endelea']
 };
-let L = store.get('lang', 0);
 const t = k => (T[k] || [k, k])[L];
 
 /* ---------- Data ---------- */
@@ -72,245 +40,385 @@ async function load(name) {
   try { const r = await fetch('data/' + name + '.json'); return await r.json(); } catch (e) { return null; }
 }
 
-/* ---------- Dates ---------- */
+/* ---------- Dates and text ---------- */
 const day0 = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
 const parse = s => { if (!s) return null; const [y, m, d] = String(s).slice(0, 10).split('-').map(Number); return y ? new Date(y, m - 1, d) : null; };
 const fmt = d => d ? d.toLocaleDateString(L ? 'sw-KE' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const fmtS = d => d ? d.toLocaleDateString(L ? 'sw-KE' : 'en-GB', { day: 'numeric', month: 'short' }) : '';
+const fmtM = d => d ? d.toLocaleDateString(L ? 'sw-KE' : 'en-GB', { month: 'short', year: 'numeric' }) : '';
 const daysTo = d => Math.round((day0(d) - day0(new Date())) / 864e5);
+const WORDS3 = new Set(['new', 'one', 'all', 'top', 'big', 'pro', 'max', 'sun', 'sea', 'oil', 'gas', 'car', 'man', 'way', 'art', 'law', 'eco', 'air', 'hub', 'net', 'web', 'job', 'jobs', 'ark', 'era', 'ace', 'key', 'fly', 'joy', 'bay', 'leo']);
+const SMALL = new Set(['of', 'and', 'the', 'for', 'in', 'to', 'a', 'on', 'at', 'by', 'na', 'ya', 'wa']);
+function tc(s) {  // turn ALL CAPS names into Title Case
+  s = String(s || '').trim();
+  if (!s || s !== s.toUpperCase() || !/[A-Z]{3}/.test(s)) return s;
+  return s.toLowerCase().replace(/[a-z0-9'’]+/g, (w, i) => {
+    if (i > 0 && SMALL.has(w)) return w;
+    if (/^(ltd|co|inc|plc)$/.test(w)) return w[0].toUpperCase() + w.slice(1);
+    if ((w.length <= 4 && !/[aeiouy]/.test(w)) || (w.length <= 3 && !WORDS3.has(w))) return w.toUpperCase();
+    if (/^(i|ii|iii|iv|v|vi|vii|viii|ix|x)$/.test(w)) return w.toUpperCase();
+    return w[0].toUpperCase() + w.slice(1);
+  });
+}
 function status(j) {
   const c = parse(j.closes);
-  if (!c) return { k: 'open', label: t('open'), cls: 'ok', due: t('noDate') };
+  if (!c) return { k: 'nodate', label: X('Check advert', 'Angalia tangazo'), cls: 'gry', due: X('Date not given', 'Tarehe haijatolewa') };
   const n = daysTo(c);
-  if (n < 0) return { k: 'closed', label: t('closed'), cls: 'grey', due: t('closed') + ' ' + fmt(c) };
-  if (n <= 7) return { k: 'soon', label: t('soon'), cls: 'amb', due: n === 0 ? `${t('closes')} ${t('today')}` : (L ? `Inafungwa baada ya siku ${n}` : `Closes in ${n} ${n === 1 ? 'day' : 'days'}`) };
-  return { k: 'open', label: t('open'), cls: 'ok', due: L ? `${t('closes')} ${fmt(c)}` : `Closes ${fmt(c)}` };
+  if (n < 0) return { k: 'closed', label: X('Closed', 'Imefungwa'), cls: 'bad', due: X('Closed ', 'Ilifungwa ') + fmtS(c) };
+  if (n <= 7) return { k: 'soon', label: X('Closing soon', 'Inakaribia'), cls: 'amb', due: n === 0 ? X('Closes today', 'Inafungwa leo') : X(`${n} day${n > 1 ? 's' : ''} left`, `Siku ${n} zimebaki`) };
+  return { k: 'open', label: X('Open', 'Wazi'), cls: 'ok', due: X('Closes ', 'Inafungwa ') + fmtS(c) };
 }
-function isNew(j) { const p = parse(j.posted); return p && daysTo(p) >= -1; }
-function updatedLine(u) {
-  const d = u ? new Date(u) : null;
+const isNew = j => { const p = parse(j.posted); return p && daysTo(p) >= -1; };
+function updatedLine() {
+  const d = D.jobs.updated ? new Date(D.jobs.updated) : null;
   if (!d || isNaN(d)) return '';
   const n = daysTo(d), time = d.toLocaleTimeString(L ? 'sw-KE' : 'en-GB', { hour: 'numeric', minute: '2-digit' });
-  return `${t('upd')} ${n === 0 ? t('today') : n === -1 ? t('yest') : fmt(d)}, ${time}`;
+  const newN = D.jobs.jobs.filter(isNew).length;
+  return X('Updated ', 'Imesasishwa ') + (n === 0 ? X('today', 'leo') : n === -1 ? X('yesterday', 'jana') : fmtS(d)) + ' ' + time + (newN ? ` · ${newN} ${X('new jobs', 'kazi mpya')}` : '');
 }
-const money = (n, c) => (c || '') + ' ' + Number(n).toLocaleString('en-KE');
-const RATE = { AED: 35.4, QAR: 35.7, SAR: 34.7, OMR: 337, KWD: 422, BHD: 345, USD: 130, EUR: 140, GBP: 165, CAD: 95, KES: 1 };
-const ksh = (n, c) => RATE[c] ? '≈ KSh ' + Math.round(n * RATE[c]).toLocaleString('en-KE') : '';
+const money = (n, c) => (c || 'KSh') + ' ' + Number(n).toLocaleString('en-KE');
+const hit = (o, s) => !s || JSON.stringify(o).toLowerCase().includes(s);
+const href = u => /^(https?:|tel:|mailto:)/i.test(u) ? u : 'https://' + u;
+const official = u => /\.go\.ke(\/|$)|\.ac\.ke(\/|$)|un\.org|unv\.org/i.test(String(u || ''));
 
 /* ---------- Icons ---------- */
-const I = {
-  gov: '<path d="M3 10L12 4l9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
-  over: '<path d="M3 14l18-9-6 16-3-7z"/>',
-  ag: '<path d="M4 20V6l8-3v17M12 9h8v11M2 20h20M7 9h2M7 13h2M15 13h2M15 16h2"/>',
-  chk: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
-  wk: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',
-  more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
+const P = {
+  home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', back: 'M15 18l-6-6 6-6', chev: 'M9 18l6-6-6-6',
+  gov: 'M3 21h18M4 10h16M5 10v8M9 10v8M15 10v8M19 10v8M12 3l9 5H3z', plane: 'M2 16l20-8-8 13-2-6z',
+  user: 'M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8', cv: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6M10 9h2',
+  shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', shieldok: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', more: 'M5 12h.01M12 12h.01M19 12h.01',
+  search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3', bld: 'M4 20V6l8-3v17M12 9h8v11M2 20h20M7 9h2M7 13h2M15 13h2M15 16h2',
+  pin: 'M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4', school: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',
+  star: 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17l-5.5 3 1-6.2L3 9.6l6.2-.9z', brief: 'M4 8h16v12H4zM9 8V5h6v3M4 13h16',
+  cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', save: 'M6 3h12v18l-6-4-6 4z', share: 'M4 12v8h16v-8M12 3v13M7 8l5-5 5 5',
+  ext: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', web: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9',
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2', mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  check: 'M5 12l5 5 9-10', x: 'M6 6l12 12M18 6L6 18', plus: 'M12 5v14M5 12h14', heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01', dl: 'M12 4v11M7 10l5 5 5-5M5 20h14', up: 'M12 16V4M7 9l5-5 5 5M5 20h14',
+  file: 'M7 3h7l5 5v13H7zM14 3v5h5', sheet: 'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16', img: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'
 };
-const svg = (p, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const CHEV = `<span class="chev">${svg('<path d="M9 6l6 6-6 6"/>')}</span>`;
-const EXT = `<span class="chev">${svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', 16)}</span>`;
-const SEARCH = svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 18);
+const ic = (k, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[k]}"/></svg>`;
+const FB = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877f2" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z"/></svg>';
+const CHEV = `<span class="chev">${ic('chev', 18, 2.2)}</span>`;
+const lg = (k, bg, fg, s) => `<span class="lg" style="${bg ? `background:${bg};color:${fg};` : ''}${s ? `width:${s}px;height:${s}px` : ''}">${ic(k, 20)}</span>`;
 
-/* ---------- State ---------- */
-let tab = 'gov', filter = '', q = '';
-let saved = store.get('saved', []);
-const TILE = { private: ['#fff3e0', '#9a5400'], national: ['#eaefff', '#2346e8'], county: ['#e3f6ee', '#08704f'], state: ['#f1ecff', '#5b3cc4'], overseas: ['#fff1ee', '#c8261d'] };
-const initials = s => (String(s).match(/\b[A-Z]/g) || [String(s)[0] || '?']).slice(0, 3).join('');
-const agencyOf = j => D.agencies.agencies.find(a => a.id === j.agency || (a.licence && a.licence === j.agency) || a.name.toLowerCase() === String(j.agency || '').toLowerCase());
-const agStatus = a => !a ? ['notfound', 'red'] : a.status === 'pending' ? ['pending', 'amb'] : a.status === 'valid' && (!a.expires || daysTo(parse(a.expires)) >= 0) ? ['valid', 'ok'] : ['expired', 'amb'];
-const hit = (o, s) => !s || JSON.stringify(o).toLowerCase().includes(s);
+/* ---------- Job types ---------- */
+function cat(j) {
+  if (j.cat) return j.cat;
+  if (j.type === 'overseas') return 'overseas';
+  if (j.type === 'private') return 'private';
+  const s = ((j.title || '') + ' ' + (j.org || '')).toLowerCase();
+  if (/\bintern(ship)?s?\b|attachment|graduate trainee/.test(s)) return 'intern';
+  if (/teachers service commission|\btsc\b/.test(s)) return 'tsc';
+  if (/police|\bkdf\b|defence forces|prisons|national youth service|\bnys\b|wildlife service|\bkws\b|coast guard|armed forces|recruitment of (constables|recruits)/.test(s)) return 'police';
+  if (j.type === 'county') return 'county';
+  if (j.type === 'state') return 'state';
+  return 'national';
+}
+const GOV = [
+  ['national', 'gov', ['National government', 'Serikali kuu'], ['Ministries · Public Service Commission', 'Wizara · Tume ya Utumishi wa Umma'], '#eef1fe', '#2346e8'],
+  ['county', 'pin', ['County governments', 'Serikali za kaunti'], ['All 47 county boards', 'Bodi za kaunti zote 47'], '#e3f6ee', '#08704f'],
+  ['state', 'bld', ['State corporations', 'Mashirika ya serikali'], ['KPLC, KRA, KenGen and more', 'KPLC, KRA, KenGen na mengine'], '#fff3d6', '#9a6400'],
+  ['tsc', 'school', ['Teachers', 'Walimu'], ['Teachers Service Commission', 'Tume ya Huduma ya Walimu'], '#f1ecff', '#6a3fd1'],
+  ['police', 'shield', ['Police & armed forces', 'Polisi na majeshi'], ['Recruitment notices', 'Matangazo ya kuajiri'], '#fff0ee', '#e0432f'],
+  ['intern', 'star', ['Internships', 'Mafunzo kazini'], ['Public service internships', 'Mafunzo ya utumishi wa umma'], '#f0f1f5', '#3a4058']
+];
+const govJobs = () => D.jobs.jobs.filter(j => !['overseas', 'private'].includes(cat(j)));
+const openJob = j => status(j).k !== 'closed';
+const sortJobs = a => a.sort((x, y) => (status(x).k === 'closed') - (status(y).k === 'closed') || (parse(x.closes) || 9e15) - (parse(y.closes) || 9e15));
 
-/* ---------- Agency links ---------- */
-const SOC = { website: ['Website', 'ti-world', '#2346e8'], facebook: ['Facebook', '', '#1877f2'], instagram: ['Instagram', '', '#c13584'], tiktok: ['TikTok', '', '#111628'], x: ['X', '', '#111628'], linkedin: ['LinkedIn', '', '#0a66c2'], youtube: ['YouTube', '', '#c4302b'], whatsapp: ['WhatsApp', '', '#128c3e'] };
-const href = u => /^https?:/i.test(u) ? u : 'https://' + u;
-function agencyLinks(a, small) {
-  const list = [...(a.website ? [['website', a.website]] : []), ...Object.entries(a.socials || {})].filter(([k, u]) => SOC[k] && u);
-  if (!list.length) return small ? '' : `<p class="s">${L ? 'Hatukupata tovuti wala kurasa za mitandao ya kijamii.' : 'No website or social media pages found yet.'}</p>`;
-  return `<div class="row" style="gap:6px">${list.map(([k, u]) => `<a href="${esc(href(u))}" target="_blank" rel="noopener" data-pw class="pill" style="min-height:${small ? 32 : 44}px;padding:0 ${small ? 10 : 14}px;font-size:${small ? 12 : 14}px;display:inline-flex;align-items:center;text-decoration:none;color:${SOC[k][2]};border-color:${SOC[k][2]}33">${SOC[k][0]}</a>`).join('')}</div>`;
+/* ---------- Agencies ---------- */
+const agStatus = a => !a ? 'notfound' : a.status === 'pending' ? 'pending' : a.status === 'valid' && (!a.expires || daysTo(parse(a.expires)) >= 0) ? 'valid' : 'expired';
+const agencyOf = j => { const k = String(j.agency || '').toLowerCase(); return k && D.agencies.agencies.find(a => a.id === j.agency || (a.licence && a.licence.toLowerCase() === k) || a.name.toLowerCase() === k); };
+const norm = s => String(s || '').toLowerCase().replace(/\b(limited|ltd|company|co|agency|agencies|recruitment|international|services|kenya)\b/g, '').replace(/[^a-z0-9]/g, '');
+const findAgency = name => { const n = norm(name); return n.length > 2 ? D.agencies.agencies.find(a => norm(a.name) === n || (a.licence && a.licence.toLowerCase() === String(name).trim().toLowerCase())) : null; };
+function agBadge(a) {
+  const k = agStatus(a), e = a && a.expires ? fmtM(parse(a.expires)) : '';
+  if (k === 'valid') return `<span class="b ok">${ic('check', 13, 3)}${X('Valid', 'Halali')}${e ? X(' to ', ' hadi ') + e : ''}</span>`;
+  if (k === 'pending') return `<span class="b amb">${X('Being checked by NEA', 'Inakaguliwa na NEA')}</span>`;
+  if (k === 'notfound') return `<span class="b bad">${ic('x', 13, 3)}${X('Not on NEA list', 'Haipo kwenye orodha ya NEA')}</span>`;
+  return `<span class="b bad">${ic('x', 13, 3)}${X('Not valid', 'Si halali')}${e ? ' · ' + e : ''}</span>`;
 }
+const SOC = { website: ['Website', 'Tovuti'], facebook: ['Facebook', 'Facebook'], instagram: ['Instagram', 'Instagram'], tiktok: ['TikTok', 'TikTok'], x: ['X', 'X'], linkedin: ['LinkedIn', 'LinkedIn'], youtube: ['YouTube', 'YouTube'], whatsapp: ['WhatsApp', 'WhatsApp'] };
+const SOCICON = { website: `<span style="color:#2346e8">${ic('web', 22)}</span>`, facebook: FB, email: `<span style="color:#3a4058">${ic('mail', 21)}</span>`, phone: `<span style="color:#08704f">${ic('phone', 21)}</span>` };
+const socLetter = (k, c) => `<b style="font-size:13px;color:${c}">${k === 'instagram' ? 'IG' : k === 'tiktok' ? 'TT' : k === 'linkedin' ? 'in' : k === 'youtube' ? 'YT' : k === 'whatsapp' ? 'WA' : 'X'}</b>`;
+const SOCCOL = { instagram: '#c13584', tiktok: '#111628', linkedin: '#0a66c2', youtube: '#c4302b', whatsapp: '#128c3e', x: '#111628' };
 
-/* ---------- Header and tabs ---------- */
-function header() {
-  const titles = { gov: 't_gov', over: 't_over', wk: 't_wk', ag: 't_ag', chk: 't_chk', more: 't_more' };
-  const qph = { gov: 'q_gov', over: 'q_over', ag: 'q_ag', wk: 'q_wk' }[tab];
-  const src = tab === 'ag' ? D.agencies : tab === 'wk' ? D.workers : D.jobs;
-  const newN = tab === 'gov' ? D.jobs.jobs.filter(j => j.type !== 'overseas' && isNew(j)).length : tab === 'over' ? D.jobs.jobs.filter(j => j.type === 'overseas' && isNew(j)).length : 0;
-  const u = updatedLine(src && src.updated);
-  $('hd').innerHTML = `<div class="htop"><div style="display:grid;gap:2px">${u && tab !== 'chk' && tab !== 'more' ? `<span class="upd"><i></i>${esc(u)}${newN ? ` · ${newN} ${t('new_n')}` : ''}</span>` : ''}<h2>${t(titles[tab])}</h2></div><button class="hbtn" data-a="lang">${t('lang')}</button></div>` +
-    (qph ? `<label class="search">${SEARCH}<input id="q" type="search" placeholder="${esc(t(qph))}" aria-label="${esc(t(qph))}" value="${esc(q)}"></label>` : '');
-  const qi = $('q'); if (qi) qi.oninput = () => { q = qi.value; body(); };
-  const cur = tab === 'chk' ? 'more' : tab;
-  $('nav').innerHTML = ['gov', 'over', 'wk', 'ag', 'more'].map(k => `<button data-a="tab" data-v="${k}" ${k === cur ? 'aria-current="page"' : ''}><span class="ic">${svg(I[k], 22)}</span>${t(k)}</button>`).join('');
-}
-function chips(list) { return `<div class="chips">${list.map(([v, x]) => `<button class="pill" data-a="f" data-v="${v}" aria-pressed="${filter === v}">${esc(x)}</button>`).join('')}</div>`; }
-function notes() {
-  let h = '';
-  if (offline) h += `<div class="box warn" style="font-size:14px">${t('offline')}</div>`;
-  if ((D.jobs.sample && (tab === 'gov' || tab === 'over')) || (D.agencies.sample && tab === 'ag')) h += `<div class="box okb" style="background:var(--ambbg);color:var(--amb)">${t('sample')}</div>`;
-  return h;
-}
-function jobCard(j) {
-  const st = status(j), [bg, fg] = TILE[j.type] || TILE.national;
-  const ag = j.type === 'overseas' ? agencyOf(j) : null;
-  const sub = j.type === 'overseas' ? `${esc(j.country)} · ${esc(ag ? ag.name : j.org)}` : esc(j.org);
-  const pay = j.pay ? `<span class="pay">${esc(money(j.pay, j.currency))} <span class="s">${esc(ksh(j.pay, j.currency))}</span></span>` : '';
-  return `<button class="card" data-a="job" data-v="${esc(j.id)}"><span class="tile" style="background:${bg};color:${fg}">${esc(initials(j.org).slice(0, 3))}</span><span class="b"><span class="row" style="gap:6px"><h3>${esc(j.title)}</h3>${isNew(j) ? `<span class="tag new">${t('New')}</span>` : ''}</span><span class="s">${sub}</span>${pay}<span class="row" style="gap:6px;margin-top:3px">${['national', 'county', 'state'].includes(j.type) ? `<span class="tag ok">${t('free')}</span>` : ''}<span class="s" style="font-weight:600;color:${st.k === 'soon' ? 'var(--red)' : 'var(--mute)'}">${esc(st.due)}</span></span></span>${CHEV}</button>`;
-}
-const sortJobs = a => a.sort((x, y) => (status(x).k === 'closed') - (status(y).k === 'closed') || String(y.posted).localeCompare(String(x.posted)));
-
-const V = {
-  gov() {
-    const s = q.trim().toLowerCase();
-    const list = sortJobs(D.jobs.jobs.filter(j => j.type !== 'overseas' && status(j).k !== 'closed' && hit(j, s) &&
-      (!filter || (filter === 'soon' ? status(j).k === 'soon' : filter === 'saved' ? saved.includes(j.id) : j.type === filter))));
-    return chips([['', t('all')], ['national', t('national')], ['county', t('county')], ['state', t('state')], ['private', t('private')], ['soon', t('soon')], ['saved', t('saved')]]) + notes() +
-      `<button class="card" data-a="postjob" style="background:var(--soft);box-shadow:none"><span class="b"><h3 style="color:var(--blue)">${L ? 'Unaajiri? Tangaza kazi' : 'Hiring? Post a job'}</h3><span class="s">${L ? 'Kwa kampuni za Kenya, NGO na waajiri wa kimataifa' : 'For Kenyan companies, NGOs and international employers'}</span></span>${CHEV}</button>` +
-      (list.map(jobCard).join('') || `<p class="empty">${t('nothing')}</p>`) + `<p class="s">${L ? 'Job Zako si shirika la serikali. Kazi za serikali: omba kwenye tovuti rasmi kila wakati.' : 'Job Zako is not a government agency. For government jobs, always apply on the official site.'}</p>`;
-  },
-  over() {
-    const s = q.trim().toLowerCase();
-    const all = D.jobs.jobs.filter(j => j.type === 'overseas' && status(j).k !== 'closed');
-    const ok = all.filter(j => agStatus(agencyOf(j))[0] === 'valid');
-    const countries = [...new Set(ok.map(j => j.country))].sort();
-    const list = sortJobs(ok.filter(j => hit({ ...j, a: (agencyOf(j) || {}).name }, s) && (!filter || (filter === 'saved' ? saved.includes(j.id) : j.country === filter))));
-    return chips([['', t('all')], ...countries.map(c => [c, c]), ['saved', t('saved')]]) + notes() +
-      `<div class="box warn" style="font-size:14px;font-weight:600;color:var(--red)">${t('nopay')}</div>` +
-      (list.map(jobCard).join('') || `<p class="empty">${t('nothing')}</p>`) + (all.length > ok.length ? `<p class="s">${t('hidden')}</p>` : '');
-  },
-  wk() {
-    const s = q.trim().toLowerCase();
-    const list = (D.workers.workers || []).filter(w => hit(w, s) && (!filter || (filter === 'abroad' ? /abroad|ng/i.test(w.wants || '') || /uae|qatar|saudi|oman|kuwait|bahrain|abroad/i.test(w.wants || '') : filter === 'exp' ? (w.learned || []).length : true)));
-    return `<button class="go big" data-a="postprofile">${L ? 'Tangaza ujuzi wako' : 'Advertise your skills'}</button>` +
-      `<p class="s">${L ? 'Ni bure. Nambari yako haionyeshwi. Mwajiri akiomba kuwasiliana nawe, Job Zako itakuuliza kwanza.' : 'Free. Your number is never shown. If an employer asks to contact you, Job Zako asks you first.'}</p>` +
-      chips([['', t('all')], ['exp', L ? 'Uzoefu kazini' : 'Learned on the job'], ['abroad', L ? 'Tayari kwenda ng’ambo' : 'Ready to work abroad']]) +
-      (D.workers.sample ? `<div class="box okb" style="background:var(--ambbg);color:var(--amb)">${L ? 'Wasifu wa mfano.' : 'Sample profiles.'}</div>` : '') +
-      (list.map(w => `<button class="card" data-a="worker" data-v="${esc(w.id)}"><span class="tile" style="border-radius:50%;background:#ffe0d6;color:#9a3a22">${esc(String(w.name || '?')[0])}</span><span class="b"><h3>${esc(w.name)}, ${esc(w.profession)}</h3><span class="s">${esc(w.years)} ${L ? 'miaka' : 'years'} · ${esc(w.county)}</span><span class="row" style="gap:6px;margin-top:3px">${(w.learned || []).length ? `<span class="tag ok">${L ? 'Uzoefu kazini' : 'Learned on the job'}</span>` : ''}${w.certs ? `<span class="tag">${esc(w.certs)}</span>` : ''}</span></span>${CHEV}</button>`).join('') || `<p class="empty">${t('nothing')}</p>`) +
-      `<p class="s">${L ? 'Maelezo yametolewa na wanaotafuta kazi wenyewe. Waajiri: thibitisha ujuzi kabla ya kuajiri.' : 'Details are given by the jobseekers themselves. Employers: check skills before you hire.'}</p>`;
-  },
-  ag() {
-    const s = q.trim().toLowerCase();
-    const list = D.agencies.agencies.filter(a => hit(a, s) && (!filter || agStatus(a)[0] === filter));
-    let h = chips([['', t('all')], ['valid', t('valid')], ['pending', t('pending')], ['expired', t('expired')]]) + notes();
-    if (s && !list.length) h += `<div class="box warn"><span class="tag red" style="justify-self:start">${t('notfound')}</span><p style="font-size:14px">${t('agnf')}</p><a class="ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)" href="https://www.neaims.go.ke" target="_blank" rel="noopener">${t('confirmNea')}</a></div>`;
-    h += list.slice(0, 200).map(a => { const [k, c] = agStatus(a); return `<div class="card" style="display:grid;gap:10px"><button data-a="agency" data-v="${esc(a.id)}" style="all:unset;cursor:pointer;display:flex;gap:12px;align-items:center"><span class="tile" style="border-radius:50%;background:var(--soft);color:var(--blue)">${esc(initials(a.name).slice(0, 2))}</span><span class="b" style="flex:1;display:grid;gap:3px"><h3>${esc(a.name)}</h3><span class="s">${esc([a.licence, a.office, a.service].filter(Boolean).join(' · '))}</span><span><span class="tag ${c}">${t(k)}${a.expires ? ' · ' + fmt(parse(a.expires)) : ''}</span></span></span>${CHEV}</button>${agencyLinks(a, true)}</div>`; }).join('');
-    if (list.length > 200) h += `<p class="s">${L ? 'Tafuta ili kuona zaidi.' : 'Search to see more.'}</p>`;
-    return h + `<p class="s">${t('agnote')}</p>`;
-  },
-  chk() {
-    return `<div class="box"><label class="f">${t('chkp')}<textarea id="msg" rows="5"></textarea></label><div class="row"><button class="go" data-a="scan">${t('scan')}</button><button class="ghost" data-a="ex">${t('example')}</button></div><div id="res"></div></div>` +
-      `<div class="box"><h3>${t('warns')}</h3>${D.alerts.alerts.map(a => `<a class="row" style="justify-content:space-between;text-decoration:none;color:var(--ink);padding:4px 0;flex-wrap:nowrap" href="${esc(a.url)}" target="_blank" rel="noopener"><span style="font-size:14px">${esc(a.title)}<br><span class="s">${esc(a.org)}${a.date ? ' · ' + esc(fmt(parse(a.date))) : ''}</span></span>${EXT}</a>`).join('') || `<p class="s">—</p>`}</div>`;
-  },
-  more() {
-    const g = (title, list) => `<h3 style="padding:4px 4px 0;color:var(--mute);font-size:13px">${title}</h3><div class="box" style="padding:4px 16px;gap:0">${list.map(([n, w, d], i) => `<a class="row" style="flex-wrap:nowrap;gap:12px;padding:10px 0;text-decoration:none;color:var(--ink);${i < list.length - 1 ? 'border-bottom:1px solid #eef0f5' : ''}" href="https://${d}" target="_blank" rel="noopener"><span style="flex:1;display:grid"><b style="font-size:15px">${n}</b><span class="s">${w} · ${d}</span></span>${EXT}</a>`).join('')}</div>`;
-    const big = (a, x, sub, bg, fg) => `<button class="card" data-a="${a}" style="background:${bg};box-shadow:none"><span class="b"><h3 style="color:${fg}">${x}</h3><span class="s">${sub}</span></span>${CHEV}</button>`;
-    return big('scamtab', t('t_chk'), L ? 'Bandika ujumbe wa kazi tuone dalili za hatari' : 'Paste a job message to see warning signs', 'var(--redbg)', 'var(--red)') +
-      big('postjob', L ? 'Tangaza kazi' : 'Post a job', L ? 'Kampuni za Kenya, NGO, mashirika ya kimataifa na waajiri wa nje' : 'Kenyan companies, NGOs, international organisations and foreign employers', 'var(--soft)', 'var(--blue)') +
-      `<div class="box okb">${t('freeJoin')}</div>` +
-      g(L ? 'Tovuti rasmi za serikali' : 'Official government sites', [['PSC Jobs', L ? 'Kazi za serikali kuu' : 'National government jobs', 'psckjobs.go.ke'], ['NEA', L ? 'Kazi za ng’ambo na mawakala' : 'Overseas jobs and agencies', 'www.neaims.go.ke'], ['Ajira Digital', L ? 'Mafunzo ya kazi mtandaoni' : 'Free online work training', 'ajira.go.ke']]) +
-      g(L ? 'Tovuti za kazi Kenya' : 'Job sites in Kenya', [['BrighterMonday', L ? 'Kazi za sekta binafsi' : 'Private sector jobs', 'www.brightermonday.co.ke'], ['MyJobMag', L ? 'Kazi na habari za kampuni' : 'Jobs and company info', 'www.myjobmag.co.ke'], ['Fuzu', L ? 'Kazi na kozi fupi' : 'Jobs and short courses', 'www.fuzu.com']]) +
-      g(L ? 'Kazi za ng’ambo: vyanzo rasmi' : 'Jobs abroad: official sources', [['NEA', L ? 'Kazi za ng’ambo zilizoidhinishwa na serikali' : 'Government-approved overseas jobs', 'www.neaims.go.ke'], ['Kenya Foreign Affairs', L ? 'Balozi za Kenya na ofisi za kazi nje' : 'Kenyan embassies and labour offices abroad', 'www.mfa.go.ke']]) +
-      g(L ? 'Mashirika ya kimataifa' : 'International organisations', [['UN Careers', L ? 'Kazi za Umoja wa Mataifa' : 'United Nations jobs', 'careers.un.org'], ['UN Volunteers', L ? 'Nafasi za kujitolea zenye posho' : 'Paid volunteer placements', 'www.unv.org']]) +
-      g(L ? 'Kazi mtandaoni' : 'Online work', [['Upwork', L ? 'Kazi huru kwa wateja wa kimataifa' : 'Freelance work for global clients', 'www.upwork.com'], ['Fiverr', L ? 'Uza ujuzi wako mtandaoni' : 'Sell your skills online', 'www.fiverr.com'], ['LinkedIn Jobs', L ? 'Kazi za mbali na za kimataifa' : 'Remote and international jobs', 'www.linkedin.com/jobs']]) +
-      `<p class="s">${t('outside')}</p>` +
-      `<div class="box" style="padding:6px 16px;gap:0">${[['guide', t('guide')], ['terms', t('notice')], ['contactus', t('contactUs')], ...(C.MPESA_TILL ? [['support', '♥ ' + t('support')]] : [])].map(([a, x], i, arr) => `<button data-a="${a}" style="border:0;background:none;text-align:left;padding:13px 0;font-weight:700;font-size:15px;display:flex;justify-content:space-between;${i < arr.length - 1 ? 'border-bottom:1px solid #eef0f5' : ''}">${x}${CHEV}</button>`).join('')}</div>` +
-      `<p class="s" style="text-align:center">Job Zako v1 · ${L ? 'Imetengenezwa Kenya' : 'Made in Kenya'}</p>`;
-  }
-};
-function body() { $('main').innerHTML = V[tab](); }
-function draw() { document.documentElement.lang = L ? 'sw' : 'en'; header(); body(); }
-
-/* ---------- Sheets ---------- */
-let tm;
-function toast(x) { const e = $('toast'); ($('sheet').open ? $('sheet') : document.body).append(e); e.textContent = x; e.hidden = false; clearTimeout(tm); tm = setTimeout(() => e.hidden = true, 2600); }
-const stack = [];
-function sheet(h) {
-  if ($('sheet').open && $('sh').innerHTML) stack.push($('sh').innerHTML);
-  $('sh').innerHTML = `<button class="x" data-a="x">${t('close')}</button>` + h;
-  if (!$('sheet').open) $('sheet').showModal();
-  $('sheet').scrollTop = 0;
-}
+/* ---------- Page stack ---------- */
+let stack = [{ p: 'home' }];
+const cur = () => stack[stack.length - 1];
+function go(p, args = {}) { cur().scroll = $('main')?.scrollTop || 0; stack.push({ p, ...args }); render(); }
+function home() { stack = [{ p: 'home' }]; render(); }
 function back() {
-  if ($('sheet').open) { if (stack.length) { $('sh').innerHTML = stack.pop(); $('sheet').scrollTop = 0; } else $('sheet').close(); return true; }
-  if (!$('app').hidden && tab === 'chk') { A.tab('more'); return true; }
-  if (!$('app').hidden && tab !== 'gov') { A.tab('gov'); return true; }
+  if ($('sheet').open) { $('sheet').close(); return true; }
+  if (stack.length > 1) { stack.pop(); render(cur().scroll); return true; }
   return false;
 }
 const App = window.Capacitor?.Plugins?.App;
 if (App) App.addListener('backButton', () => { if (!back()) App.exitApp(); });
-$('sheet').addEventListener('cancel', e => { e.preventDefault(); back(); });
-const linkBtn = (href, x, cls = 'go big') => `<a data-pw class="${cls}" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(href)}" target="_blank" rel="noopener">${x}</a>`;
-const PAYW = () => `<div class="box warn payw"><h3 style="color:var(--red)">${L ? '⚠ Kabla ya kulipa mtu au wakala yeyote' : '⚠ Before you pay any person or agency'}</h3><p style="font-size:14px">${L ? 'Baadhi ya mawakala huomba malipo. Usilipe chochote hadi umefanya ukaguzi wako: thibitisha leseni kwenye neaims.go.ke, thibitisha mwajiri, soma mkataba, na kwa kazi za ng’ambo wasiliana na ubalozi. Lipa tu kwa akaunti ya kampuni yenye risiti, kamwe si kwa M-Pesa ya mtu binafsi.' : 'Some agencies ask for payment. Do not pay anything until you have done your own checks: confirm the licence on neaims.go.ke, confirm the employer, read the contract, and for jobs abroad contact the embassy. Only pay a company account with a receipt, never a personal M-Pesa number.'}</p><p style="font-size:13px;font-weight:700">${L ? 'Job Zako haiwajibiki kwa malipo yoyote, hasara au makubaliano kati yako na mtangazaji.' : 'Job Zako is not responsible for any payment, loss or agreement between you and an advertiser.'}</p></div>`;
-const findJob = id => D.jobs.jobs.find(j => j.id === id);
 
-function jobSheet(j) {
-  const st = status(j), p = parse(j.posted), ag = agencyOf(j);
-  const top = `<span class="s" style="font-weight:600">${esc(j.type === 'overseas' ? (j.country + ' · ' + (j.org || '')) : j.org)}</span><h2>${esc(j.title)}</h2><div class="row"><span class="tag ${st.cls}">${esc(st.label)}</span>${isNew(j) ? `<span class="tag new">${t('New')}</span>` : ''}</div>`;
-  const dates = `<dl class="kv">${p ? `<dt>${t('advert')}</dt><dd>${fmt(p)}</dd>` : ''}<dt>${t('closes')}</dt><dd>${esc(j.closes ? fmt(parse(j.closes)) : t('noDate'))}</dd>${j.county ? `<dt>${t('county')}</dt><dd>${esc(j.county)}</dd>` : ''}${j.needs ? `<dt>${t('needs')}</dt><dd>${esc(j.needs)}</dd>` : ''}${j.source ? `<dt>${L ? 'Chanzo' : 'Source'}</dt><dd>${esc(j.source)}</dd>` : ''}</dl>`;
-  const actions = `<div class="grid2"><button class="ghost" data-a="save" data-v="${esc(j.id)}">${saved.includes(j.id) ? t('savedB') : t('save')}</button><button class="ghost" data-a="share" data-v="${esc(j.id)}">${t('share')}</button></div>`;
-  if (j.type !== 'overseas') {
-    return sheet(top + dates + PAYW() + (j.url ? linkBtn(j.url, t('apply')) : '') + `<p class="s">${t('notgov')}</p>` + actions + `<button class="ghost bad" data-a="report" data-v="${esc(j.id)}">${t('report')}</button>`);
-  }
-  const [k, c] = agStatus(ag);
-  sheet(top + (j.pay ? `<div><span class="s">${t('pay')}</span><div class="big-n">${esc(money(j.pay, j.currency))}</div><span class="s">${esc(ksh(j.pay, j.currency))}</span></div>` : '') +
-    `<dl class="kv">${j.months ? `<dt>${t('ctr')}</dt><dd>${esc(j.months)} ${t('months')}</dd>` : ''}${j.housing != null ? `<dt>${t('house')}</dt><dd>${t(j.housing ? 'yes' : 'no')}</dd>` : ''}${j.costs ? `<dt>${t('costs')}</dt><dd>${esc(j.costs)}</dd>` : ''}</dl>` + dates +
-    (j.pay ? `<button class="ghost" data-a="calc" data-v="${esc(j.id)}">${t('calc')}</button>` : '') +
-    `<div class="box"><dl class="kv"><dt>${t('agency')}</dt><dd>${esc(ag ? ag.name : j.agency || '—')}</dd><dt>${t('lic')}</dt><dd><span class="tag ${c}">${t(k)}</span></dd></dl></div>` +
-    `<div class="box warn"><h3>${t('confirm')}</h3><ol class="steps"><li>${t('c1')}</li><li>${t('c2')}</li><li>${t('c3')}</li></ol></div>` +
-    PAYW() +
-    `<button class="go big" data-a="contact" data-v="${esc(j.id)}">${t('contact')}</button>` + (j.url ? linkBtn(j.url, t('apply'), 'ghost') : '') + actions + `<button class="ghost bad" data-a="report" data-v="${esc(j.id)}">${t('report')}</button>`);
+function render(scroll = 0) {
+  const r = cur(), pg = PAGES[r.p](r);
+  const left = r.p === 'home' ? `<span class="logo">JZ</span>` : `<button class="ib" data-a="back" aria-label="${X('Back', 'Rudi')}">${ic('back', 20, 2.4)}</button>`;
+  const right = (pg.right || '') + (r.p === 'home' ? `<button class="ib" data-a="lang" aria-label="Language">${L ? 'SW' : 'EN'}</button>` : `<button class="ib" data-a="home" aria-label="${X('Home', 'Mwanzo')}">${ic('home', 19)}</button>`);
+  $('app').innerHTML = `<header class="top">${left}<h1${r.p === 'home' ? ' style="font-size:22px"' : ''}>${esc(pg.title)}</h1>${right}</header><main class="main" id="main">${pg.body}</main>${pg.foot ? `<div class="foot">${pg.foot}</div>` : ''}`;
+  document.documentElement.lang = L ? 'sw' : 'en';
+  if (pg.list) drawList();
+  const q = $('q'); if (q) q.oninput = () => { r.q = q.value; drawList(); };
+  if (pg.after) pg.after();
+  $('main').scrollTop = scroll;
 }
-let copyText = '';
-function contactSheet(j) {
-  const ag = agencyOf(j) || {};
-  copyText = L ? `Hujambo, niliona tangazo lenu la kazi ya ${j.title} nchini ${j.country} kwenye Job Zako. Tafadhali nitumie jina la mwajiri, nambari yenu ya leseni ya NEA, mshahara, masharti ya mkataba na gharama zozote kwangu. Asante.` : `Hello, I saw your advert for ${j.title} in ${j.country} on Job Zako. Please share the employer's name, your NEA licence number, the salary, contract terms and any costs to me. Thank you.`;
-  const contacts = [ag.phone && `<a data-pw class="ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)" href="tel:${esc(ag.phone)}">${esc(ag.phone)}</a>`, ag.email && `<a data-pw class="ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)" href="mailto:${esc(ag.email)}">${esc(ag.email)}</a>`, ag.website && linkBtn(ag.website.startsWith('http') ? ag.website : 'https://' + ag.website, esc(ag.website), 'ghost')].filter(Boolean).join('');
-  sheet(`<h2>${t('contact')}</h2>${PAYW()}<h3>${t('firstmsg')}</h3><div class="box"><p id="cm" style="font-size:15px">${esc(copyText)}</p></div><button class="go" data-a="copy">${t('copy')}</button>${contacts ? `<h3>${esc(ag.name || '')}</h3>${contacts}<p class="s">${L ? 'Mawasiliano kutoka orodha ya NEA. Linganisha na yale uliyopewa.' : 'Contacts from the NEA list. Compare them with the ones you were given.'}</p>` : ''}`);
+function drawList() { const pg = PAGES[cur().p](cur()); if (pg.list && $('list')) $('list').innerHTML = pg.list(); }
+const searchBox = (r, ph) => `<label class="search">${ic('search', 19)}<input id="q" type="search" placeholder="${esc(ph)}" aria-label="${esc(ph)}" value="${esc(r.q || '')}"></label>`;
+const chips = (r, key, list) => `<div class="chips">${list.map(([v, x]) => `<button class="chip" data-a="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${(r[key] || '') === v}">${esc(x)}</button>`).join('')}</div>`;
+const seg = (r, key, list) => `<div class="seg">${list.map(([v, x]) => `<button data-a="seg" data-k="${key}" data-v="${v}" aria-pressed="${(r[key] || list[0][0]) === v}">${esc(x)}</button>`).join('')}</div>`;
+const safe = (txt) => `<button class="safe" data-a="warn">${ic('shield', 20)}<span>${esc(txt)}</span><b>${X('Why?', 'Kwa nini?')}</b></button>`;
+const empty = (txt, btn = '') => `<div class="empty">${esc(txt)}${btn}</div>`;
+const tabBtn = (a, v, icon, title, sub, num, bg, fg) => `<button class="tab" data-a="${a}" data-v="${esc(v)}">${lg(icon, bg, fg)}<span class="rt"><b>${esc(title)}</b><small>${esc(sub)}</small></span>${num !== '' && num != null ? `<span class="n">${num}</span>` : ''}${CHEV}</button>`;
+
+/* ---------- Job rows ---------- */
+function jobRow(j) {
+  const st = status(j), c = cat(j);
+  const icon = c === 'overseas' ? lg('plane', '#fff0ee', '#e0432f') : c === 'private' ? lg('brief', '#fff3d6', '#9a6400') : lg('bld');
+  const ag = c === 'overseas' ? agencyOf(j) : null;
+  const sub = c === 'overseas' ? `${esc(j.country || '')} · ${X('via', 'kupitia')} ${esc(tc(ag ? ag.name : j.agency || j.org || ''))}` : `${esc(tc(j.org))}${j.county ? ' · ' + esc(j.county) : ''}`;
+  return `<button class="row" data-a="job" data-v="${esc(j.id)}">${icon}<span class="rt"><span class="t">${esc(tc(j.title))}</span><span class="m">${sub}</span><span class="meta"><span class="b ${st.cls}">${esc(st.label)}</span>${isNew(j) ? `<span class="b blu">${X('New', 'Mpya')}</span>` : ''}${j.pay ? `<span class="d">${esc(money(j.pay, j.currency))}</span>` : ''}<span class="d">${ic('cal', 14)}${esc(st.due)}</span></span></span>${saved.includes(j.id) ? `<span class="chev" style="color:#2346e8">${ic('save', 18)}</span>` : CHEV}</button>`;
 }
-function calcSheet(j) {
-  sheet(`<h2>${t('calc')}</h2><div class="grid2"><label class="f">${t('pay')}<input class="field" id="k1" type="number" inputmode="decimal" value="${esc(j.pay)}"></label><label class="f">${L ? 'KSh kwa 1 ' : 'KSh for 1 '}${esc(j.currency)}<input class="field" id="kr" type="number" inputmode="decimal" step="any" value="${RATE[j.currency] || 1}"></label><label class="f">${L ? 'Kodi kwa mwezi' : 'Rent a month'}<input class="field" id="k2" type="number" inputmode="decimal" value="${j.housing ? 0 : Math.round(j.pay * 0.3)}"></label><label class="f">${L ? 'Chakula na usafiri' : 'Food and transport'}<input class="field" id="k3" type="number" inputmode="decimal" value="${Math.round(j.pay * 0.15)}"></label></div><div class="box" id="ko" aria-live="polite"></div><p class="s">${L ? 'Makadirio tu. Weka kiwango cha leo cha ubadilishaji. Kodi na makato hayajajumuishwa.' : 'An estimate only. Enter today’s exchange rate. Tax and deductions are not included.'}</p>`);
-  const run = () => { const n = id => Math.max(0, +$(id).value || 0); const left = (n('k1') - n('k2') - n('k3')) * n('kr'); $('ko').innerHTML = `<span class="s">${L ? 'Unaweza kubaki na takriban' : 'You could keep about'}</span><div class="big-n">KSh ${Math.round(left).toLocaleString('en-KE')}</div><span class="s">${L ? 'kwa mwezi' : 'a month'}</span>`; };
-  ['k1', 'kr', 'k2', 'k3'].forEach(id => $(id).oninput = run); run();
+const jobList = list => list.length ? `<div class="card">${list.map(jobRow).join('')}</div>` : '';
+let saved = store.get('saved', []);
+
+/* ---------- Pages ---------- */
+const PAGES = {
+  home(r) {
+    const g = govJobs().filter(openJob).length, nv = D.agencies.agencies.filter(a => agStatus(a) === 'valid').length;
+    const u = updatedLine();
+    return { title: 'Job Zako', body:
+      `<button class="search" data-a="go" data-v="search" style="text-align:left">${ic('search', 19)}<span>${X('Search any job or agency', 'Tafuta kazi au wakala')}</span></button>` +
+      (u ? `<span class="upd"><i></i>${esc(u)}</span>` : '') + (offline ? `<div class="info">${ic('info')}${X('You are offline. Showing jobs saved on your phone.', 'Huna mtandao. Unaona kazi zilizohifadhiwa.')}</div>` : '') +
+      tabBtn('go', 'gov', 'gov', X('Government jobs', 'Kazi za serikali'), X('National, county, state corporations', 'Kitaifa, kaunti, mashirika'), g, '#eef1fe', '#2346e8') +
+      tabBtn('go', 'over', 'plane', X('Overseas jobs & agencies', 'Kazi za ng’ambo na mawakala'), X('Licensed agencies only', 'Mawakala wenye leseni pekee'), nv || '', '#fff0ee', '#e0432f') +
+      tabBtn('go', 'workers', 'user', X('Workers', 'Wafanyakazi'), X('Post your skills or find a worker', 'Weka ujuzi wako au pata mfanyakazi'), '', '#e3f6ee', '#08704f') +
+      tabBtn('go', 'cv', 'cv', X('CV maker', 'Tengeneza CV'), X('Make a free CV in 5 minutes', 'Tengeneza CV bure kwa dakika 5'), '', '#f1ecff', '#6a3fd1') +
+      tabBtn('go', 'scam', 'shield', X('Scam check', 'Kagua utapeli'), X('Paste a job message to check it', 'Bandika ujumbe wa kazi uukague'), '', '#fff3d6', '#9a6400') +
+      tabBtn('go', 'more', 'more', X('More', 'Zaidi'), X('Online jobs, employers, help', 'Kazi mtandaoni, waajiri, msaada'), '', '#f0f1f5', '#3a4058') };
+  },
+  search(r) {
+    return { title: X('Search', 'Tafuta'), body: searchBox(r, X('Job, county, country or agency', 'Kazi, kaunti, nchi au wakala')) + '<div id="list" style="display:contents"></div>',
+      after() { setTimeout(() => $('q')?.focus(), 50); },
+      list() {
+        const s = (r.q || '').trim().toLowerCase();
+        if (s.length < 2) return `<span class="note">${X('Type at least 2 letters.', 'Andika angalau herufi 2.')}</span>`;
+        const jobs = sortJobs(D.jobs.jobs.filter(j => openJob(j) && hit(j, s))).slice(0, 40);
+        const ags = D.agencies.agencies.filter(a => hit({ n: a.name, l: a.licence }, s)).slice(0, 15);
+        return (jobs.length ? `<span class="grp">${X('Jobs', 'Kazi')} · ${jobs.length}</span>${jobList(jobs)}` : '') +
+          (ags.length ? `<span class="grp">${X('Agencies', 'Mawakala')} · ${ags.length}</span><div class="card">${ags.map(agRow).join('')}</div>` : '') +
+          (!jobs.length && !ags.length ? empty(X('Nothing found. Try another word.', 'Hakuna kilichopatikana. Jaribu neno lingine.')) : '');
+      } };
+  },
+  gov(r) {
+    const all = govJobs().filter(openJob);
+    return { title: X('Government jobs', 'Kazi za serikali'), body:
+      `<span class="note">${X('Choose a type. Government jobs are free to apply on official sites.', 'Chagua aina. Kazi za serikali ni bure kuomba kwenye tovuti rasmi.')}</span>` +
+      GOV.map(([k, icon, n, s, bg, fg]) => tabBtn('go', 'list:' + k, icon, n[L], s[L], all.filter(j => cat(j) === k).length, bg, fg)).join('') };
+  },
+  list(r) {
+    const g = GOV.find(x => x[0] === r.cat), isCo = r.cat === 'county';
+    const base = r.cat === 'private' ? D.jobs.jobs.filter(j => cat(j) === 'private') : govJobs().filter(j => cat(j) === r.cat);
+    const counties = isCo ? [...new Set(base.map(j => j.county).filter(Boolean))].sort() : [];
+    const title = r.cat === 'private' ? X('Company & NGO jobs', 'Kazi za kampuni na NGO') : g[2][L];
+    return { title, body:
+      searchBox(r, isCo ? X('Search job or county', 'Tafuta kazi au kaunti') : X('Search job', 'Tafuta kazi')) +
+      chips(r, 'f', [['', isCo ? X('All counties', 'Kaunti zote') : X('All', 'Zote')], ...counties.map(c => [c, c]), ['open', X('Open only', 'Zilizo wazi')], ['saved', X('Saved', 'Zilizohifadhiwa')]]) +
+      '<div id="list" style="display:contents"></div>' +
+      (r.cat === 'private' ? safe(X('Never pay to get a job.', 'Usilipe ili upate kazi.')) : ''),
+      list() {
+        const s = (r.q || '').trim().toLowerCase(), f = r.f || '';
+        const l = sortJobs(base.filter(j => hit(j, s) && (f === 'open' ? openJob(j) : f === 'saved' ? saved.includes(j.id) : f ? j.county === f && openJob(j) : openJob(j))));
+        return `<span class="note">${l.length} ${X(l.length === 1 ? 'job' : 'jobs', 'kazi')} · ${X('closing soonest first', 'zinazofungwa mapema kwanza')}</span>` + (jobList(l) ||
+          empty(r.cat === 'private' ? X('No company jobs yet. Employers can post for free.', 'Bado hakuna kazi za kampuni. Waajiri wanaweza kutangaza bure.') : X('No open jobs of this type today. We check every morning.', 'Hakuna kazi wazi za aina hii leo. Tunakagua kila asubuhi.'),
+            r.cat === 'private' ? `<button class="btn o sm" data-a="go" data-v="post">${X('Post a job', 'Tangaza kazi')}</button>` : `<button class="btn o sm" data-a="go" data-v="sites">${X('See official job sites', 'Ona tovuti rasmi za kazi')}</button>`));
+      } };
+  },
+  job(r) {
+    const j = D.jobs.jobs.find(x => x.id === r.id); if (!j) return { title: '', body: '' };
+    const st = status(j), c = cat(j), p = parse(j.posted), ag = agencyOf(j), gv = !['overseas', 'private'].includes(c);
+    const kind = c === 'overseas' ? X('Overseas', 'Ng’ambo') : c === 'private' ? X('Company', 'Kampuni') : (GOV.find(g => g[0] === c) || GOV[0])[2][L];
+    const kv = [[X('Advertised', 'Ilitangazwa'), p && fmt(p)], [X('Closes', 'Inafungwa'), j.closes ? fmt(parse(j.closes)) + (st.k === 'open' || st.k === 'soon' ? ' · ' + (daysTo(parse(j.closes)) === 0 ? X('today', 'leo') : X(`${daysTo(parse(j.closes))} days left`, `siku ${daysTo(parse(j.closes))}`)) : '') : X('Not given: check the advert', 'Haijatolewa: angalia tangazo')],
+      [X('Location', 'Mahali'), j.country || j.county || j.location], [X('Pay a month', 'Mshahara kwa mwezi'), j.pay && money(j.pay, j.currency)], [X('Contract', 'Mkataba'), j.months && j.months + X(' months', ' miezi')],
+      [X('Housing', 'Nyumba'), j.housing != null && (j.housing ? X('Provided', 'Inatolewa') : X('Not provided', 'Haitolewi'))], [X('Costs to you', 'Gharama zako'), j.costs], [X('You need', 'Unahitaji'), j.needs], [X('Source', 'Chanzo'), j.source]].filter(x => x[1]);
+    return { title: X('Job details', 'Maelezo ya kazi'), right: `<button class="ib" data-a="save" data-v="${esc(j.id)}" aria-label="${X('Save', 'Hifadhi')}" style="${saved.includes(j.id) ? 'color:#2346e8;border-color:#cdd6fb' : ''}">${ic('save', 18)}</button>`,
+      body: `<div class="hd">${c === 'overseas' ? lg('plane', '#fff0ee', '#e0432f', 48) : lg('bld', '', '', 48)}<h2>${esc(tc(j.title))}</h2><span class="m" style="font-size:14px;white-space:normal">${esc(tc(j.org || (ag && ag.name) || ''))}</span><span class="meta"><span class="b ${st.cls}">${esc(st.label)}</span><span class="b gry">${esc(kind)}</span>${isNew(j) ? `<span class="b blu">${X('New', 'Mpya')}</span>` : ''}</span></div>` +
+        `<div class="card">${kv.map(([a, b]) => `<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>` +
+        (j.details ? `<div class="card" style="padding:14px"><p class="p">${esc(j.details)}</p></div>` : '') +
+        (c === 'overseas' ? `<div class="card"><button class="row" data-a="agency" data-v="${esc(ag ? ag.id : '')}" style="align-items:center">${lg('bld')}<span class="rt"><span class="t">${esc(tc(ag ? ag.name : j.agency || X('Agency not named', 'Wakala hajatajwa')))}</span><span class="meta">${agBadge(ag)}</span></span>${ag ? CHEV : ''}</button></div>` : '') +
+        safe(gv ? X('Government jobs are free. Never pay.', 'Kazi za serikali ni bure. Usilipe.') : c === 'overseas' ? X('Confirm the agency and the embassy before you pay.', 'Thibitisha wakala na ubalozi kabla ya kulipa.') : X('Never pay to get a job.', 'Usilipe ili upate kazi.')) +
+        `<div class="g2"><button class="btn o sm" data-a="share" data-v="${esc(j.id)}">${ic('share', 17)}${X('Share', 'Shiriki')}</button><button class="btn o sm" data-a="report" data-v="${esc(j.id)}" style="color:#b3261e">${X('Report', 'Ripoti')}</button></div>`,
+      foot: j.url ? `<a class="btn" href="${esc(href(j.url))}" ${gv && official(j.url) ? '' : 'data-pw'} target="_blank" rel="noopener">${gv ? X('Apply on official site', 'Omba kwenye tovuti rasmi') : X('Open the advert', 'Fungua tangazo')} ${ic('ext', 18, 2.2)}</a>` : (c === 'overseas' && ag ? `<button class="btn" data-a="agency" data-v="${esc(ag.id)}">${X('Contact the agency', 'Wasiliana na wakala')}</button>` : '') };
+  },
+  over(r) {
+    const tabv = r.tab || 'jobs';
+    const ojobs = D.jobs.jobs.filter(j => cat(j) === 'overseas' && openJob(j));
+    const ok = ojobs.filter(j => agStatus(agencyOf(j)) === 'valid');
+    const nv = D.agencies.agencies.filter(a => agStatus(a) === 'valid').length, nb = D.agencies.agencies.length - nv;
+    const top = seg(r, 'tab', [['jobs', X('Overseas jobs', 'Kazi ng’ambo') + ' · ' + ok.length], ['ag', X('Agencies', 'Mawakala') + ' · ' + D.agencies.agencies.length.toLocaleString('en-KE')]]);
+    if (tabv === 'jobs') return { title: X('Overseas jobs & agencies', 'Ng’ambo na mawakala'), body: top +
+      searchBox(r, X('Search job or country', 'Tafuta kazi au nchi')) + safe(X('Confirm the agency and the embassy before you pay.', 'Thibitisha wakala na ubalozi kabla ya kulipa.')) + '<div id="list" style="display:contents"></div>',
+      list() {
+        const s = (r.q || '').trim().toLowerCase();
+        const l = sortJobs(ok.filter(j => hit({ ...j, a: (agencyOf(j) || {}).name }, s)));
+        return jobList(l) || empty(X('No overseas jobs posted yet. Only jobs from agencies with a valid NEA licence are shown here.', 'Bado hakuna kazi za ng’ambo. Hapa zinaonyeshwa tu kazi za mawakala wenye leseni halali ya NEA.'),
+          `<button class="btn o sm" data-a="seg" data-k="tab" data-v="ag">${X('See licensed agencies', 'Ona mawakala wenye leseni')}</button><a class="btn o sm" href="https://www.neaims.go.ke" target="_blank" rel="noopener">${X('NEA job board', 'Kazi za NEA')} ${ic('ext', 16)}</a>`) +
+          (ojobs.length > ok.length ? `<span class="note">${X('Jobs from agencies without a valid licence are hidden.', 'Kazi za mawakala wasio na leseni halali zimefichwa.')}</span>` : '');
+      } };
+    return { title: X('Overseas jobs & agencies', 'Ng’ambo na mawakala'), body: top +
+      searchBox(r, X('Agency name or licence number', 'Jina la wakala au nambari ya leseni')) +
+      chips(r, 'f', [['', X('Licence valid', 'Leseni halali') + ' · ' + nv], ['bad', X('Not valid', 'Si halali') + ' · ' + nb]]) +
+      `<span class="note">${X('From the NEA register', 'Kutoka orodha ya NEA')} · ${esc(D.agencies.updated ? fmt(new Date(D.agencies.updated)) : '')}</span><div id="list" style="display:contents"></div>`,
+      list() {
+        const s = (r.q || '').trim().toLowerCase();
+        const l = D.agencies.agencies.filter(a => (r.f === 'bad' ? agStatus(a) !== 'valid' : agStatus(a) === 'valid') && hit({ n: a.name, l: a.licence, e: a.email }, s));
+        if (!l.length) return s ? `<div class="empty"><span class="b bad">${X('Not found', 'Haikupatikana')}</span>${X('No agency with that name or number is on the NEA list. It may be spelt differently. Check on neaims.go.ke before you go further.', 'Hakuna wakala mwenye jina au nambari hiyo kwenye orodha ya NEA. Huenda limeandikwa tofauti. Kagua kwenye neaims.go.ke kabla ya kuendelea.')}<a class="btn o sm" href="https://www.neaims.go.ke" target="_blank" rel="noopener">neaims.go.ke ${ic('ext', 16)}</a></div>` : empty('—');
+        return `<div class="card">${l.slice(0, 60).map(agRow).join('')}</div>` + (l.length > 60 ? `<span class="note">${X(`Showing 60 of ${l.length}. Search to find others.`, `Inaonyesha 60 kati ya ${l.length}. Tafuta kupata wengine.`)}</span>` : '');
+      } };
+  },
+  agency(r) {
+    const a = D.agencies.agencies.find(x => x.id === r.id); if (!a) return { title: '', body: '' };
+    const k = agStatus(a), jobs = D.jobs.jobs.filter(j => cat(j) === 'overseas' && agencyOf(j) === a && openJob(j));
+    const band = k === 'valid' ? `<div class="band ok">${ic('check', 18, 3)}${X('Licence valid until ', 'Leseni halali hadi ')}${esc(a.expires ? fmt(parse(a.expires)) : '—')}</div>` : `<div class="band bad">${ic('x', 18, 3)}${k === 'pending' ? X('Being checked by NEA', 'Inakaguliwa na NEA') : X('Licence not valid', 'Leseni si halali')}${a.expires ? X(' · expired ', ' · iliisha ') + esc(fmt(parse(a.expires))) : ''}</div>`;
+    const acts = [...(a.website ? [['website', href(a.website)]] : []), ...Object.entries(a.socials || {}).filter(([s, u]) => SOC[s] && u && s !== 'website'), ...(a.phone ? [['phone', 'tel:' + a.phone.replace(/[^\d+]/g, '')]] : []), ...(a.email ? [['email', 'mailto:' + a.email.split(/[\/,; ]/)[0]]] : [])];
+    const actLabel = s => s === 'phone' ? X('Call', 'Piga') : s === 'email' ? 'Email' : SOC[s][L];
+    return { title: X('Agency', 'Wakala'), body:
+      `<div class="card"><div class="hd" style="border:0;border-radius:0">${lg('bld', '', '', 48)}<h2 style="font-size:21px">${esc(tc(a.name))}</h2><span class="m" style="font-size:14px;white-space:normal">${esc(a.service ? tc(a.service) : X('Recruitment agency', 'Wakala wa ajira'))}${jobs.length ? ' · ' + jobs.length + X(' jobs', ' kazi') : ''}</span></div>${band}</div>` +
+      (acts.length ? `<div class="acts">${acts.slice(0, 8).map(([s, u]) => `<a class="act" href="${esc(u)}" data-pw target="_blank" rel="noopener"><i>${SOCICON[s] || socLetter(s, SOCCOL[s])}</i>${esc(actLabel(s))}</a>`).join('')}</div>` : '') +
+      `<div class="card">${[[X('Licence no.', 'Nambari ya leseni'), a.licence], [X('Licence type', 'Aina ya leseni'), a.service && tc(a.service)], ['Email', a.email], [X('Phone', 'Simu'), a.phone], [X('Office', 'Ofisi'), a.office], [X('Checked', 'Imekaguliwa'), X('NEA register', 'Orodha ya NEA') + (D.agencies.updated ? ', ' + fmt(new Date(D.agencies.updated)) : '')]].filter(x => x[1]).map(([x, y]) => `<div class="kv"><span>${esc(x)}</span><b>${esc(y)}</b></div>`).join('')}</div>` +
+      (k === 'valid' ? (jobs.length ? `<span class="grp">${X('Jobs from this agency', 'Kazi za wakala huyu')}</span>${jobList(jobs)}` : '') : `<div class="err">${X('Do not deal with an agency whose licence is not valid.', 'Usishughulike na wakala ambaye leseni yake si halali.')}</div>`) +
+      safe(X('Agencies may ask for fees. Check first.', 'Mawakala wanaweza kuomba ada. Kagua kwanza.')) +
+      `<a class="btn o" href="https://www.neaims.go.ke" target="_blank" rel="noopener">${X('Confirm on NEA website', 'Thibitisha kwenye tovuti ya NEA')} ${ic('ext', 17, 2.2)}</a>` +
+      `<span class="note">${X('Links come from the agency’s own website. Fake pages copy agency names.', 'Viungo vimetoka kwenye tovuti ya wakala. Kurasa bandia huiga majina ya mawakala.')}</span>` };
+  },
+  workers(r) {
+    const tabv = r.tab || 'find';
+    const top = seg(r, 'tab', [['find', X('Find a worker', 'Pata mfanyakazi')], ['post', X('Post my skills', 'Weka ujuzi wangu')]]);
+    if (tabv === 'post') return profileForm(top);
+    return { title: X('Workers', 'Wafanyakazi'), body: top + searchBox(r, X('Search profession or county', 'Tafuta taaluma au kaunti')) +
+      chips(r, 'f', [['', X('All', 'Wote')], ['exp', X('Learned on the job', 'Walijifunza kazini')], ['cert', X('Certified', 'Wenye vyeti')], ['abroad', X('Ready for abroad', 'Tayari ng’ambo')]]) +
+      `<span class="note">${X('Numbers stay hidden until the worker accepts.', 'Nambari zinafichwa hadi mfanyakazi akubali.')}</span><div id="list" style="display:contents"></div>`,
+      list() {
+        const s = (r.q || '').trim().toLowerCase(), f = r.f;
+        const l = (D.workers.workers || []).filter(w => hit(w, s) && (!f || (f === 'exp' ? (w.learned || []).length : f === 'cert' ? w.certs && !/^none$/i.test(w.certs) : /abroad/i.test(w.wants || ''))));
+        const COL = [['#eef1fe', '#2346e8'], ['#fff0ee', '#e0432f'], ['#e3f6ee', '#08704f'], ['#fff3d6', '#9a6400'], ['#f1ecff', '#6a3fd1']];
+        return l.length ? `<div class="card">${l.map((w, i) => `<div class="row"><button data-a="worker" data-v="${esc(w.id)}" style="all:unset;cursor:pointer;display:flex;gap:12px;flex:1;min-width:0"><span class="av" style="background:${COL[i % 5][0]};color:${COL[i % 5][1]}">${esc(String(w.name || '?')[0])}</span><span class="rt"><span class="t">${esc(w.name)} · ${esc(w.profession)}</span><span class="m">${esc(w.years)} ${X('years', 'miaka')} · ${esc(w.county)}</span><span class="meta">${(w.learned || []).length ? `<span class="b ok">${X('Learned on the job', 'Alijifunza kazini')}</span>` : ''}${w.certs && !/^none$/i.test(w.certs) ? `<span class="b blu">${esc(w.certs)}</span>` : ''}</span></span></button><button class="mini" data-a="go" data-v="req:${esc(w.id)}">${X('Request', 'Omba')}</button></div>`).join('')}</div>` : empty(X('No workers match. Try another word.', 'Hakuna mfanyakazi anayelingana. Jaribu neno lingine.'));
+      } };
+  },
+  worker(r) {
+    const w = (D.workers.workers || []).find(x => x.id === r.id); if (!w) return { title: '', body: '' };
+    const rows = [[X('Experience', 'Uzoefu'), `${w.years} ${X('years', 'miaka')}`], [X('How they learned', 'Alivyojifunza'), (w.learned || []).join(', ')], [X('Certificates', 'Vyeti'), w.certs || X('None', 'Hakuna')], [X('Skills', 'Ujuzi'), w.skills], [X('Languages', 'Lugha'), w.languages], [X('County', 'Kaunti'), w.county], [X('Wants work in', 'Anataka kazi'), w.wants], [X('Passport', 'Pasipoti'), w.passport], [X('Available', 'Anapatikana'), w.available]].filter(x => x[1]);
+    return { title: X('Worker', 'Mfanyakazi'), body: `<div class="hd"><span class="av" style="background:#eef1fe;color:#2346e8;width:52px;height:52px;font-size:20px">${esc(String(w.name)[0])}</span><h2>${esc(w.name)} · ${esc(w.profession)}</h2>${w.about ? `<p class="p">${esc(w.about)}</p>` : ''}</div><div class="card">${rows.map(([a, b]) => `<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div><span class="note">${X('Details are given by the worker. Employers: check skills before you hire.', 'Maelezo yametolewa na mfanyakazi. Waajiri: kagueni ujuzi kabla ya kuajiri.')}</span>`,
+      foot: `<button class="btn" data-a="go" data-v="req:${esc(w.id)}">${X('Request contact', 'Omba mawasiliano')}</button>` };
+  },
+  req(r) {
+    return { title: X('Request contact', 'Omba mawasiliano'), body: `<span class="note">${X('For employers and agencies. Job Zako asks the worker first. If they accept, we send you their number.', 'Kwa waajiri na mawakala. Job Zako itamuuliza mfanyakazi kwanza. Akikubali, tutakutumia nambari yake.')} ID: ${esc(r.id)}</span>` +
+      fld('r1', X('Your name', 'Jina lako'), 'autocomplete="name"') + fld('r2', X('Company or agency', 'Kampuni au wakala')) + fld('r3', X('NEA licence no. (for jobs abroad)', 'Nambari ya leseni ya NEA (kazi za ng’ambo)')) + fld('r4', X('Your phone or email', 'Simu au barua pepe yako')) +
+      `<label class="f">${X('Which job is it for?', 'Ni kwa kazi gani?')}<textarea class="field" id="r5" rows="3"></textarea></label><div id="ferr" class="err" hidden></div>`,
+      foot: `<button class="btn" data-a="sendreq" data-v="${esc(r.id)}">${X('Send request', 'Tuma ombi')}</button>` };
+  },
+  cv: r => cvPage(r),
+  cvview: r => cvView(r),
+  scam(r) {
+    return { title: X('Scam check', 'Kagua utapeli'), body:
+      `<span class="note" style="font-size:14px">${X('Paste a job message from WhatsApp, TikTok or Facebook.', 'Bandika ujumbe wa kazi kutoka WhatsApp, TikTok au Facebook.')}</span>` +
+      `<textarea class="field" id="msg" rows="5" placeholder="${X('Paste the message here', 'Bandika ujumbe hapa')}">${esc(r.msg || '')}</textarea>` +
+      `<div class="g2"><button class="btn sm" data-a="scan">${X('Check message', 'Kagua ujumbe')}</button><button class="btn o sm" data-a="ex">${X('Try an example', 'Jaribu mfano')}</button></div><div id="res" style="display:contents">${r.res || ''}</div>` +
+      ((D.alerts.alerts || []).length ? `<span class="grp">${X('Recent official warnings', 'Tahadhari rasmi za karibuni')}</span><div class="card">${D.alerts.alerts.map(a => `<a class="row" href="${esc(a.url)}" target="_blank" rel="noopener" style="align-items:center"><span class="rt"><span class="t" style="font-size:14px">${esc(a.title)}</span><span class="m">${esc(a.org)}${a.date ? ' · ' + esc(fmt(parse(a.date))) : ''}</span></span><span class="chev">${ic('ext', 16)}</span></a>`).join('')}</div>` : '') };
+  },
+  more(r) {
+    const mr = (a, v, icon, ti, s, bg, fg) => `<button class="row" data-a="${a}" data-v="${esc(v)}" style="align-items:center">${lg(icon, bg || '#f0f1f5', fg || '#3a4058', 38)}<span class="rt"><span class="t">${esc(ti)}</span><span class="m">${esc(s)}</span></span>${CHEV}</button>`;
+    return { title: X('More', 'Zaidi'), body:
+      `<span class="grp">${X('Find more work', 'Pata kazi zaidi')}</span><div class="card">` + mr('go', 'list:private', 'brief', X('Company & NGO jobs', 'Kazi za kampuni na NGO'), X('Posted directly on Job Zako', 'Zimetangazwa moja kwa moja Job Zako'), '#eef1fe', '#2346e8') + mr('go', 'sites', 'globe', X('Online job sites', 'Tovuti za kazi'), X('BrighterMonday, Ajira and more', 'BrighterMonday, Ajira na zaidi'), '#e3f6ee', '#08704f') + mr('go', 'saved', 'save', X('Saved jobs', 'Kazi zilizohifadhiwa'), saved.length + X(' saved', ' zimehifadhiwa'), '#eef1fe', '#2346e8') + '</div>' +
+      `<span class="grp">${X('For employers', 'Kwa waajiri')}</span><div class="card">` + mr('go', 'post', 'plus', X('Post a job', 'Tangaza kazi'), X('Upload a PDF, Excel or photo', 'Pakia PDF, Excel au picha'), '#fff3d6', '#9a6400') + '</div>' +
+      `<span class="grp">${X('App', 'Programu')}</span><div class="card">` + mr('lang', '', 'globe', X('Language', 'Lugha'), L ? 'Kiswahili · tap for English' : 'English · tap for Kiswahili') +
+      (C.MPESA_TILL ? mr('go', 'support', 'heart', X('Support Job Zako', 'Saidia Job Zako'), X('Donate to keep it free', 'Changia ibaki bure'), '#fff0ee', '#e0432f') : '') +
+      mr('go', 'terms', 'info', X('Terms and safety', 'Masharti na usalama'), X('Disclaimer and safety tips', 'Ilani na vidokezo vya usalama')) + mr('go', 'contact', 'phone', X('Contact us', 'Wasiliana nasi'), C.SUPPORT_PHONE || '') + '</div>' +
+      `<span class="note" style="text-align:center">Job Zako v2 · ${X('Made in Kenya', 'Imetengenezwa Kenya')}</span>` };
+  },
+  saved(r) {
+    const l = sortJobs(D.jobs.jobs.filter(j => saved.includes(j.id)));
+    return { title: X('Saved jobs', 'Kazi zilizohifadhiwa'), body: jobList(l) || empty(X('Tap the bookmark on a job to save it here.', 'Gusa alama ya kuhifadhi kwenye kazi ili ihifadhiwe hapa.')) };
+  },
+  sites(r) {
+    const g = (title, list) => `<span class="grp">${esc(title)}</span><div class="card">${list.map(([n, w, d]) => `<a class="row" href="https://${d}" target="_blank" rel="noopener" style="align-items:center"><span class="rt"><span class="t">${n}</span><span class="m">${w} · ${d}</span></span><span class="chev">${ic('ext', 16)}</span></a>`).join('')}</div>`;
+    return { title: X('Online job sites', 'Tovuti za kazi'), body: `<div class="info">${ic('shieldok')}${X('Genuine sites are free to join. Never pay for an account or a job.', 'Tovuti halali ni bure kujiunga. Usilipe kwa akaunti au kazi.')}</div>` +
+      g(X('Official government sites', 'Tovuti rasmi za serikali'), [['PSC Jobs', X('National government jobs', 'Kazi za serikali kuu'), 'psckjobs.go.ke'], ['NEA', X('Overseas jobs and agencies', 'Kazi za ng’ambo na mawakala'), 'www.neaims.go.ke'], ['Ajira Digital', X('Free online work training', 'Mafunzo ya kazi mtandaoni'), 'ajira.go.ke'], ['Kenya Foreign Affairs', X('Embassies and labour offices abroad', 'Balozi na ofisi za kazi nje'), 'www.mfa.go.ke']]) +
+      g(X('Job sites in Kenya', 'Tovuti za kazi Kenya'), [['BrighterMonday', X('Private sector jobs', 'Kazi za sekta binafsi'), 'www.brightermonday.co.ke'], ['MyJobMag', X('Jobs and company info', 'Kazi na habari za kampuni'), 'www.myjobmag.co.ke'], ['Fuzu', X('Jobs and short courses', 'Kazi na kozi fupi'), 'www.fuzu.com']]) +
+      g(X('International organisations', 'Mashirika ya kimataifa'), [['UN Careers', X('United Nations jobs', 'Kazi za Umoja wa Mataifa'), 'careers.un.org'], ['UN Volunteers', X('Paid volunteer placements', 'Nafasi za kujitolea zenye posho'), 'www.unv.org']]) +
+      g(X('Online work', 'Kazi mtandaoni'), [['Upwork', X('Freelance work', 'Kazi huru'), 'www.upwork.com'], ['Fiverr', X('Sell your skills online', 'Uza ujuzi wako'), 'www.fiverr.com'], ['LinkedIn Jobs', X('Remote and international jobs', 'Kazi za mbali na kimataifa'), 'www.linkedin.com/jobs']]) +
+      `<span class="note">${X('These sites open outside Job Zako. We are not linked to them.', 'Tovuti hizi hufunguka nje ya Job Zako. Hatuhusiani nazo.')}</span>` };
+  },
+  terms(r) {
+    return { title: X('Terms and safety', 'Masharti na usalama'), body:
+      `<span class="grp">${X('Stay safe', 'Kuwa salama')}</span><div class="card">${GUIDE.map(g => `<div class="kv" style="justify-content:flex-start;gap:10px"><span style="color:#08704f">${ic('check', 16, 3)}</span><b style="text-align:left;font-weight:600">${esc(g[L])}</b></div>`).join('')}</div>` +
+      `<span class="grp">${X('Disclaimer', 'Ilani')}</span><div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px">${TERMS.map(p => `<p class="p">${esc(p[L])}</p>`).join('')}</div>` };
+  },
+  contact(r) {
+    return { title: X('Contact us', 'Wasiliana nasi'), body: `<div class="card"><div class="kv"><span>${X('Phone', 'Simu')}</span><b>${esc(C.SUPPORT_PHONE)}</b></div><div class="kv"><span>WhatsApp</span><b>+${esc(C.WHATSAPP)}</b></div></div>`,
+      foot: `<a class="btn" href="https://wa.me/${esc(C.WHATSAPP)}" target="_blank" rel="noopener">${X('Message us on WhatsApp', 'Tutumie ujumbe WhatsApp')}</a>` };
+  },
+  support(r) {
+    return { title: X('Support Job Zako', 'Saidia Job Zako'), body: `<p class="p">${X('Job Zako is free and run by a small Kenyan team. A small gift helps keep jobs updated every day.', 'Job Zako ni bure na inaendeshwa na timu ndogo ya Kenya. Mchango mdogo husaidia kusasisha kazi kila siku.')}</p><div class="info">${ic('shieldok')}${X('This is optional. It does not affect any job or profile. Job Zako never asks for money to get a job.', 'Hii ni hiari. Haiathiri kazi wala wasifu. Job Zako haiombi pesa ili upate kazi.')}</div><div class="card"><div class="kv"><span>M-Pesa Till</span><b style="font-size:20px">${esc(C.MPESA_TILL)}</b></div><div class="kv"><span>${X('Name', 'Jina')}</span><b>${esc(C.MPESA_NAME)}</b></div></div><span class="note">${X('Check this name appears before you confirm.', 'Hakikisha jina hili linaonekana kabla ya kuthibitisha.')}</span>` };
+  },
+  post: r => postPage(r),
+  postcheck: r => postCheck(r)
+};
+
+/* ---------- Agency row ---------- */
+function agRow(a) {
+  const so = a.website || Object.keys(a.socials || {}).length ? `<span class="d">${a.socials?.facebook ? FB : ''}${ic('web', 16)}</span>` : '';
+  return `<button class="row" data-a="agency" data-v="${esc(a.id)}">${lg('bld')}<span class="rt"><span class="t">${esc(tc(a.name))}</span><span class="m">${esc([a.licence, a.service && tc(a.service)].filter(Boolean).join(' · '))}</span><span class="meta">${agBadge(a)}${so}</span></span>${CHEV}</button>`;
 }
-function agencySheet(a) {
-  const [k, c] = agStatus(a), jobs = D.jobs.jobs.filter(j => j.type === 'overseas' && (j.agency === a.id || j.agency === a.licence));
-  sheet(`<h2>${esc(a.name)}</h2><span><span class="tag ${c}">${t(k)}</span></span><dl class="kv">${a.licence ? `<dt>${L ? 'Nambari ya leseni' : 'Licence no.'}</dt><dd>${esc(a.licence)}</dd>` : ''}${a.expires ? `<dt>${L ? 'Inaisha' : 'Expires'}</dt><dd>${fmt(parse(a.expires))}</dd>` : ''}${a.office ? `<dt>${L ? 'Ofisi' : 'Office'}</dt><dd>${esc(a.office)}</dd>` : ''}${a.countries ? `<dt>${L ? 'Nchi' : 'Countries'}</dt><dd>${esc(a.countries)}</dd>` : ''}${a.email ? `<dt>Email</dt><dd><a data-pw href="mailto:${esc(a.email)}">${esc(a.email)}</a></dd>` : ''}${a.phone ? `<dt>${L ? 'Simu' : 'Phone'}</dt><dd><a data-pw href="tel:${esc(a.phone)}">${esc(a.phone)}</a></dd>` : ''}</dl>` +
-    PAYW() + `<h3>${L ? 'Tovuti na mitandao ya kijamii' : 'Website and social media'}</h3>` + agencyLinks(a) +
-    `<p class="s">${L ? 'Viungo hivi vimetoka kwenye tovuti ya wakala yenyewe. Kurasa bandia hutumia majina yanayofanana: linganisha na tovuti rasmi.' : 'These links come from the agency\u2019s own website. Fake pages copy agency names, so compare with the official site.'}</p>` +
-    linkBtn('https://www.neaims.go.ke', t('confirmNea'), 'ghost').replace('data-pw ', '') + `<h3>${t('agjobs')}</h3>` +
-    (k !== 'valid' ? `<div class="box warn" style="font-size:14px">${t('hidden')}</div>` : (sortJobs(jobs).map(j => { const st = status(j); return `<button class="card" data-a="job" data-v="${esc(j.id)}"><span class="b"><span class="row" style="gap:6px;justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:6px"><h3>${esc(j.title)}</h3>${isNew(j) ? `<span class="tag new">${t('New')}</span>` : ''}</span><span class="tag ${st.cls}">${esc(st.label)}</span></span><span class="s">${esc(j.country)}</span>${j.pay ? `<span class="pay">${esc(money(j.pay, j.currency))}</span>` : ''}<span class="s">${j.posted ? t('advert') + ' ' + fmt(parse(j.posted)) + ' · ' : ''}${esc(st.due)}</span></span>${CHEV}</button>`; }).join('') || `<p class="s">—</p>`)) +
-    `<p class="s">${t('agnote')}</p>`);
-}
+
+/* ---------- Words for safety pages ---------- */
 const TERMS = [
-  ['Job Zako only shows job adverts collected from public sources or posted by advertisers. We are not an employer, recruitment agency or government body.', 'Job Zako huonyesha tu matangazo ya kazi yaliyokusanywa kutoka vyanzo vya umma au yaliyowekwa na watangazaji. Sisi si mwajiri, wakala wa ajira wala shirika la serikali.'],
-  ['We are not responsible for confirming that any job, employer or agency is real. An advert may be wrong, out of date or fake.', 'Hatuwajibiki kuthibitisha kuwa kazi, mwajiri au wakala yeyote ni wa kweli. Tangazo linaweza kuwa na makosa, limepitwa na wakati au bandia.'],
-  ['Before you apply, do your own checks: confirm the agency on neaims.go.ke and confirm the job with the employer or its official website. For jobs abroad, you can also call or visit the embassy.', 'Kabla ya kuomba, fanya ukaguzi wako mwenyewe: thibitisha wakala kwenye neaims.go.ke na uthibitishe kazi na mwajiri au tovuti yake rasmi. Kwa kazi za ng’ambo, unaweza pia kupiga simu au kutembelea ubalozi.'],
-  ['We advise you not to pay any money to anyone until you have done these checks. Job Zako never asks jobseekers for money.', 'Tunakushauri usimlipe mtu yeyote pesa hadi umefanya ukaguzi huu. Job Zako haiombi pesa kutoka kwa wanaotafuta kazi.'],
-  ['Any agreement is between you and the advertiser. To the extent the law allows, Job Zako is not liable for any loss or harm that comes from dealing with an advertiser.', 'Makubaliano yoyote ni kati yako na mtangazaji. Kwa kiwango kinachoruhusiwa na sheria, Job Zako haiwajibiki kwa hasara au madhara yoyote yanayotokana na shughuli na mtangazaji.'],
-  ['If an advert looks suspicious, report it in the app.', 'Tangazo likionekana la kutiliwa shaka, liripoti kwenye programu.']
+  ['Job Zako only shows job adverts collected from public sources or posted by advertisers. We are not an employer, recruitment agency or government body.', 'Job Zako huonyesha tu matangazo ya kazi kutoka vyanzo vya umma au watangazaji. Sisi si mwajiri, wakala wa ajira wala shirika la serikali.'],
+  ['We are not responsible for confirming that any job, employer or agency is real. An advert may be wrong, out of date or fake.', 'Hatuwajibiki kuthibitisha kuwa kazi, mwajiri au wakala ni wa kweli. Tangazo linaweza kuwa na makosa, limepitwa na wakati au bandia.'],
+  ['Do your own checks before you apply or pay: confirm the agency on neaims.go.ke and the job with the employer. For jobs abroad, call or visit the embassy.', 'Fanya ukaguzi wako kabla ya kuomba au kulipa: thibitisha wakala kwenye neaims.go.ke na kazi kwa mwajiri. Kwa kazi za ng’ambo, piga simu au tembelea ubalozi.'],
+  ['Some agencies ask for fees. Do not pay anyone until you have checked. Job Zako never asks jobseekers for money.', 'Baadhi ya mawakala huomba ada. Usimlipe mtu hadi umekagua. Job Zako haiombi pesa kutoka kwa wanaotafuta kazi.'],
+  ['Any payment or agreement is between you and the advertiser. Job Zako is not responsible for any payment, loss or deal.', 'Malipo au makubaliano yoyote ni kati yako na mtangazaji. Job Zako haiwajibiki kwa malipo, hasara au makubaliano yoyote.']
 ];
 const GUIDE = [
-  ['Search for the agency and the job on neaims.go.ke.', 'Tafuta wakala na kazi kwenye neaims.go.ke.'],
-  ['Find the phone number on the company’s own website, not only in the advert.', 'Pata nambari ya simu kwenye tovuti ya kampuni yenyewe, si kwenye tangazo pekee.'],
-  ['Ask who the employer is, the salary, hours and contract length, and who pays for the visa, ticket and medical.', 'Uliza mwajiri ni nani, mshahara, saa na muda wa mkataba, na nani analipia viza, tiketi na vipimo vya afya.'],
-  ['Read the full written contract before you agree or resign from your job.', 'Soma mkataba kamili ulioandikwa kabla ya kukubali au kuacha kazi yako.'],
-  ['Never pay to “reserve” a job, and never send money to a personal M-Pesa number.', 'Usilipe “kuhifadhi” kazi, na usitume pesa kwa nambari ya M-Pesa ya mtu binafsi.'],
-  ['Do not send your ID or passport copy until you have checked the employer. Never share PINs or SMS codes.', 'Usitume nakala ya kitambulisho au pasipoti kabla ya kumkagua mwajiri. Usishiriki PIN au misimbo ya SMS.'],
-  ['For jobs abroad, call or visit the embassy to confirm the employer and visa.', 'Kwa kazi za ng’ambo, piga simu au tembelea ubalozi kuthibitisha mwajiri na viza.'],
-  ['Stop and report if they rush you, refuse a call or offer a tourist visa for work.', 'Acha na uripoti wakikuharakisha, wakikataa simu au wakikupa viza ya utalii kufanya kazi.']
+  ['Check the licence on neaims.go.ke', 'Kagua leseni kwenye neaims.go.ke'],
+  ['Get a written contract and a receipt', 'Pata mkataba ulioandikwa na risiti'],
+  ['Jobs abroad: confirm with the embassy', 'Kazi za ng’ambo: thibitisha na ubalozi'],
+  ['Pay only a company account, never a personal M-Pesa', 'Lipa akaunti ya kampuni tu, si M-Pesa ya mtu binafsi'],
+  ['Never pay to “reserve” a job', 'Usilipe “kuhifadhi” kazi'],
+  ['Stop if they rush you or offer a tourist visa for work', 'Acha wakikuharakisha au wakikupa viza ya utalii kufanya kazi']
 ];
+function warnSheet(goHref) {
+  sheet(`<span class="wicon">${ic('shield', 24)}</span><h2>${X('Before you pay anyone', 'Kabla ya kumlipa mtu')}</h2>` +
+    GUIDE.slice(0, 3).map(g => `<span class="li"><i>${ic('check', 15, 3)}</i>${esc(g[L])}</span>`).join('') +
+    `<span class="note">${X('Job Zako is not responsible for any payment or deal.', 'Job Zako haiwajibiki kwa malipo au makubaliano yoyote.')}</span>` +
+    (goHref ? `<button class="btn" data-a="payok" data-v="${esc(goHref)}">${X('I understand, continue', 'Nimeelewa, endelea')}</button><button class="btn o" data-a="x">${X('Go back', 'Rudi')}</button>` : `<button class="btn o" data-a="go" data-v="terms">${X('More safety tips', 'Vidokezo zaidi')}</button><button class="btn" data-a="x">${X('OK', 'Sawa')}</button>`));
+}
 
-/* ---------- Scam check rules ---------- */
+/* ---------- Scam check ---------- */
 const SIGNS = [
-  [/\b(pay|send|deposit|fee|fees|lipa|tuma|ada)\b[^.]{0,60}(ksh|sh|kes|\d{3,}|m-?pesa|pesa)|(ksh|kes|sh)\.?\s?[\d,]{3,}[^.]{0,40}(fee|deposit|processing|registration|ada)/i, ['It asks you for money', 'Inakuomba pesa']],
+  [/\b(pay|send|deposit|fee|fees|lipa|tuma|ada)\b[^.]{0,60}(ksh|sh|kes|\d{3,}|m-?pesa|pesa)|(ksh|kes|sh)\.?\s?[\d,]{3,}[^.]{0,40}(fee|deposit|processing|registration|ada)/i, ['Asks you to pay a fee', 'Inakuomba ulipe ada']],
   [/tourist visa|visit(or)? visa|viza ya utalii/i, ['Work on a tourist or visit visa', 'Kazi kwa viza ya utalii']],
-  [/urgent|hurry|today only|last chance|limited (slots|space)|only \d+ (slots|left)|haraka|leo tu|nafasi chache/i, ['It rushes you', 'Inakuharakisha']],
+  [/urgent|hurry|today only|last chance|limited (slots|space)|only \d+ (slots|left)|haraka|leo tu|nafasi chache/i, ['Rushes you', 'Inakuharakisha']],
   [/no (interview|experience|papers|documents)|without (an )?interview|bila (mahojiano|uzoefu)/i, ['No interview or experience needed', 'Haihitaji mahojiano wala uzoefu']],
-  [/passport copy|id copy|copy of (your )?(id|passport)|\botp\b|\bpin\b|sms code|nakala ya (kitambulisho|pasipoti)/i, ['It asks for ID copies or codes', 'Inaomba nakala za kitambulisho au misimbo']],
-  [/guarantee|100%|hakika|hakikisho/i, ['It guarantees a job', 'Inakuhakikishia kazi']],
+  [/passport copy|id copy|copy of (your )?(id|passport)|\botp\b|\bpin\b|sms code|nakala ya (kitambulisho|pasipoti)/i, ['Asks for ID copies or codes', 'Inaomba nakala za kitambulisho au misimbo']],
+  [/guarantee|100%|hakika|hakikisho/i, ['Guarantees a job', 'Inakuhakikishia kazi']],
   [/bit\.ly|tinyurl|t\.me\/|wa\.me\/|chat\.whatsapp/i, ['Hidden or private chat link', 'Kiungo kilichofichwa au cha gumzo binafsi']],
-  [/\b07\d{8}\b|\b01\d{8}\b|\+2547\d{8}/, ['A personal phone number to pay or call', 'Nambari ya simu ya mtu binafsi']]
+  [/\b07\d{8}\b|\b01\d{8}\b|\+2547\d{8}/, ['A personal phone number', 'Nambari ya simu ya mtu binafsi']]
 ];
+function scanResult(x) {
+  const s = SIGNS.filter(r => r[0].test(x)).map(r => r[1][L]);
+  if (!s.length) return `<div class="card"><div class="band ok">${ic('check', 18, 3)}${X('No warning signs found', 'Hakuna dalili za hatari')}</div><div class="kv"><b style="text-align:left;font-weight:500">${X('This does not prove the job is real. Still check the agency before you pay.', 'Hii haithibitishi kazi ni ya kweli. Bado kagua wakala kabla ya kulipa.')}</b></div></div>`;
+  const lvl = s.length >= 2 ? X('High risk', 'Hatari kubwa') : X('Be careful', 'Kuwa makini');
+  return `<div class="card"><div class="band bad">${esc(lvl)} · ${s.length} ${X(s.length > 1 ? 'warning signs' : 'warning sign', 'dalili za hatari')}</div>${s.map(z => `<div class="kv" style="justify-content:flex-start;gap:10px"><span style="color:#b3261e">${ic('x', 16, 3)}</span><b style="text-align:left">${esc(z)}</b></div>`).join('')}</div><span class="note">${X('Still check the agency before you pay anything.', 'Bado kagua wakala kabla ya kulipa chochote.')}</span>`;
+}
 
-/* ---------- Sending to Job Zako for checking ---------- */
+/* ---------- Forms ---------- */
 function sendToJZ(subject, text) {
   const wa = String(C.WHATSAPP || '').replace(/\D/g, '');
   if (wa) window.open(`https://wa.me/${wa}?text=${encodeURIComponent(subject + '\n\n' + text)}`, '_blank');
@@ -319,129 +427,354 @@ function sendToJZ(subject, text) {
 const PHONE_ID = /(\+?\d[\d\s-]{7,}\d)|\S+@\S+\.\S+/;
 const PROFS = ['Driver', 'Heavy truck driver', 'Nurse', 'Caregiver', 'House help', 'Cook or chef', 'Waiter', 'Hotel room attendant', 'Cleaner', 'Security guard', 'Mason', 'Carpenter', 'Plumber', 'Electrician', 'Welder', 'Mechanic', 'Painter', 'Tailor', 'Hairdresser', 'Farm worker', 'Teacher', 'Accountant', 'Salesperson', 'Shop attendant', 'Warehouse worker', 'Forklift operator', 'Machine operator', 'Computer and IT', 'Other'];
 const COUNTIES = 'Baringo,Bomet,Bungoma,Busia,Elgeyo-Marakwet,Embu,Garissa,Homa Bay,Isiolo,Kajiado,Kakamega,Kericho,Kiambu,Kilifi,Kirinyaga,Kisii,Kisumu,Kitui,Kwale,Laikipia,Lamu,Machakos,Makueni,Mandera,Marsabit,Meru,Migori,Mombasa,Murang’a,Nairobi,Nakuru,Nandi,Narok,Nyamira,Nyandarua,Nyeri,Samburu,Siaya,Taita-Taveta,Tana River,Tharaka-Nithi,Trans Nzoia,Turkana,Uasin Gishu,Vihiga,Wajir,West Pokot'.split(',');
-const opt = xs => xs.map(x => `<option>${esc(x)}</option>`).join('');
-const fld = (id, label, extra = '') => `<label class="f">${label}<input class="field" id="${id}" ${extra}></label>`;
-const chip = (name, x) => `<label class="pill" style="display:inline-flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" name="${name}" value="${esc(x)}" style="width:18px;height:18px;accent-color:var(--blue)">${esc(x)}</label>`;
-function formErr(msg) { const e = $('ferr'); e.textContent = msg; e.hidden = false; e.scrollIntoView({ block: 'center' }); }
+const opt = (xs, v) => xs.map(x => `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('');
+const fld = (id, label, extra = '', v = '') => `<label class="f">${esc(label)}<input class="field" id="${id}" ${extra} value="${esc(v)}"></label>`;
+const tick = (name, x, on) => `<label class="tick"><input type="checkbox" name="${name}" value="${esc(x)}"${on ? ' checked' : ''}>${esc(x)}</label>`;
+function formErr(msg) { const e = $('ferr'); if (!e) return toast(msg); e.textContent = msg; e.hidden = false; e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 const val = id => ($(id)?.value || '').trim();
-const ticks = name => [...document.querySelectorAll(`#sh input[name="${name}"]:checked`)].map(x => x.value);
+const ticks = name => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x => x.value);
+const LEARN = ['On the job', 'Apprenticeship', 'Family business', 'Self-taught', 'Training course'];
+
+function profileForm(top) {
+  return { title: X('Workers', 'Wafanyakazi'), body: top +
+    `<div class="info">${ic('shieldok')}${X('Free. No certificate needed: experience counts. Your number is never shown.', 'Bure. Huhitaji cheti: uzoefu unatosha. Nambari yako haionyeshwi.')}</div>` +
+    fld('p1', X('First name', 'Jina la kwanza'), 'autocomplete="given-name" maxlength="30"') +
+    `<label class="f">${X('Profession', 'Taaluma')}<select class="field" id="p2">${opt(PROFS)}</select></label>` + fld('p2o', X('If other, write it here', 'Kama ni nyingine, andika hapa'), 'maxlength="40"') +
+    `<div class="g2">${fld('p3', X('Years of experience', 'Miaka ya uzoefu'), 'type="number" min="0" max="50" inputmode="numeric"')}<label class="f">${X('County', 'Kaunti')}<select class="field" id="p4">${opt(COUNTIES)}</select></label></div>` +
+    `<div class="f">${X('How did you learn your work?', 'Ulijifunzaje kazi yako?')}<div class="ticks">${LEARN.map(x => tick('learned', x)).join('')}</div></div>` +
+    fld('p5', X('Certificates (optional)', 'Vyeti (si lazima)'), 'placeholder="KCSE, trade test, driving licence…"') + fld('p6', X('Top skills', 'Ujuzi mkuu'), 'maxlength="100"') + fld('p7', X('Languages', 'Lugha'), '', 'English, Swahili') +
+    `<div class="g2"><label class="f">${X('Where do you want to work?', 'Unataka kazi wapi?')}<select class="field" id="p8">${opt(['Kenya', 'Abroad', 'Kenya or abroad'])}</select></label><label class="f">${X('Valid passport', 'Pasipoti halali')}<select class="field" id="p9">${opt(['No', 'Yes'])}</select></label></div>` +
+    `<label class="f">${X('About me (no phone numbers)', 'Kuhusu mimi (bila nambari za simu)')}<textarea class="field" id="p10" rows="3" maxlength="300"></textarea></label>` +
+    fld('p11', X('Your phone (for Job Zako only, never shown)', 'Simu yako (kwa Job Zako pekee, haionyeshwi)'), 'type="tel" inputmode="tel"') +
+    `<label class="check"><input type="checkbox" id="p12"><span>${X('I am 18 or over. I agree to this profile (without my number) being shown on Job Zako.', 'Nina miaka 18 au zaidi. Nakubali wasifu huu (bila nambari yangu) uonyeshwe Job Zako.')}</span></label><div id="ferr" class="err" hidden></div>`,
+    foot: `<button class="btn" data-a="sendprofile">${X('Send for checking', 'Tuma kwa ukaguzi')}</button>` };
+}
+
+/* ---------- CV maker ---------- */
+let cv = store.get('cv', null) || { name: '', prof: '', phone: '', email: '', county: '', summary: '', jobs: [{}], skills: '', langs: 'English, Swahili', learned: [], edu: [{}], certs: '', refs: '' };
+const saveCV = () => store.set('cv', cv);
+const CVSTEPS = [['About you', 'Kuhusu wewe'], ['Work experience', 'Uzoefu wa kazi'], ['Skills', 'Ujuzi'], ['Education', 'Elimu']];
+function readCV(step) {
+  if (step === 0) Object.assign(cv, { name: val('c_name'), prof: val('c_prof'), phone: val('c_phone'), email: val('c_email'), county: val('c_county'), summary: val('c_sum') });
+  if (step === 1) cv.jobs = cv.jobs.map((_, i) => ({ title: val('cj_t' + i), emp: val('cj_e' + i), from: val('cj_f' + i), to: val('cj_o' + i), did: val('cj_d' + i) }));
+  if (step === 2) Object.assign(cv, { skills: val('c_sk'), langs: val('c_lang'), learned: ticks('cvlearn') });
+  if (step === 3) { cv.edu = cv.edu.map((_, i) => ({ school: val('ce_s' + i), award: val('ce_a' + i), year: val('ce_y' + i) })); Object.assign(cv, { certs: val('c_cert'), refs: val('c_ref') }); }
+  saveCV();
+}
+function cvPage(r) {
+  const s = r.step || 0, bar = `<div class="steps" style="grid-template-columns:repeat(4,1fr)">${CVSTEPS.map((_, i) => `<span class="${i <= s ? 'on' : ''}"></span>`).join('')}</div>`;
+  const h = `<p class="h3">${X('Step', 'Hatua')} ${s + 1} ${X('of', 'kati ya')} 4 · ${CVSTEPS[s][L]}</p>` + bar;
+  let b = '';
+  if (s === 0) b = fld('c_name', X('Full name', 'Jina kamili'), 'autocomplete="name"', cv.name) + fld('c_prof', X('Your profession', 'Taaluma yako'), 'placeholder="e.g. Heavy truck driver"', cv.prof) +
+    `<div class="g2">${fld('c_phone', X('Phone', 'Simu'), 'type="tel" inputmode="tel"', cv.phone)}<label class="f">${X('County', 'Kaunti')}<select class="field" id="c_county"><option></option>${opt(COUNTIES, cv.county)}</select></label></div>` +
+    fld('c_email', X('Email (optional)', 'Barua pepe (si lazima)'), 'type="email" inputmode="email"', cv.email) +
+    `<label class="f">${X('About you in 2 lines', 'Kuhusu wewe kwa mistari 2')}<textarea class="field" id="c_sum" rows="3" maxlength="300" placeholder="${X('Careful, hardworking driver with 8 years on long routes.', 'Dereva makini na mchapakazi mwenye uzoefu wa miaka 8.')}">${esc(cv.summary)}</textarea></label>`;
+  if (s === 1) b = cv.jobs.map((j, i) => `<div class="card"><div class="ej"><div style="display:flex;justify-content:space-between;align-items:center"><b>${X('Job', 'Kazi')} ${i + 1}</b>${cv.jobs.length > 1 ? `<button class="ib" data-a="cvdel" data-v="jobs:${i}" aria-label="${X('Remove', 'Ondoa')}">${ic('trash', 17)}</button>` : ''}</div>` +
+    fld('cj_t' + i, X('Job title', 'Cheo'), '', j.title) + fld('cj_e' + i, X('Employer', 'Mwajiri'), '', j.emp) + `<div class="g2">${fld('cj_f' + i, X('From', 'Kuanzia'), 'placeholder="Mar 2018"', j.from)}${fld('cj_o' + i, X('To', 'Hadi'), 'placeholder="' + X('Now', 'Sasa') + '"', j.to)}</div>` +
+    `<label class="f">${X('What you did', 'Ulichofanya')}<textarea class="field" id="cj_d${i}" rows="3">${esc(j.did || '')}</textarea></label></div></div>`).join('') +
+    `<button class="btn o sm" data-a="cvadd" data-v="jobs">${ic('plus', 17, 2.4)}${X('Add another job', 'Ongeza kazi nyingine')}</button><span class="note">${X('No certificate? Add what you learned on the job. It counts.', 'Huna cheti? Ongeza ulichojifunza kazini. Kinahesabika.')}</span>`;
+  if (s === 2) b = `<label class="f">${X('Your skills', 'Ujuzi wako')}<textarea class="field" id="c_sk" rows="4" placeholder="${X('Long-distance driving, basic vehicle repair, cargo handling', 'Kuendesha safari ndefu, ukarabati mdogo wa magari')}">${esc(cv.skills)}</textarea></label>` +
+    fld('c_lang', X('Languages', 'Lugha'), '', cv.langs) + `<div class="f">${X('How did you learn your work?', 'Ulijifunzaje kazi yako?')}<div class="ticks">${LEARN.map(x => tick('cvlearn', x, (cv.learned || []).includes(x))).join('')}</div></div>`;
+  if (s === 3) b = cv.edu.map((e, i) => `<div class="card"><div class="ej"><div style="display:flex;justify-content:space-between;align-items:center"><b>${X('School or college', 'Shule au chuo')} ${i + 1}</b>${cv.edu.length > 1 ? `<button class="ib" data-a="cvdel" data-v="edu:${i}" aria-label="${X('Remove', 'Ondoa')}">${ic('trash', 17)}</button>` : ''}</div>` +
+    fld('ce_s' + i, X('Name', 'Jina'), '', e.school) + `<div class="g2">${fld('ce_a' + i, X('Award', 'Tuzo'), 'placeholder="KCSE, Diploma…"', e.award)}${fld('ce_y' + i, X('Year', 'Mwaka'), 'inputmode="numeric"', e.year)}</div></div></div>`).join('') +
+    `<button class="btn o sm" data-a="cvadd" data-v="edu">${ic('plus', 17, 2.4)}${X('Add another', 'Ongeza nyingine')}</button>` +
+    fld('c_cert', X('Certificates and licences (optional)', 'Vyeti na leseni (si lazima)'), 'placeholder="Class CE licence, First aid…"', cv.certs) +
+    `<label class="f">${X('Referees (optional)', 'Wadhamini (si lazima)')}<textarea class="field" id="c_ref" rows="3" placeholder="${X('Name, job, phone. Or leave empty for “Available on request”.', 'Jina, kazi, simu. Au acha wazi.')}">${esc(cv.refs)}</textarea></label>`;
+  return { title: X('CV maker', 'Tengeneza CV'), body: h + b + `<div id="ferr" class="err" hidden></div>`,
+    foot: (s > 0 ? `<button class="btn o" data-a="cvstep" data-v="${s - 1}">${X('Back', 'Rudi')}</button>` : '') + `<button class="btn w2" data-a="cvstep" data-v="${s + 1}">${s < 3 ? X('Next: ', 'Ifuatayo: ') + CVSTEPS[s + 1][L] : X('See my CV', 'Ona CV yangu')}</button>` };
+}
+function cvHTML() {
+  const jobs = cv.jobs.filter(j => j.title || j.emp), edu = cv.edu.filter(e => e.school || e.award);
+  return `<div class="cvp"><h2>${esc(cv.name || X('Your name', 'Jina lako'))}</h2><span>${esc([cv.prof, cv.county, cv.phone, cv.email].filter(Boolean).join(' · '))}</span><hr>` +
+    (cv.summary ? `<span>${esc(cv.summary)}</span>` : '') +
+    (jobs.length ? `<h4>${X('WORK EXPERIENCE', 'UZOEFU WA KAZI')}</h4>` + jobs.map(j => `<span><b>${esc(j.title)}</b>${j.emp ? ', ' + esc(j.emp) : ''}${j.from || j.to ? ' · ' + esc(j.from || '') + ' – ' + esc(j.to || X('now', 'sasa')) : ''}</span>${j.did ? `<span>${esc(j.did)}</span>` : ''}`).join('') : '') +
+    (cv.skills ? `<h4>${X('SKILLS', 'UJUZI')}</h4><span>${esc(cv.skills)}</span>` : '') + ((cv.learned || []).length ? `<span>${X('Learned through: ', 'Nilijifunza kupitia: ')}${esc(cv.learned.join(', '))}</span>` : '') +
+    (cv.langs ? `<h4>${X('LANGUAGES', 'LUGHA')}</h4><span>${esc(cv.langs)}</span>` : '') +
+    (edu.length ? `<h4>${X('EDUCATION', 'ELIMU')}</h4>` + edu.map(e => `<span>${esc([e.award, e.school, e.year].filter(Boolean).join(', '))}</span>`).join('') : '') +
+    (cv.certs ? `<h4>${X('CERTIFICATES AND LICENCES', 'VYETI NA LESENI')}</h4><span>${esc(cv.certs)}</span>` : '') +
+    `<h4>${X('REFEREES', 'WADHAMINI')}</h4><span style="white-space:pre-line">${esc(cv.refs || X('Available on request', 'Watapatikana wakihitajika'))}</span></div>`;
+}
+function cvView() {
+  return { title: X('Your CV', 'CV yako'), body: cvHTML() + `<span class="note" style="text-align:center">${X('Saved on your phone only', 'Imehifadhiwa kwenye simu yako pekee')}</span>`,
+    foot: `<button class="btn o" data-a="cvstep" data-v="0">${X('Edit', 'Hariri')}</button><button class="btn w2" data-a="cvpdf">${ic('dl', 18, 2.4)}${X('Download PDF', 'Pakua PDF')}</button>` };
+}
+function loadScript(src) {
+  return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+}
+async function makePDF() {
+  await loadScript('lib/jspdf.umd.min.js');
+  const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+  const W = 210, M = 18; let y = 22;
+  const line = (txt, size = 10, bold = false, gap = 5) => {
+    doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size);
+    for (const l of doc.splitTextToSize(String(txt), W - 2 * M)) { if (y > 280) { doc.addPage(); y = 20; } doc.text(l, M, y); y += size * 0.45; }
+    y += gap - size * 0.45 + 2;
+  };
+  const head = h => { y += 2; doc.setTextColor(35, 70, 232); line(h, 10, true, 3); doc.setTextColor(17, 22, 40); };
+  doc.setTextColor(17, 22, 40); line(cv.name || 'CV', 20, true, 4);
+  doc.setTextColor(91, 97, 120); line([cv.prof, cv.county, cv.phone, cv.email].filter(Boolean).join('  ·  '), 10, false, 3);
+  doc.setDrawColor(35, 70, 232); doc.setLineWidth(0.6); doc.line(M, y, W - M, y); y += 6; doc.setTextColor(17, 22, 40);
+  if (cv.summary) line(cv.summary, 10.5);
+  const jobs = cv.jobs.filter(j => j.title || j.emp);
+  if (jobs.length) { head(X('WORK EXPERIENCE', 'UZOEFU WA KAZI')); jobs.forEach(j => { line(`${j.title || ''}${j.emp ? ', ' + j.emp : ''}`, 11, true, 1); if (j.from || j.to) line(`${j.from || ''} – ${j.to || X('now', 'sasa')}`, 9.5, false, 1); if (j.did) line(j.did, 10, false, 4); else y += 2; }); }
+  if (cv.skills) { head(X('SKILLS', 'UJUZI')); line(cv.skills); if ((cv.learned || []).length) line(X('Learned through: ', 'Nilijifunza kupitia: ') + cv.learned.join(', ')); }
+  if (cv.langs) { head(X('LANGUAGES', 'LUGHA')); line(cv.langs); }
+  const edu = cv.edu.filter(e => e.school || e.award);
+  if (edu.length) { head(X('EDUCATION', 'ELIMU')); edu.forEach(e => line([e.award, e.school, e.year].filter(Boolean).join(', '), 10, false, 2)); }
+  if (cv.certs) { head(X('CERTIFICATES AND LICENCES', 'VYETI NA LESENI')); line(cv.certs); }
+  head(X('REFEREES', 'WADHAMINI')); line(cv.refs || X('Available on request', 'Watapatikana wakihitajika'));
+  const name = 'CV ' + (cv.name || 'Job Zako').replace(/[^\w ]+/g, '').trim() + '.pdf';
+  const FS = window.Capacitor?.Plugins?.Filesystem, SH = window.Capacitor?.Plugins?.Share;
+  if (FS && SH && window.Capacitor.isNativePlatform?.()) {
+    const data = doc.output('datauristring').split(',')[1];
+    const f = await FS.writeFile({ path: name, data, directory: 'CACHE' });
+    await SH.share({ title: name, files: [f.uri], dialogTitle: X('Save or send your CV', 'Hifadhi au tuma CV yako') });
+  } else doc.save(name);
+}
+
+/* ---------- Post a job: upload and read ---------- */
+let post = { mode: 'upload', file: null, fileName: '', jobs: [], co: {} };
+const JOBWORDS = /officer|manager|driver|nurse|chef|cook|assistant|engineer|accountant|clerk|attendant|technician|teacher|cleaner|guard|waiter|waitress|operator|supervisor|mechanic|electrician|housekeeper|receptionist|caregiver|carer|plumber|welder|mason|carpenter|painter|cashier|sales|marketing|developer|analyst|coordinator|director|secretary|storekeeper|labourer|laborer|helper|maid|nanny|barista|bartender|butcher|baker|tailor|farm|agronomist|doctor|pharmacist|lecturer|tutor|intern|executive|administrator|consultant|specialist|associate|representative|agent|foreman|steward|porter|messenger|rider|loader|packer|fitter|surveyor|architect|designer|auditor|economist|statistician|planner|counsel|advocate|inspector|controller|registrar|librarian/i;
+const DATE_RX = /(\d{1,2})(?:st|nd|rd|th)?[\s\/.-]+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s\/.,-]+(\d{4})|(\d{4})-(\d{2})-(\d{2})|(\d{1,2})\/(\d{1,2})\/(\d{4})/i;
+const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+function findDate(s) {
+  const m = String(s || '').match(DATE_RX); if (!m) return '';
+  const p = n => String(n).padStart(2, '0');
+  if (m[1]) return `${m[3]}-${p(MON[m[2].toLowerCase().slice(0, 3)])}-${p(m[1])}`;
+  if (m[4]) return `${m[4]}-${m[5]}-${m[6]}`;
+  return `${m[9]}-${p(m[8])}-${p(m[7])}`;
+}
+const PAY_RX = /(ksh|kes|aed|qar|sar|omr|kwd|bhd|usd|eur|gbp|\$|£|€)\.?\s?([\d,]{3,}(?:\.\d+)?)|([\d,]{3,})\s?(ksh|kes|aed|qar|sar|omr|kwd|bhd|usd|eur|gbp)/i;
+const findPay = s => { const m = String(s || '').match(PAY_RX); return m ? (m[1] ? m[1].toUpperCase() + ' ' + m[2] : m[4].toUpperCase() + ' ' + m[3]) : ''; };
+function jobsFromRows(rows) {
+  rows = rows.filter(r => r && r.some(c => String(c ?? '').trim()));
+  if (!rows.length) return [];
+  const HEAD = /title|position|job|vacanc|role|post|location|country|salary|pay|clos|deadline|require|qualif|duties/i;
+  let hi = rows.findIndex(r => r.filter(c => HEAD.test(String(c ?? '')) && String(c).length < 40).length >= 2);
+  if (hi < 0) return jobsFromText(rows.map(r => r.join('  ')).join('\n'));
+  const H = rows[hi].map(c => String(c ?? '').toLowerCase());
+  const col = rx => H.findIndex(h => rx.test(h));
+  const ci = { t: col(/title|position|job|vacanc|role|post/), l: col(/location|country|city|town|county|station|place/), p: col(/pay|salary|wage|remuneration|mshahara/), c: col(/clos|deadline|due|apply by|end/), d: col(/desc|detail|duties|responsib|require|qualif/), n: col(/no\.? of|number|slots|posts|qty|quantity/) };
+  return rows.slice(hi + 1).map(r => ({
+    title: String(r[ci.t] ?? '').trim(), location: ci.l >= 0 ? String(r[ci.l] ?? '').trim() : '', pay: ci.p >= 0 ? String(r[ci.p] ?? '').trim() : '',
+    closes: ci.c >= 0 ? (r[ci.c] instanceof Date ? r[ci.c].toISOString().slice(0, 10) : findDate(r[ci.c]) || String(r[ci.c] ?? '').trim()) : '',
+    posts: ci.n >= 0 ? String(r[ci.n] ?? '').trim() : '', details: ci.d >= 0 ? String(r[ci.d] ?? '').trim() : ''
+  })).filter(j => j.title);
+}
+function jobsFromText(text) {
+  const lines = String(text).split(/\r?\n/).map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const close = findDate((text.match(/(clos|deadline|apply (by|before)|not later than)[^\n]{0,80}/i) || [''])[0]) || '';
+  const loc = ((text.match(/(?:location|duty station|work station|country|based in)\s*[:\-]\s*([^\n,.;]{2,40})/i) || [])[1] || '').trim();
+  const out = [], seen = new Set();
+  for (let i = 0; i < lines.length; i++) {
+    let l = lines[i];
+    const lab = l.match(/^(?:job title|position|post|vacancy|role)\s*[:\-]\s*(.{3,70})$/i);
+    let title = lab ? lab[1] : '';
+    if (!title) {
+      l = l.replace(/^(\d{1,2}[.)]|[•\-–*])\s*/, '').replace(/\s*[-–(]\s*\d+\s*(posts?|positions?|vacanc\w*|slots?)\)?\s*$/i, '').replace(/\s*\((ref|job ref|advert)[^)]*\)\s*$/i, '');
+      if (l.length >= 4 && l.length <= 60 && JOBWORDS.test(l) && !/[.!?]$/.test(l) && l.split(' ').length <= 8 && !/^(we|the|our|you|applicants|interested|candidates|must|should|please|send|apply)\b/i.test(l)) title = l;
+    }
+    if (!title) continue;
+    title = title.replace(/[:\-–]+$/, '').trim();
+    const k = title.toLowerCase(); if (seen.has(k)) continue; seen.add(k);
+    const near = lines.slice(i, i + 6).join(' ');
+    out.push({ title: tc(title), location: loc, pay: findPay(near), closes: findDate(near) || close, details: '' });
+    if (out.length >= 30) break;
+  }
+  return out;
+}
+async function readFile(file) {
+  const name = file.name.toLowerCase(), buf = await file.arrayBuffer();
+  if (/\.(xlsx|xls|csv)$/.test(name)) {
+    await loadScript('lib/xlsx.full.min.js');
+    const wb = window.XLSX.read(buf, { type: 'array', cellDates: true });
+    let jobs = [];
+    for (const sn of wb.SheetNames) jobs = jobs.concat(jobsFromRows(window.XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: true })));
+    return jobs;
+  }
+  if (/\.pdf$/.test(name) || file.type === 'application/pdf') {
+    await loadScript('lib/pdf.min.js');
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js';
+    const pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+    let text = '';
+    for (let p = 1; p <= Math.min(pdf.numPages, 15); p++) {
+      const c = await (await pdf.getPage(p)).getTextContent();
+      let lastY = null;
+      for (const it of c.items) { const yy = Math.round(it.transform[5]); text += (lastY !== null && Math.abs(yy - lastY) > 3 ? '\n' : ' ') + it.str; lastY = yy; }
+      text += '\n';
+    }
+    if (text.replace(/\s/g, '').length < 40) throw new Error('scanned');
+    return jobsFromText(text);
+  }
+  if (/^image\//.test(file.type) || /\.(jpe?g|png|webp|heic)$/.test(name)) {
+    await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+    const res = await window.Tesseract.recognize(file, 'eng');
+    return jobsFromText(res.data.text || '');
+  }
+  throw new Error('type');
+}
+function postPage(r) {
+  const up = post.mode === 'upload';
+  const fileCard = post.fileName ? `<div class="card"><div class="row" style="align-items:center">${lg(/\.(xlsx|xls|csv)$/i.test(post.fileName) ? 'sheet' : /\.pdf$/i.test(post.fileName) ? 'file' : 'img', '#e3f6ee', '#08704f', 38)}<span class="rt"><span class="t" style="font-size:14px">${esc(post.fileName)}</span><span class="m" id="fstat">${post.reading ? X('Reading your file…', 'Tunasoma faili yako…') : post.err ? esc(post.err) : `${X('Read', 'Imesomwa')}: ${post.jobs.length} ${X(post.jobs.length === 1 ? 'job found' : 'jobs found', 'kazi zimepatikana')}`}</span></span>${post.reading ? '<span class="spin"></span>' : post.err ? `<span class="b amb">${X('Check', 'Kagua')}</span>` : `<span class="b ok">${ic('check', 13, 3)}${X('Ready', 'Tayari')}</span>`}</div></div>` : '';
+  return { title: X('Post a job', 'Tangaza kazi'), body:
+    `<div class="steps" style="grid-template-columns:repeat(3,1fr)"><span class="on"></span><span></span><span></span></div><p class="h3">${X('How do you want to add your jobs?', 'Ungependa kuongeza kazi vipi?')}</p>` +
+    `<button class="opt" data-a="pmode" data-v="upload" aria-pressed="${up}">${lg('up', '', '', 40)}<span class="rt"><b style="font-size:15px">${X('Upload your advert', 'Pakia tangazo lako')}</b><small class="m" style="white-space:normal">${X('PDF, Excel or a photo. We fill in the form for you.', 'PDF, Excel au picha. Tunajaza fomu kwa ajili yako.')}</small></span></button>` +
+    `<button class="opt" data-a="pmode" data-v="type" aria-pressed="${!up}">${lg('file', '', '', 40)}<span class="rt"><b style="font-size:15px">${X('Type it in', 'Andika mwenyewe')}</b><small class="m">${X('Fill in a short form yourself', 'Jaza fomu fupi mwenyewe')}</small></span></button>` +
+    (up ? `<button class="drop" data-a="pick">${`<span class="lg" style="width:48px;height:48px">${ic('up', 24, 2.2)}</span>`}<b>${X('Tap to choose a file', 'Gusa kuchagua faili')}</b><span class="note">${X('One file can hold many jobs. Up to 10 MB.', 'Faili moja linaweza kuwa na kazi nyingi. Hadi MB 10.')}</span><span class="meta" style="justify-content:center"><span class="b gry">PDF</span><span class="b gry">Excel / CSV</span><span class="b gry">${X('Photo', 'Picha')}</span></span></button>` + fileCard +
+      `<span class="note">${X('Excel is read best. Photos need a clear, straight picture. Check everything on the next page.', 'Excel husomwa vizuri zaidi. Picha ziwe wazi na zimenyooka. Kagua kila kitu ukurasa unaofuata.')}</span>` : ''),
+    foot: `<button class="btn" data-a="pnext" ${up && (!post.fileName || post.reading) ? 'disabled' : ''}>${X('Next: check the jobs', 'Ifuatayo: kagua kazi')}</button>` };
+}
+function postCheck(r) {
+  const co = post.co, ag = co.agency ? findAgency(co.agency) : null;
+  const n = post.jobs.length;
+  return { title: X('Check your jobs', 'Kagua kazi zako'), body:
+    `<div class="steps" style="grid-template-columns:repeat(3,1fr)"><span class="on"></span><span class="on"></span><span></span></div>` +
+    `<p class="h3">${post.mode === 'upload' && n ? X(`We found ${n} job${n > 1 ? 's' : ''} in your file`, `Tumepata kazi ${n} kwenye faili yako`) : X('Your jobs', 'Kazi zako')}</p>` +
+    (post.mode === 'upload' ? `<span class="note">${n ? X('Check each one. Fix anything we read wrong.', 'Kagua kila moja. Rekebisha tulichosoma vibaya.') : X('We could not find jobs in the file. Type them in below.', 'Hatukupata kazi kwenye faili. Ziandike hapa chini.')}</span>` : '') +
+    `<div class="card">${post.jobs.map((j, i) => `<div class="ej"><div style="display:flex;justify-content:space-between;align-items:center"><b>${X('Job', 'Kazi')} ${i + 1}</b><button class="ib" data-a="pdel" data-v="${i}" aria-label="${X('Remove', 'Ondoa')}">${ic('trash', 17)}</button></div>` +
+      `<input class="field" id="pj_t${i}" placeholder="${X('Job title', 'Cheo')}" value="${esc(j.title)}"><div class="g2"><input class="field" id="pj_l${i}" placeholder="${X('Town or country', 'Mji au nchi')}" value="${esc(j.location)}"><input class="field" id="pj_p${i}" placeholder="${X('Pay a month', 'Mshahara')}" value="${esc(j.pay)}"></div>` +
+      `<div class="g2"><input class="field" id="pj_c${i}" type="date" value="${esc(/^\d{4}-\d\d-\d\d$/.test(j.closes) ? j.closes : '')}" aria-label="${X('Closing date', 'Tarehe ya mwisho')}"><input class="field" id="pj_n${i}" placeholder="${X('Number of posts', 'Idadi ya nafasi')}" value="${esc(j.posts || '')}" inputmode="numeric"></div>` +
+      `<textarea class="field" id="pj_d${i}" rows="2" placeholder="${X('Duties and requirements', 'Majukumu na mahitaji')}">${esc(j.details)}</textarea></div>`).join('')}</div>` +
+    `<button class="btn o sm" data-a="padd">${ic('plus', 17, 2.4)}${X('Add a job', 'Ongeza kazi')}</button>` +
+    `<span class="grp">${X('About you', 'Kuhusu wewe')}</span>` +
+    `<label class="f">${X('Who are you?', 'Wewe ni nani?')}<select class="field" id="pc_type">${opt(['Kenyan company', 'NGO or charity', 'International organisation', 'Foreign employer', 'NEA-licensed agency', 'Individual employer', 'Government body'], co.type)}</select></label>` +
+    fld('pc_name', X('Company or employer name', 'Jina la kampuni au mwajiri'), '', co.name) +
+    fld('pc_agency', X('Hiring through which agency? (jobs abroad)', 'Kupitia wakala gani? (kazi za ng’ambo)'), 'data-in="agency" placeholder="' + X('Agency name or NEA licence no.', 'Jina la wakala au leseni ya NEA') + '"', co.agency) +
+    `<div id="agchk">${co.agency ? (ag ? `<div class="card"><div class="kv"><span>${esc(tc(ag.name))}</span><b>${agBadge(ag)}</b></div></div>` : `<div class="err">${X('Not found on the NEA list. Jobs abroad must go through an NEA-licensed agency.', 'Haipo kwenye orodha ya NEA. Kazi za ng’ambo lazima zipitie wakala mwenye leseni ya NEA.')}</div>`) : ''}</div>` +
+    `<div class="g2">${fld('pc_email', X('Work email', 'Barua pepe ya kazi'), 'type="email" inputmode="email"', co.email)}${fld('pc_phone', X('Phone', 'Simu'), 'type="tel" inputmode="tel"', co.phone)}</div>` +
+    fld('pc_web', X('Company website', 'Tovuti ya kampuni'), '', co.web) + fld('pc_how', X('How to apply (link, email or office)', 'Jinsi ya kuomba (kiungo, barua pepe au ofisi)'), '', co.how) +
+    `<div class="info">${ic('info')}${X('Job Zako checks every job before it goes live. We do not post jobs that charge workers a fee.', 'Job Zako hukagua kila kazi kabla ya kuwekwa. Hatuweki kazi zinazotoza wafanyakazi ada.')}</div>` +
+    `<label class="check"><input type="checkbox" id="pc_ok"${co.ok ? ' checked' : ''}><span>${X('I confirm these details are true and I am allowed to advertise these jobs.', 'Nathibitisha maelezo haya ni ya kweli na nina ruhusa kutangaza kazi hizi.')}</span></label><div id="ferr" class="err" hidden></div>`,
+    after() { const a = $('pc_agency'); if (a) a.oninput = () => { post.co.agency = a.value; const g = findAgency(a.value); $('agchk').innerHTML = a.value.trim().length < 3 ? '' : g ? `<div class="card"><div class="kv"><span>${esc(tc(g.name))}</span><b>${agBadge(g)}</b></div></div>` : `<div class="err">${X('Not found on the NEA list yet. Check the spelling or licence number.', 'Bado haipo kwenye orodha ya NEA. Kagua tahajia au nambari ya leseni.')}</div>`; }; },
+    foot: `<button class="btn o" data-a="back">${X('Back', 'Rudi')}</button><button class="btn w2" data-a="psend">${X('Send for approval', 'Tuma kwa idhini')}</button>` };
+}
+function readPost() {
+  post.jobs = post.jobs.map((_, i) => ({ title: val('pj_t' + i), location: val('pj_l' + i), pay: val('pj_p' + i), closes: val('pj_c' + i), posts: val('pj_n' + i), details: val('pj_d' + i) }));
+  post.co = { type: val('pc_type'), name: val('pc_name'), agency: val('pc_agency'), email: val('pc_email'), phone: val('pc_phone'), web: val('pc_web'), how: val('pc_how'), ok: $('pc_ok')?.checked };
+}
+
+/* ---------- Sheet and toast ---------- */
+let tm;
+function toast(x) { const e = $('toast'); ($('sheet').open ? $('sheet') : document.body).append(e); e.textContent = x; e.hidden = false; clearTimeout(tm); tm = setTimeout(() => e.hidden = true, 2800); }
+function sheet(h) { $('sh').innerHTML = h; if (!$('sheet').open) $('sheet').showModal(); }
+$('sheet').addEventListener('cancel', e => { e.preventDefault(); $('sheet').close(); });
+$('sheet').addEventListener('close', () => document.body.append($('toast')));
 
 /* ---------- Actions ---------- */
 const A = {
-  lang(v) { L = v === undefined ? 1 - L : +v; store.set('lang', L); welcomeText(); if (!$('app').hidden) draw(); },
+  back() { back(); },
+  home() { home(); },
+  go(v) {
+    const [p, a] = String(v).split(':');
+    if (p === 'list') return go('list', { cat: a });
+    if (p === 'req') return go('req', { id: a });
+    if (p === 'cv' && cv.name) return go('cvview');
+    if (p === 'post') post = { mode: 'upload', file: null, fileName: '', jobs: [], co: {} };
+    go(p);
+  },
+  lang(v) { L = v === undefined || v === '' ? 1 - L : +v; store.set('lang', L); welcomeText(); if (!$('app').hidden) render($('main')?.scrollTop || 0); },
   splash() { $('splash').hidden = true; },
-  start() { store.set('agreed', 1); $('welcome').hidden = true; $('app').hidden = false; draw(); },
-  tab(v) { tab = v; filter = ''; q = ''; draw(); $('main').scrollTop = 0; },
-  f(v) { filter = v; body(); },
-  x() { stack.length = 0; $('sheet').close(); },
-  job(v) { const j = findJob(v); if (j) jobSheet(j); },
-  agency(v) { const a = D.agencies.agencies.find(x => x.id === v); if (a) agencySheet(a); },
-  contact(v) { contactSheet(findJob(v)); },
-  calc(v) { calcSheet(findJob(v)); },
-  copy() { navigator.clipboard?.writeText(copyText).then(() => toast(t('copied')), () => { getSelection().selectAllChildren($('cm')); toast(L ? 'Bonyeza kwa muda kunakili' : 'Press and hold to copy'); }); },
-  save(v, el) { const i = saved.indexOf(v); i < 0 ? saved.push(v) : saved.splice(i, 1); store.set('saved', saved); el.textContent = i < 0 ? t('savedB') : t('save'); body(); },
+  start() { store.set('agreed', 1); $('welcome').hidden = true; $('app').hidden = false; render(); },
+  x() { $('sheet').close(); },
+  chip(v, el) { cur()[el.dataset.k] = v; render($('main').scrollTop); },
+  seg(v, el) { const r = cur(); r[el.dataset.k] = v; r.q = ''; r.f = ''; render(); },
+  job(v) { go('job', { id: v }); },
+  agency(v) { if (v) go('agency', { id: v }); },
+  worker(v) { go('worker', { id: v }); },
+  warn() { warnSheet(); },
+  save(v) { const i = saved.indexOf(v); i < 0 ? saved.push(v) : saved.splice(i, 1); store.set('saved', saved); toast(i < 0 ? X('Saved', 'Imehifadhiwa') : X('Removed from saved', 'Imeondolewa')); render($('main').scrollTop); },
   share(v) {
-    const j = findJob(v), text = `${j.title} – ${j.org || j.country}. ${j.url || ''}\n(Job Zako)`;
-    if (navigator.share) navigator.share({ title: j.title, text }).catch(() => {});
+    const j = D.jobs.jobs.find(x => x.id === v), text = `${tc(j.title)} – ${tc(j.org || j.country || '')}. ${j.url || ''}\n(Job Zako)`;
+    if (navigator.share) navigator.share({ title: tc(j.title), text }).catch(() => {});
     else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
   },
-  report(v) {
-    const j = findJob(v);
-    window.location.href = `mailto:${C.SUPPORT_EMAIL}?subject=${encodeURIComponent('Report job: ' + j.title)}&body=${encodeURIComponent(`Job ID: ${j.id}\n${j.title} – ${j.org || ''}\n${j.url || ''}\n\nWhat is wrong:\n`)}`;
-    toast(t('reported'));
-  },
-  scan() {
-    const x = $('msg').value.trim(); if (!x) return $('msg').focus();
-    const s = SIGNS.filter(r => r[0].test(x)).map(r => r[1][L]);
-    $('res').innerHTML = s.length ? `<div class="box warn"><h3 style="color:var(--red)">${s.length} ${t('found')}</h3><ul style="margin:0;padding-left:20px;display:grid;gap:6px">${s.map(z => `<li>${esc(z)}</li>`).join('')}</ul><p class="s">${t('none').split('.').slice(1).join('.').trim()}</p></div>` : `<div class="box okb">${t('none')}</div>`;
-  },
-  ex() { $('msg').value = L ? 'HARAKA! Kazi za keshia Dubai bila mahojiano. Tuma KSh 35,000 ada ya usajili kwa M-Pesa leo tu. Utasafiri kwa viza ya utalii.' : 'URGENT! Cashier jobs in Dubai, no interview. Send KSh 35,000 processing fee by M-Pesa today. You will travel on a tourist visa.'; A.scan(); },
-  scamtab() { A.tab('chk'); },
-  worker(v) {
-    const w = (D.workers.workers || []).find(x => x.id === v); if (!w) return;
-    const rows = [[L ? 'Uzoefu' : 'Experience', `${w.years} ${L ? 'miaka' : 'years'}`], [L ? 'Alivyojifunza' : 'How they learned', (w.learned || []).join(', ')], [L ? 'Vyeti' : 'Certificates', w.certs || (L ? 'Hakuna' : 'None')], [L ? 'Ujuzi' : 'Skills', w.skills], [L ? 'Lugha' : 'Languages', w.languages], [t('county'), w.county], [L ? 'Anataka kazi' : 'Wants work in', w.wants], [L ? 'Pasipoti' : 'Passport', w.passport], [L ? 'Anapatikana' : 'Available', w.available]].filter(x => x[1]);
-    sheet(`<h2>${esc(w.name)}, ${esc(w.profession)}</h2><p class="s">${L ? 'Maelezo yametolewa na anayetafuta kazi' : 'Details given by the jobseeker'}</p>${w.about ? `<p>${esc(w.about)}</p>` : ''}<dl class="kv">${rows.map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl><button class="go big" data-a="reqcontact" data-v="${esc(w.id)}">${L ? 'Omba kuwasiliana' : 'Request contact'}</button><p class="s">${L ? 'Job Zako itamuuliza mfanyakazi kwanza. Akikubali, tutakutumia nambari yake.' : 'Job Zako asks the worker first. If they accept, we send you their number.'}</p>`);
-  },
-  reqcontact(v) {
-    sheet(`<h2>${L ? 'Omba kuwasiliana' : 'Request contact'}</h2><p class="s">${L ? 'Kwa waajiri na mawakala.' : 'For employers and agencies.'} ID: ${esc(v)}</p>` +
-      fld('r1', L ? 'Jina lako' : 'Your name', 'autocomplete="name"') + fld('r2', L ? 'Kampuni au wakala' : 'Company or agency') + fld('r3', L ? 'Nambari ya leseni ya NEA (kwa kazi za ng’ambo)' : 'NEA licence no. (for jobs abroad)') + fld('r4', L ? 'Simu au barua pepe' : 'Phone or email', 'inputmode="email"') +
-      `<label class="f">${L ? 'Kazi gani?' : 'Which job is it for?'}<textarea id="r5" rows="3"></textarea></label><p id="ferr" class="bad" hidden></p><button class="go big" data-a="sendreq" data-v="${esc(v)}">${L ? 'Tuma ombi' : 'Send request'}</button>`);
-  },
+  report(v) { const j = D.jobs.jobs.find(x => x.id === v); sendToJZ('Job Zako: report a job', `Job ID: ${j.id}\n${j.title} – ${j.org || ''}\n${j.url || ''}\n\nWhat is wrong:\n`); },
+  scan() { const x = val('msg'); if (!x) return $('msg').focus(); cur().msg = x; cur().res = scanResult(x); $('res').innerHTML = cur().res; $('res').scrollIntoView?.({ behavior: 'smooth', block: 'nearest' }); },
+  ex() { $('msg').value = X('URGENT! Cashier jobs in Dubai, no interview. Send KSh 35,000 processing fee by M-Pesa today. You will travel on a tourist visa.', 'HARAKA! Kazi za keshia Dubai bila mahojiano. Tuma KSh 35,000 ada ya usajili kwa M-Pesa leo tu. Utasafiri kwa viza ya utalii.'); A.scan(); },
   sendreq(v) {
-    if (!val('r1') || !val('r2') || !val('r4') || !val('r5')) return formErr(L ? 'Jaza jina, kampuni, mawasiliano na kazi.' : 'Fill in your name, company, contact and the job.');
+    if (!val('r1') || !val('r2') || !val('r4') || !val('r5')) return formErr(X('Fill in your name, company, contact and the job.', 'Jaza jina, kampuni, mawasiliano na kazi.'));
     sendToJZ('Job Zako: contact request for worker ' + v, `Worker ID: ${v}\nName: ${val('r1')}\nCompany or agency: ${val('r2')}\nNEA licence: ${val('r3') || '-'}\nContact: ${val('r4')}\nJob: ${val('r5')}`);
-    stack.length = 0; $('sheet').close(); toast(L ? 'Ombi liko tayari kutumwa' : 'Your request is ready to send');
-  },
-  postprofile() {
-    sheet(`<h2>${L ? 'Tangaza ujuzi wako' : 'Advertise your skills'}</h2><p class="s">${L ? 'Bure. Huhitaji cheti: uzoefu unatosha.' : 'Free. No certificate needed: experience counts.'}</p>` +
-      fld('p1', L ? 'Jina la kwanza' : 'First name', 'autocomplete="given-name" maxlength="30"') +
-      `<label class="f">${L ? 'Taaluma' : 'Profession'}<select class="field" id="p2">${opt(PROFS)}</select></label>` + fld('p2o', L ? 'Kama ni nyingine, andika hapa' : 'If other, write it here', 'maxlength="40"') +
-      `<div class="grid2">${fld('p3', L ? 'Miaka ya uzoefu' : 'Years of experience', 'type="number" min="0" max="50" inputmode="numeric"')}<label class="f">${t('county')}<select class="field" id="p4">${opt(COUNTIES)}</select></label></div>` +
-      `<div class="f" style="display:grid;gap:8px;font-size:13px;font-weight:700">${L ? 'Ulijifunzaje kazi yako?' : 'How did you learn your work?'}<div class="row">${['On the job', 'Apprenticeship', 'Family business', 'Self-taught', 'Training course'].map(x => chip('learned', x)).join('')}</div></div>` +
-      fld('p5', L ? 'Vyeti (si lazima)' : 'Certificates (optional)', 'placeholder="KCSE, trade test, driving licence…"') +
-      fld('p6', L ? 'Ujuzi mkuu' : 'Top skills', 'maxlength="100"') + fld('p7', L ? 'Lugha' : 'Languages', 'value="English, Swahili"') +
-      `<div class="grid2"><label class="f">${L ? 'Unataka kazi wapi?' : 'Where do you want to work?'}<select class="field" id="p8">${opt(['Kenya', 'Abroad', 'Kenya or abroad'])}</select></label><label class="f">${L ? 'Pasipoti halali' : 'Valid passport'}<select class="field" id="p9">${opt(['No', 'Yes'])}</select></label></div>` +
-      `<label class="f">${L ? 'Kuhusu mimi (bila nambari za simu)' : 'About me (no phone numbers)'}<textarea id="p10" rows="3" maxlength="300"></textarea></label>` +
-      fld('p11', L ? 'Nambari yako ya simu (kwa Job Zako pekee, haionyeshwi)' : 'Your phone number (for Job Zako only, never shown)', 'type="tel" inputmode="tel"') +
-      `<label class="check"><input type="checkbox" id="p12"><span>${L ? 'Nina miaka 18 au zaidi. Nakubali wasifu huu (bila nambari yangu) uonyeshwe kwenye Job Zako.' : 'I am 18 or over. I agree to this profile (without my number) being shown on Job Zako.'}</span></label><p id="ferr" class="bad" hidden></p><button class="go big" data-a="sendprofile">${L ? 'Tuma kwa ukaguzi' : 'Send for checking'}</button><p class="s">${L ? 'Job Zako hukagua kila wasifu kabla ya kuuweka.' : 'Job Zako checks every profile before it goes live.'}</p>`);
+    back(); toast(X('Your request is ready to send', 'Ombi lako liko tayari kutumwa'));
   },
   sendprofile() {
     const prof = val('p2') === 'Other' ? val('p2o') : val('p2');
-    if (!val('p1') || !prof || val('p3') === '' || !val('p11')) return formErr(L ? 'Jaza jina, taaluma, miaka ya uzoefu na nambari yako ya simu.' : 'Fill in your name, profession, years of experience and your phone number.');
-    if (PHONE_ID.test([val('p1'), val('p5'), val('p6'), val('p10')].join(' '))) return formErr(L ? 'Ondoa nambari za simu au barua pepe kwenye maelezo.' : 'Remove phone numbers or emails from your details.');
-    if (!$('p12').checked) return formErr(L ? 'Weka alama kwenye kisanduku cha idhini.' : 'Tick the consent box.');
+    if (!val('p1') || !prof || val('p3') === '' || !val('p11')) return formErr(X('Fill in your name, profession, years of experience and your phone.', 'Jaza jina, taaluma, miaka ya uzoefu na simu yako.'));
+    if (PHONE_ID.test([val('p1'), val('p5'), val('p6'), val('p10')].join(' '))) return formErr(X('Remove phone numbers or emails from your details.', 'Ondoa nambari za simu au barua pepe kwenye maelezo.'));
+    if (!$('p12').checked) return formErr(X('Tick the consent box.', 'Weka alama kwenye kisanduku cha idhini.'));
     sendToJZ('Job Zako: new worker profile', `First name: ${val('p1')}\nProfession: ${prof}\nYears: ${val('p3')}\nCounty: ${val('p4')}\nLearned: ${ticks('learned').join(', ') || '-'}\nCertificates: ${val('p5') || 'None'}\nSkills: ${val('p6')}\nLanguages: ${val('p7')}\nWants work in: ${val('p8')}\nPassport: ${val('p9')}\nAbout: ${val('p10')}\nPhone (private): ${val('p11')}\nConsent: yes, 18+`);
-    stack.length = 0; $('sheet').close(); toast(L ? 'Asante! Tuma ujumbe ili ukaguliwe.' : 'Thank you! Send the message so we can check it.');
+    toast(X('Thank you! Send the message so we can check it.', 'Asante! Tuma ujumbe ili tuukague.'));
   },
-  postjob() {
-    sheet(`<h2>${L ? 'Tangaza kazi' : 'Post a job'}</h2><p class="s">${L ? 'Kwa waajiri wa Kenya na wa kimataifa. Kila tangazo hukaguliwa kabla ya kuwekwa.' : 'For Kenyan and international employers. Every advert is checked before it goes live.'}</p>` +
-      `<label class="f">${L ? 'Wewe ni nani?' : 'Who are you?'}<select class="field" id="j1">${opt(['Kenyan company', 'NGO or charity', 'International organisation', 'Foreign employer', 'NEA-licensed agency', 'Government body'])}</select></label>` +
-      fld('j2', L ? 'Jina la mwajiri' : 'Employer name') + `<div class="grid2">${fld('j3', L ? 'Nchi' : 'Country', 'value="Kenya"')}${fld('j4', L ? 'Mji au kaunti' : 'Town or county')}</div>` +
-      fld('j5', L ? 'Kichwa cha kazi' : 'Job title') + `<div class="grid2">${fld('j6', L ? 'Mshahara kwa mwezi' : 'Pay a month', 'placeholder="KSh 30,000 / AED 2,500"')}${fld('j7', L ? 'Tarehe ya mwisho' : 'Closing date', 'type="date"')}</div>` +
-      `<label class="f">${L ? 'Maelezo ya kazi na mahitaji' : 'Job details and requirements'}<textarea id="j8" rows="4"></textarea></label>` +
-      fld('j9', L ? 'Gharama kwa mfanyakazi (kama zipo)' : 'Costs to the worker (if any)', 'placeholder="None"') +
-      fld('j10', L ? 'Jinsi ya kuomba (kiungo au barua pepe)' : 'How to apply (link or email)') + fld('j11', L ? 'Barua pepe ya kazini' : 'Work email', 'type="email" inputmode="email"') + fld('j12', L ? 'Simu' : 'Phone', 'type="tel" inputmode="tel"') + fld('j13', L ? 'Tovuti ya kampuni' : 'Company website') + fld('j14', L ? 'Nambari ya usajili wa kampuni au leseni ya NEA' : 'Company registration or NEA licence no.') +
-      `<div class="box warn" style="font-size:13px">${L ? 'Kuajiri Wakenya kufanya kazi nje: kupitia wakala mwenye leseni ya NEA, au kwa idhini ya NEA. Hatuweki matangazo yanayowatoza wafanyakazi ada ya kupata kazi.' : 'Hiring Kenyans to work abroad: through an NEA-licensed agency, or with NEA approval. We do not post adverts that charge workers a fee to get the job.'}</div>` +
-      `<label class="check"><input type="checkbox" id="j15"><span>${L ? 'Nathibitisha maelezo haya ni ya kweli na nina ruhusa kuyatangaza.' : 'I confirm these details are true and I am allowed to advertise this job.'}</span></label><p id="ferr" class="bad" hidden></p><button class="go big" data-a="sendjob">${L ? 'Tuma kwa ukaguzi' : 'Send for checking'}</button>`);
+  cvstep(v) {
+    const r = cur(), s = r.p === 'cv' ? (r.step || 0) : -1, n = +v;
+    if (s >= 0) readCV(s);
+    if (s === 0 && n > 0 && (!cv.name || !cv.prof)) return formErr(X('Fill in your name and profession.', 'Jaza jina na taaluma yako.'));
+    if (n > 3) { stack.pop(); return go('cvview'); }
+    if (r.p === 'cvview') { stack.pop(); return go('cv', { step: n }); }
+    r.step = n; render();
   },
-  sendjob() {
-    if (!val('j2') || !val('j5') || !val('j8') || !val('j10') || !(val('j11') || val('j12'))) return formErr(L ? 'Jaza mwajiri, kazi, maelezo, jinsi ya kuomba na mawasiliano.' : 'Fill in the employer, job title, details, how to apply and a contact.');
-    if (!$('j15').checked) return formErr(L ? 'Weka alama kwenye kisanduku cha kuthibitisha.' : 'Tick the box to confirm.');
-    sendToJZ('Job Zako: new job advert', `Type: ${val('j1')}\nEmployer: ${val('j2')}\nCountry: ${val('j3')}\nLocation: ${val('j4')}\nJob: ${val('j5')}\nPay: ${val('j6')}\nCloses: ${val('j7')}\nDetails: ${val('j8')}\nCosts to worker: ${val('j9') || 'None'}\nHow to apply: ${val('j10')}\nEmail: ${val('j11')}\nPhone: ${val('j12')}\nWebsite: ${val('j13')}\nRegistration/licence: ${val('j14')}`);
-    stack.length = 0; $('sheet').close(); toast(L ? 'Asante! Tuma ujumbe ili tukague tangazo lako.' : 'Thank you! Send the message so we can check your advert.');
+  cvadd(k) { readCV(cur().step); cv[k].push({}); saveCV(); render($('main').scrollTop + 300); },
+  cvdel(v) { const [k, i] = v.split(':'); readCV(cur().step); cv[k].splice(+i, 1); saveCV(); render($('main').scrollTop); },
+  async cvpdf(v, el) { el.disabled = true; try { await makePDF(); toast(X('Your CV is ready', 'CV yako iko tayari')); } catch (e) { toast(X('Could not make the PDF. Try again.', 'Imeshindwa kutengeneza PDF. Jaribu tena.')); } el.disabled = false; },
+  pmode(v) { post.mode = v; render(); },
+  pick() { const f = $('file'); f.value = ''; f.click(); },
+  pnext() { if (post.mode === 'type' || !post.jobs.length) post.jobs = post.jobs.length ? post.jobs : [{ title: '', location: '', pay: '', closes: '', details: '' }]; go('postcheck'); },
+  padd() { readPost(); post.jobs.push({ title: '', location: '', pay: '', closes: '', details: '' }); render($('main').scrollTop); },
+  pdel(v) { readPost(); post.jobs.splice(+v, 1); render($('main').scrollTop); },
+  async psend() {
+    readPost();
+    const jobs = post.jobs.filter(j => j.title), co = post.co;
+    if (!jobs.length) return formErr(X('Add at least one job title.', 'Ongeza angalau cheo kimoja.'));
+    if (!co.name || !(co.email || co.phone) || !co.how) return formErr(X('Fill in the employer name, a contact and how to apply.', 'Jaza jina la mwajiri, mawasiliano na jinsi ya kuomba.'));
+    if (!co.ok) return formErr(X('Tick the box to confirm.', 'Weka alama kuthibitisha.'));
+    const ag = co.agency ? findAgency(co.agency) : null;
+    const text = `Employer: ${co.name} (${co.type})\nAgency: ${co.agency || '-'}${co.agency ? ' [NEA: ' + (ag ? agStatus(ag) + ', ' + ag.name : 'not found') + ']' : ''}\nEmail: ${co.email || '-'}\nPhone: ${co.phone || '-'}\nWebsite: ${co.web || '-'}\nHow to apply: ${co.how}\nFile: ${post.fileName || 'typed in'}\n\n` +
+      jobs.map((j, i) => `${i + 1}. ${j.title}\n   Location: ${j.location || '-'}\n   Pay: ${j.pay || '-'}\n   Closes: ${j.closes || '-'}\n   Posts: ${j.posts || '-'}\n   ${j.details || ''}`).join('\n');
+    sendToJZ(`Job Zako: ${jobs.length} new job${jobs.length > 1 ? 's' : ''} to approve`, text);
+    const SH = window.Capacitor?.Plugins?.Share, FS = window.Capacitor?.Plugins?.Filesystem;
+    if (post.file && SH && FS && window.Capacitor.isNativePlatform?.()) {
+      sheet(`<span class="wicon" style="background:#e3f6ee;color:#08704f">${ic('check', 24, 3)}</span><h2>${X('Almost done', 'Karibu kumaliza')}</h2><p class="p">${X('Send the message in WhatsApp. Then send us your original file too, so we can check it.', 'Tuma ujumbe WhatsApp. Kisha tutumie faili yako asili pia, ili tuikague.')}</p><button class="btn" data-a="pfile">${ic('share', 18)}${X('Send the file to Job Zako', 'Tuma faili kwa Job Zako')}</button><span class="note">${X('Choose WhatsApp, then Job Zako', 'Chagua WhatsApp, kisha Job Zako')} (${esc(C.SUPPORT_PHONE)})</span><button class="btn o" data-a="pdone">${X('Done', 'Nimemaliza')}</button>`);
+    } else { A.pdone(); }
   },
-  terms() { sheet(`<h2>${L ? 'Tafadhali soma kabla ya kuomba' : 'Please read before you apply'}</h2>${TERMS.map(p => `<p>${p[L]}</p>`).join('')}`); },
-  guide() { sheet(`<h2>${t('guide')}</h2><ol style="margin:0;padding-left:22px;display:grid;gap:10px">${GUIDE.map(g => `<li>${g[L]}</li>`).join('')}</ol>`); },
-  contactus() { sheet(`<h2>${t('contactUs')}</h2><dl class="kv"><dt>Email</dt><dd>${esc(C.SUPPORT_EMAIL)}</dd><dt>${L ? 'Simu' : 'Phone'}</dt><dd>${esc(C.SUPPORT_PHONE)}</dd></dl><a class="go big" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="mailto:${esc(C.SUPPORT_EMAIL)}">${L ? 'Tuma barua pepe' : 'Send an email'}</a>`); },
-  support() { sheet(`<h2>♥ ${t('support')}</h2><p class="mute">${L ? 'Job Zako ni bure na inaendeshwa na timu ndogo ya Kenya. Mchango mdogo husaidia kusasisha kazi kila siku.' : 'Job Zako is free and run by a small Kenyan team. A small gift helps keep jobs updated every day.'}</p><div class="box okb">${L ? 'Hii ni hiari. Haiathiri kazi, wasifu au ombi lolote. Job Zako haiombi pesa ili upate kazi.' : 'This is optional. It does not affect any job, profile or request. Job Zako never asks for money to get a job.'}</div><div class="box"><dl class="kv"><dt>M-Pesa ${L ? 'Lipa Till' : 'Buy Goods Till'}</dt><dd style="font-size:20px">${esc(C.MPESA_TILL)}</dd><dt>${L ? 'Jina' : 'Name'}</dt><dd>${esc(C.MPESA_NAME)}</dd></dl><p class="s">${L ? 'Hakikisha jina hili kabla ya kuthibitisha.' : 'Check this name appears before you confirm.'}</p></div>`); }
+  async pfile() {
+    try {
+      const FS = window.Capacitor.Plugins.Filesystem, SH = window.Capacitor.Plugins.Share;
+      const b = new Uint8Array(await post.file.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768));
+      const f = await FS.writeFile({ path: post.fileName.replace(/[^\w.\- ]+/g, '_'), data: btoa(s), directory: 'CACHE' });
+      await SH.share({ title: post.fileName, files: [f.uri] });
+    } catch (e) { toast(X('Could not share the file.', 'Imeshindwa kushiriki faili.')); }
+  },
+  pdone() { $('sheet').close(); post = { mode: 'upload', file: null, fileName: '', jobs: [], co: {} }; home(); toast(X('Thank you! We will check your jobs.', 'Asante! Tutakagua kazi zako.')); },
+  payok(v) { okLinks.add(v); $('sheet').close(); if (/^(tel|mailto):/.test(v)) location.href = v; else window.open(v, '_blank'); }
 };
 const okLinks = new Set();
-function payGate(a) {
-  const href = a.getAttribute('href');
-  sheet(`<h2>${L ? 'Subiri kidogo' : 'Hold on'}</h2>` + PAYW() + `<p class="s">${L ? 'Unaondoka Job Zako kwenda kwa mtangazaji. Chochote utakachokubaliana nao ni kati yako na wao.' : 'You are leaving Job Zako to contact the advertiser. Anything you agree with them is between you and them.'}</p><button class="go big" data-a="payok" data-v="${esc(href)}">${L ? 'Nimeelewa, endelea' : 'I understand, continue'}</button><button class="ghost" data-a="back">${L ? 'Rudi' : 'Go back'}</button>`);
-}
-A.payok = href => { okLinks.add(href); back(); if (/^(tel|mailto):/.test(href)) location.href = href; else window.open(href, '_blank'); };
-A.back = () => back();
+$('file').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (f.size > 10 * 1024 * 1024) return toast(X('The file is bigger than 10 MB.', 'Faili ni kubwa kuliko MB 10.'));
+  post.file = f; post.fileName = f.name; post.jobs = []; post.err = ''; post.reading = true; render($('main').scrollTop);
+  try { post.jobs = await readFile(f); if (!post.jobs.length) post.err = X('No jobs found. You can type them on the next page.', 'Hakuna kazi zilizopatikana. Unaweza kuziandika ukurasa unaofuata.'); }
+  catch (err) { post.err = err.message === 'scanned' ? X('This PDF is a scan. Upload a photo of it, or type the jobs.', 'PDF hii ni picha. Pakia picha yake, au andika kazi.') : err.message === 'type' ? X('Use a PDF, Excel, CSV or photo.', 'Tumia PDF, Excel, CSV au picha.') : X('Could not read this file. Photos need internet. You can type the jobs instead.', 'Imeshindwa kusoma faili hii. Picha zinahitaji mtandao. Unaweza kuandika kazi.'); }
+  post.reading = false; if (cur().p === 'post') render($('main').scrollTop);
+});
 document.addEventListener('click', e => {
   const pw = e.target.closest('a[data-pw]');
-  if (pw && !okLinks.has(pw.getAttribute('href'))) { e.preventDefault(); payGate(pw); return; }
+  if (pw && !okLinks.has(pw.getAttribute('href'))) { e.preventDefault(); warnSheet(pw.getAttribute('href')); return; }
   const el = e.target.closest('[data-a]');
-  if (el) { if (el.tagName === 'A') e.preventDefault(); A[el.dataset.a]?.(el.dataset.v, el); }
-  else if (e.target === $('sheet')) { stack.length = 0; $('sheet').close(); }
+  if (el) { if (el.tagName === 'A') e.preventDefault(); A[el.dataset.a]?.(el.dataset.v ?? '', el); }
+  else if (e.target === $('sheet')) $('sheet').close();
 });
-$('sheet').addEventListener('close', () => document.body.append($('toast')));
 $('agree').onchange = e => $('start').disabled = !e.target.checked;
 function welcomeText() {
   document.querySelectorAll('[data-t]').forEach(e => e.dataset.t === 's_h' ? e.innerHTML = t('s_h') : e.textContent = t(e.dataset.t));
   document.querySelectorAll('#welcome [data-a=lang]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === L)));
+  $('wterms').innerHTML = TERMS.map(p => `<div class="kv"><b style="text-align:left;font-weight:500">${esc(p[L])}</b></div>`).join('');
 }
+A.splash = () => { $('splash').hidden = true; if (store.get('agreed', 0)) { $('app').hidden = false; render(); } else $('welcome').hidden = false; };
 
 /* ---------- Start ---------- */
 (async () => {
   welcomeText();
-  if (store.get('agreed', 0)) { $('app').hidden = false; } else { $('welcome').hidden = false; }
   const [jobs, agencies, alerts, workers] = await Promise.all([load('jobs'), load('agencies'), load('alerts'), load('workers')]);
   if (jobs) D.jobs = jobs; if (agencies) D.agencies = agencies; if (alerts) D.alerts = alerts; if (workers) D.workers = workers;
-  if (!$('app').hidden) draw();
+  if (!$('app').hidden) render($('main')?.scrollTop || 0);
 })();
 })();
