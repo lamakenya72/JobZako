@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T23:23:34+00:00",
+ "updated": "2026-12-23T03:48:46+00:00",
  "agencies": [
   {
    "id": "903981b9d5",
@@ -1505,9 +1505,7 @@
    "office": null,
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "deraja.org",
-   "socials": {
-    "facebook": "http://www.facebook.com/2008/fbml"
-   },
+   "socials": {},
    "socials_checked": "2026-12-22"
   },
   {
@@ -7767,7 +7765,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "jobmajuu.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "ff1105f752",
@@ -7879,7 +7877,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "al-wataniamanpower.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "08fecd7631",
@@ -7963,7 +7961,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "al-zaphelagencies.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "622bf91d7a",
@@ -8089,7 +8087,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "aquileialtd.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "d5a3139c78",
@@ -8102,8 +8100,11 @@
    "office": null,
    "service": null,
    "website": "arbeiders.co.ke",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/arbeiderskenya",
+    "whatsapp": "https://wa.me/254114276891"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "159f1c2481",
@@ -8299,7 +8300,7 @@
    "service": null,
    "website": "aviationhospitality.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "4dcec017f8",
@@ -8425,7 +8426,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "bahariarecruitmentagency.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "78cb582b24",
@@ -8705,7 +8706,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "bishoftu.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "5d3539e082",
@@ -8747,7 +8748,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "blimitsmanpower.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "c555966f00",
@@ -8789,7 +8790,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "bluelineinnovators.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "2005566622",
@@ -8887,7 +8888,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "bqagency.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "5a67c02da8",
@@ -8914,8 +8915,10 @@
    "office": null,
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "bridgegapint.co.ke",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/bridgegapint"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "fabc74d1b7",
@@ -9041,7 +9044,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "burjal-khaleej.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "5da9a82e8f",
@@ -9096,8 +9099,10 @@
    "office": null,
    "service": null,
    "website": "calvaryrecruitment.com",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "whatsapp": "https://wa.me/254748322365"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "600d5ea9f8",
@@ -9139,7 +9144,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "capacityoutsourcing.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "4e5ca8a67e",
@@ -9153,7 +9158,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "capacitystrategy.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "3fac37495c",
@@ -9194,8 +9199,11 @@
    "office": null,
    "service": null,
    "website": "careeroptionsafricagroup.com",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "instagram": "https://www.instagram.com/careeroptionsafricagroup",
+    "whatsapp": "https://wa.me/254741114770"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "95218988a8",
@@ -9250,8 +9258,14 @@
    "office": null,
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "cascade.ac.ke",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/cascadeinstitute",
+    "instagram": "https://www.instagram.com/cascadeinstitute",
+    "tiktok": "https://www.tiktok.com/@cascadeinstitute",
+    "x": "https://x.com/CIH_KE",
+    "linkedin": "https://www.linkedin.com/in/CIH-KE"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "bd71890071",
@@ -9279,7 +9293,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "cddprofessionals.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "9764d245c4",
@@ -9391,7 +9405,7 @@
    "service": null,
    "website": "chesallygroup.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "386e2743d5",
@@ -9419,7 +9433,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "circlecareke.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "fa8c53071a",
@@ -9587,7 +9601,7 @@
    "service": null,
    "website": "cruisewayagencies.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "335c646f87",
@@ -9768,8 +9782,10 @@
    "office": null,
    "service": null,
    "website": "dealforge.org",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "whatsapp": "https://wa.me/254722415888?text=Hello%2C%20I&#x27;m%20interested%20in%20your%20services."
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "83ef39dcb4",
@@ -10231,7 +10247,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "edenbrook.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "5754a46b66",
@@ -10258,8 +10274,15 @@
    "office": null,
    "service": null,
    "website": "effectualknack.com",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/WixStudio",
+    "instagram": "https://www.instagram.com/wixstudio",
+    "tiktok": "https://www.tiktok.com/@wix",
+    "x": "https://twitter.com/WixStudio",
+    "linkedin": "https://www.linkedin.com/company/wix-com",
+    "youtube": "https://www.youtube.com/@WixStudio"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "290ba8368c",
@@ -10273,7 +10296,7 @@
    "service": null,
    "website": "ejmkenya.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "cdced719e6",
@@ -10343,7 +10366,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "elifconsultlimited.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "388d8ca265",
@@ -10441,7 +10464,7 @@
    "service": null,
    "website": "emitekcleaning.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "1486c9c9f2",
@@ -10469,7 +10492,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "maharahkenya.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "8a035c43f0",
@@ -10511,7 +10534,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "emvic.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "e3d1427dbf",
@@ -10595,7 +10618,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "gmal.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "014807441a",
@@ -10790,8 +10813,11 @@
    "office": null,
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "fast-track-management.org",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://web.facebook.com/FastTrackManagementConsultantsLtd",
+    "linkedin": "https://www.linkedin.com/company/fast-track-management-consultants-limited-kenya"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "e3575b869e",
@@ -10917,7 +10943,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "fletconinternational.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "b5eca0ce8b",
@@ -11015,7 +11041,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "forthright.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "2b57b83c3a",
@@ -11519,7 +11545,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "goldsilver.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "85d7a545ad",
@@ -11714,8 +11740,10 @@
    "office": null,
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "grckenya.co.ke",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "whatsapp": "https://wa.me/254718777333"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "cca110e4f2",
@@ -11785,7 +11813,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "habibity.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "785c58e774",
@@ -11827,7 +11855,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "hminternationalgroup.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "74a83bd0ef",
@@ -11896,8 +11924,12 @@
    "office": null,
    "service": null,
    "website": "harpersmanagement.com",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/HarpersManagement",
+    "x": "https://twitter.com/HarpersLtd",
+    "whatsapp": "https://api.whatsapp.com/send?phone=254724843404"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "6431683cf0",
@@ -12009,7 +12041,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "gmai.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "d0090c90e4",
@@ -12079,7 +12111,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "hjprofessionalagencies.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "44d6f0287b",
@@ -12177,7 +12209,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "ibsl.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "65523acf83",
@@ -12190,8 +12222,14 @@
    "office": null,
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "ihr.co.ke",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://web.facebook.com/iHRConsultingKE",
+    "instagram": "https://www.instagram.com/ihrconsultingke",
+    "x": "https://twitter.com/iHRConsultingKE",
+    "linkedin": "https://www.linkedin.com/company/ihrconsultancyke",
+    "whatsapp": "https://wa.me/254101990989"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "951b8c0599",
@@ -12303,7 +12341,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "integrityrecruitment.africa",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "0b114d5fc7",
@@ -12457,7 +12495,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "cascalimited.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "4baaf38047",
@@ -12597,7 +12635,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "jawabu.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "8e1ecea4f5",
@@ -12653,7 +12691,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "gmal.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "dff7ce23e0",
@@ -12737,7 +12775,7 @@
    "service": null,
    "website": "jobbymoris.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "baa549f7f6",
@@ -12779,7 +12817,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "jobsabroad.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "bf48ea024a",
@@ -13199,7 +13237,7 @@
    "service": null,
    "website": "kazisolutions.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "990e23a6f8",
@@ -13213,7 +13251,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "kazy360.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "98b0329d22",
@@ -13269,7 +13307,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "bu.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "f8467a7d67",
@@ -13478,8 +13516,10 @@
    "office": null,
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "kultaisetinternational.com",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "instagram": "https://www.instagram.com/kultaisetinternational"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "85bd81179b",
@@ -13507,7 +13547,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "krwiftu.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "511f9b8812",
@@ -13591,7 +13631,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "leisamisrectruiters.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "6080757b56",
@@ -13759,7 +13799,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "legacysecuritysystems.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "02a8743bc0",
@@ -13926,8 +13966,10 @@
    "office": null,
    "service": null,
    "website": "mabcareer.com",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "whatsapp": "https://wa.me"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "56620fcbc5",
@@ -14039,7 +14081,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "maharahkenya.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "cb62a88ef2",
@@ -14053,7 +14095,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "majestyrecruitment.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "ba5d2f1f4e",
@@ -14277,7 +14319,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "masterminds.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "9e50122a9a",
@@ -14613,7 +14655,7 @@
    "service": null,
    "website": "modestconsultants.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "90d82f5592",
@@ -14697,7 +14739,7 @@
    "service": null,
    "website": "mowasalat.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "610456e3a0",
@@ -14711,7 +14753,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "moyatcareers.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "4e2c6f67f8",
@@ -14738,8 +14780,15 @@
    "office": null,
    "service": null,
    "website": "mrl.co.ke",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/aberdarecottagesandfishinglodge",
+    "instagram": "https://instagram.com/aberdare_cottages",
+    "tiktok": "https://www.tiktok.com/@aberdarecottagesmuranga",
+    "x": "https://twitter.com/aberdarecdream",
+    "linkedin": "https://www.linkedin.com/company/aberdare-cottages-and-fishing-lodge",
+    "youtube": "https://www.youtube.com/@aberdarecottages"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "54f31ff488",
@@ -15257,7 +15306,7 @@
    "service": null,
    "website": "nyakiorecruitment.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "bb0764b384",
@@ -15369,7 +15418,7 @@
    "service": null,
    "website": "otesherainternational.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "32d28d8d6a",
@@ -15382,8 +15431,10 @@
    "office": null,
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "riyadhg.com",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "whatsapp": "https://wa.me"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "1ab113d509",
@@ -15467,7 +15518,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "pegente.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "c1170844e7",
@@ -15494,8 +15545,12 @@
    "office": null,
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "peoplefoco.co.ke",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/Peoplefoco",
+    "instagram": "https://www.instagram.com/peoplefoco_ke",
+    "linkedin": "https://www.linkedin.com/company/people-foco-agency-ltd"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "80a0bcecf7",
@@ -16110,8 +16165,11 @@
    "office": null,
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "realedgeafrica.co.ke",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/people/RealEdge-Tours/61571744311646",
+    "youtube": "https://www.youtube.com/channel/UCuKKrfulJM936O1gBzfTP5A"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "c010222874",
@@ -16334,8 +16392,11 @@
    "office": null,
    "service": null,
    "website": "rightresource.co.ke",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/rightresource",
+    "instagram": "https://www.instagram.com/rightresourcekenyaltd"
+   },
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "57a7fb3fea",
@@ -16363,7 +16424,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "riversidemanpower.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "c2e510f95d",
@@ -16405,7 +16466,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "romjam.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "4579e74a71",
@@ -16769,7 +16830,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "sammandredelight.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "d2b70730c2",
@@ -16937,7 +16998,7 @@
    "service": null,
    "website": "savanna-manpower.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "f4ac168077",
@@ -16979,7 +17040,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "scholarsoverseas.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "118b58ceb7",
@@ -17105,7 +17166,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "shawayagencies.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "e2d85c5a33",
@@ -17175,7 +17236,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "shilohrecruitmentagency.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "8afdd21244",
@@ -17231,7 +17292,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "simbarecruitment.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "e043837964",
@@ -17371,7 +17432,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "snowflame.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-23"
   },
   {
    "id": "5367e37dff",
