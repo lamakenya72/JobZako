@@ -198,9 +198,9 @@ const PAGES = {
     const u = updatedLine(), hr = new Date().getHours();
     const hi = hr < 12 ? X('Habari ya asubuhi', 'Habari ya asubuhi') : hr < 17 ? X('Habari ya mchana', 'Habari ya mchana') : X('Habari ya jioni', 'Habari ya jioni');
     const T = (v, icon, bg, title, sub, num, cls = '') => `<button class="htab ${cls}" data-a="go" data-v="${v}" style="background:${bg}"><span class="hi">${ic(icon, 24, 2.2)}</span><span class="rt"><b>${esc(title)}</b><small>${esc(sub)}</small></span>${num ? `<span class="n">${num}</span>` : ''}<span class="ar">${ic('chev', 16, 2.6)}</span></button>`;
-    return { title: 'Job Zako', body:
+    return { title: 'Job Zako Kenya', body:
       `<section class="hero"><span class="c1"></span><span class="c2"></span><span class="dot"></span>` +
-      `<div class="hbar"><span class="sicon">JZ</span><b>Job Zako<i>.</i></b><button class="ib" data-a="lang" aria-label="Language">${L ? 'SW' : 'EN'}</button></div>` +
+      `<div class="hbar"><span class="sicon">JZ</span><b>Job Zako <em class="ke">Kenya</em><i>.</i></b><button class="ib" data-a="lang" aria-label="Language">${L ? 'SW' : 'EN'}</button></div>` +
       `<h1>${esc(hi)} 👋<br>${X('Find your next', 'Tafuta kazi yako')} <em>${X('kazi.', 'inayofuata.')}</em></h1>` +
       `<button class="search" data-a="go" data-v="search" style="text-align:left">${ic('search', 19)}<span>${X('Search any job or agency', 'Tafuta kazi au wakala')}</span></button>` +
       (u ? `<span class="upd"><i></i>${esc(u)}</span>` : '') + `</section>` +
