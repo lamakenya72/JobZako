@@ -525,6 +525,22 @@ def embassy_jobs(embs, budget_s=420):
                 try:
                     pg.goto(url, wait_until="networkidle", timeout=60_000)
                     pg.wait_for_timeout(2500)
+                    if e.get("click"):  # some job boards open on a home page first
+                        try:
+                            pg.get_by_role("link", name=re.compile(e["click"], re.I)).first.click(timeout=15_000)
+                            pg.wait_for_load_state("networkidle", timeout=60_000)
+                            pg.wait_for_timeout(2000)
+                        except Exception as ex:
+                            tried.append(f"click failed {ex.__class__.__name__}")
+                    if e.get("search"):
+                        try:
+                            box = pg.locator("input[type=search], input[type=text]").first
+                            box.fill(e["search"], timeout=10_000)
+                            box.press("Enter")
+                            pg.wait_for_load_state("networkidle", timeout=60_000)
+                            pg.wait_for_timeout(2500)
+                        except Exception as ex:
+                            tried.append(f"search failed {ex.__class__.__name__}")
                     html, final = pg.content(), pg.url
                 except Exception as ex:
                     tried.append(f"{url} FAIL {ex.__class__.__name__}")

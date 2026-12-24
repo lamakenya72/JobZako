@@ -39,10 +39,12 @@
    "name": "British High Commission Nairobi",
    "country": "United Kingdom",
    "pages": [
-    "https://fco.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-2/candidate/jobboard/vacancy/3/adv/"
+    "https://fco.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-2/xf-7810a1ba3247/candidate"
    ],
    "home": "https://www.gov.uk/world/organisations/british-high-commission-nairobi/about/recruitment",
-   "must": "nairobi|kenya|\\bNR\\b|/NR\\)"
+   "must": "nairobi|kenya|\\bNR\\b|/NR\\)",
+   "click": "Search Jobs",
+   "search": "Nairobi"
   },
   {
    "name": "German Embassy Nairobi",
