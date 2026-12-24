@@ -506,7 +506,7 @@ def agency_site_jobs(agencies, old_jobs, budget_s=600):
 
 # ---------- Embassy jobs in Kenya ----------
 EMB_WORDS = re.compile(r"vacanc|job opening|we are hiring|is (currently )?looking for|recruit|position of|\b(officer|assistant|driver|manager|specialist|clerk|cleaner|adviser|advisor|coordinator|technician|engineer|nurse|guard|librarian|analyst|receptionist|secretary|translator|interpreter|accountant|gardener|cook|chauffeur|mechanic|electrician|plumber|carpenter|supervisor|head of|intern|economist|consultant)\b", re.I)
-EMB_SKIP = re.compile(r"^(home|jobs?|careers?|vacancies|job vacancies|job opportunities|current vacancies|apply|search|login|sign in|register|menu|contact|about|read more|more|next|previous|back)$|cookie|privacy|newsletter|subscribe|visa|passport|consular services|tender|scholarship|\bgrant", re.I)
+EMB_SKIP = re.compile(r"filter has|open vacanc|suggested sections|internal applicants only|efms only|usefms|speech|statement|press release|forum|minister|ambassador (visit|meets|attend)|secretary-general|celebrat|conference|workshop|webinar|^(home|jobs?|careers?|vacancies|job vacancies|job openings|job opportunities|current vacancies|current opportunities|apply|search|login|sign in|register|menu|contact|about|read more|more|next|previous|back)$|cookie|privacy|newsletter|subscribe|visa|passport|consular services|tender|scholarship|\bgrant", re.I)
 
 
 def embassy_jobs(embs, budget_s=420):
@@ -556,6 +556,8 @@ def embassy_jobs(embs, budget_s=420):
                         continue
                     a = el if el.name == "a" else el.find("a", href=True) or el.find_parent("a")
                     link = urljoin(final, a["href"]) if a is not None and a.get("href") and not a["href"].startswith(("javascript", "mailto", "#")) else final
+                    if "_ref=" in link or "jsessionid" in link.lower():
+                        link = e.get("home", final)  # session links stop working: send people to the official jobs page
                     title = re.sub(r"^(job opening|vacancy|vacancies|job vacancy|we are hiring)\s*[:\-–]\s*", "", txt, flags=re.I)
                     title = re.sub(r"^the embassy of .{3,60}? (in nairobi )?is (currently )?looking for an? ", "", title, flags=re.I).strip(" -–:")
                     title = re.sub(r"\s*\((male|female|m/f|f/m|male/female)\)\s*", " ", title, flags=re.I).strip()
@@ -570,6 +572,12 @@ def embassy_jobs(embs, budget_s=420):
                     if found >= 20:
                         break
                 tried.append(f"{url} -> {found - n0}")
+                if found == n0:
+                    try:
+                        d = ROOT / "updater" / "debug"; d.mkdir(exist_ok=True)
+                        (d / ("emb_" + re.sub(r"\W+", "_", e["name"])[:30] + ".txt")).write_text(final + "\n\n" + " | ".join(" ".join(x.get_text(" ", strip=True).split())[:120] for x in sp.find_all(["a", "h2", "h3", "h4", "li", "td"]))[:60000])
+                    except Exception:
+                        pass
             logs.append(f"   {e['name']}: {found} jobs ({'; '.join(tried)[:220]})")
         b.close()
     log(f"Embassy jobs: {len(out)}")
