@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T03:48:46+00:00",
+ "updated": "2026-12-24T03:49:43+00:00",
  "agencies": [
   {
    "id": "903981b9d5",
@@ -380,6 +380,20 @@
    "socials_checked": null
   },
   {
+   "id": "1ffffd64c5",
+   "name": "AL-MAJED LIMITED",
+   "licence": "PVT-ZQUL9PDB",
+   "status": "valid",
+   "expires": "2027-12-23",
+   "email": "almajedlimited@gmail.com",
+   "phone": null,
+   "office": null,
+   "service": null,
+   "website": null,
+   "socials": {},
+   "socials_checked": null
+  },
+  {
    "id": "fb629590e0",
    "name": "ALMAJHOOL RECRUITMENT AGENCY LIMITED",
    "licence": "PVT-6LU5PPK",
@@ -742,20 +756,6 @@
    "website": null,
    "socials": {},
    "socials_checked": null
-  },
-  {
-   "id": "394a704d1e",
-   "name": "APEX GLOBAL -NURSE LEAD LIMITED",
-   "licence": "PVT-GYUQKQ8L",
-   "status": "valid",
-   "expires": "2026-12-23",
-   "email": "info@apexghts.com",
-   "phone": null,
-   "office": null,
-   "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
-   "website": "apexghts.com",
-   "socials": {},
-   "socials_checked": "2026-12-22"
   },
   {
    "id": "5cbb34a772",
@@ -7164,20 +7164,6 @@
    "socials_checked": null
   },
   {
-   "id": "1ffffd64c5",
-   "name": "AL-MAJED LIMITED",
-   "licence": "PVT-ZQUL9PDB",
-   "status": "expired",
-   "expires": "2026-10-01",
-   "email": "almajedlimited@gmail.com",
-   "phone": null,
-   "office": null,
-   "service": null,
-   "website": null,
-   "socials": {},
-   "socials_checked": null
-  },
-  {
    "id": "10db185cce",
    "name": "AL-MARIEEY GLOBAL LIMITED",
    "licence": "PVT-GYUKAZ3",
@@ -8074,6 +8060,20 @@
    "website": null,
    "socials": {},
    "socials_checked": null
+  },
+  {
+   "id": "394a704d1e",
+   "name": "APEX GLOBAL -NURSE LEAD LIMITED",
+   "licence": "PVT-GYUQKQ8L",
+   "status": "expired",
+   "expires": "2026-12-23",
+   "email": "info@apexghts.com",
+   "phone": null,
+   "office": null,
+   "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
+   "website": "apexghts.com",
+   "socials": {},
+   "socials_checked": "2026-12-22"
   },
   {
    "id": "4e3b7735db",
@@ -17516,7 +17516,7 @@
    "service": null,
    "website": "spa-limited.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "ef1787b9cc",
@@ -17529,8 +17529,13 @@
    "office": null,
    "service": null,
    "website": "spectrumnetworkpi.com",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/SpectrumNetworkInternational254",
+    "instagram": "https://www.instagram.com/spectrum254",
+    "x": "https://x.com/spectrumltd3",
+    "whatsapp": "https://wa.me/254700159614?text=Hello%20Spectrum%20Network%20International%2C%20I%20would%20like%20to%20ask%20about%20your%20services."
+   },
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "c5b3f71942",
@@ -17586,7 +17591,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "stafflinkglobalrecruitment.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "85e99167a2",
@@ -17740,7 +17745,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "sunset.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "d5e7a59bec",
@@ -17851,8 +17856,12 @@
    "office": null,
    "service": null,
    "website": "tafari.consulting",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/betty.wababu",
+    "instagram": "https://www.instagram.com/tafariconsulting",
+    "x": "https://x.com/bnwababu"
+   },
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "98d7bced45",
@@ -17922,7 +17931,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "talamu.org",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "7b5304b072",
@@ -17992,7 +18001,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "tqa.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "1af77e13e1",
@@ -18118,7 +18127,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "tawheed.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "e363ec86d2",
@@ -18146,7 +18155,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "techglobe.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "886f31b0fd",
@@ -18160,7 +18169,7 @@
    "service": null,
    "website": "teejobsandtravel.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "20fb1fca9f",
@@ -18411,8 +18420,13 @@
    "office": null,
    "service": null,
    "website": "toplevelmanagement.co.ke",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/toplevelmanagementkenya",
+    "instagram": "https://www.instagram.com/toplevelmanagementkenya",
+    "youtube": "https://www.youtube.com/@AWTSummit",
+    "whatsapp": "https://wa.me/+254741510510"
+   },
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "945021d6e9",
@@ -18440,7 +18454,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "transtalconsulting.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "609b3fda13",
@@ -18538,7 +18552,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "tufahakhdaragency.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "809004897b",
@@ -18552,7 +18566,7 @@
    "service": null,
    "website": "tusanoafrica.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "9ac857f77b",
@@ -18762,7 +18776,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "gmil.com",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "35e6c3b572",
@@ -18859,8 +18873,12 @@
    "office": null,
    "service": null,
    "website": "volmse.com",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "facebook": "https://www.facebook.com/VoltManagementServicesLimited",
+    "x": "https://x.com/volmse",
+    "linkedin": "https://www.linkedin.com/company/volt-management-services"
+   },
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "d8d605fa26",
@@ -19182,7 +19200,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "yjoblink.co.ke",
    "socials": {},
-   "socials_checked": null
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "6a6c18fd39",
@@ -19279,8 +19297,10 @@
    "office": null,
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "email.com",
-   "socials": {},
-   "socials_checked": null
+   "socials": {
+    "linkedin": "https://www.linkedin.com/company/companydotai"
+   },
+   "socials_checked": "2026-12-24"
   },
   {
    "id": "660a0d90fe",
