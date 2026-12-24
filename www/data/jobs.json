@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T22:38:59+00:00",
+ "updated": "2026-12-24T22:43:01+00:00",
  "jobs": [
   {
    "id": "3b7656dd1f7e",
@@ -1851,6 +1851,20 @@
    "source": "keyresource.co.ke",
    "from_site": true,
    "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
+   "posted": "2026-12-24"
+  },
+  {
+   "id": "83113cc63a1e",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "27954 - Deputy Estates Manager – Accommodation & Helpdesk (NR)",
+   "org": "British High Commission Nairobi",
+   "county": "Nairobi",
+   "location": "Nairobi",
+   "embassy_country": "United Kingdom",
+   "closes": null,
+   "url": "https://fco.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-2/candidate/so/pm/4/pl/1/opp/27954-27954-Deputy-Estates-Manager-Accommodation-Helpdesk-NR/en-GB",
+   "source": "fco.tal.net",
    "posted": "2026-12-24"
   },
   {
