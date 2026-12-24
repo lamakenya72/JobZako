@@ -333,6 +333,7 @@ def add_socials(agencies, old_list):
         a.setdefault("website", prev.get("website"))
         a["socials"] = prev.get("socials", {})
         a["socials_checked"] = prev.get("socials_checked")
+        a["jobs_checked"] = prev.get("jobs_checked")
         if a.get("website") and (not a["socials_checked"] or (TODAY - dt.date.fromisoformat(a["socials_checked"])).days >= 7):
             todo.append(a)
     done = 0
@@ -344,6 +345,125 @@ def add_socials(agencies, old_list):
             pass
         a["socials_checked"] = TODAY.isoformat()
     log(f"Agency websites checked for social links today: {done} of {len(todo)} due")
+
+
+# ---------- Jobs on licensed agencies' own websites ----------
+TITLE_WORDS = re.compile(r"\b(officer|manager|driver|nurse|chef|cook|assistant|engineer|accountant|clerk|attendant|technician|teacher|cleaner|guard|security|waiter|waitress|operator|supervisor|mechanic|electrician|housekeeper|housekeeping|receptionist|caregiver|carer|care giver|plumber|welder|mason|carpenter|painter|cashier|salesman|saleswoman|sales|barista|bartender|butcher|baker|tailor|farm|labourer|laborer|helper|maid|housemaid|nanny|steward|porter|loader|packer|fitter|rider|courier|storekeeper|warehouse|forklift|beautician|therapist|hairdresser|barber|tiler|scaffolder|plasterer|worker|staff)(?:s|es)?\b", re.I)
+JOB_PAGE = re.compile(r"job|vacanc|career|opening|recruit|opportunit|position|hiring|abroad|overseas", re.I)
+COUNTRIES = ["Saudi Arabia", "Qatar", "United Arab Emirates", "UAE", "Dubai", "Abu Dhabi", "Sharjah", "Oman", "Kuwait", "Bahrain", "Jordan", "Lebanon", "Iraq", "Israel", "Turkey", "Poland", "Germany", "Romania", "Croatia", "Serbia", "Malta", "Cyprus", "Greece", "Italy", "Portugal", "Lithuania", "Latvia", "Czech", "Slovakia", "Hungary", "Bulgaria", "Netherlands", "Belgium", "France", "Spain", "Ireland", "United Kingdom", "UK", "Canada", "USA", "United States", "Australia", "New Zealand", "Japan", "South Korea", "Singapore", "Malaysia", "China", "Russia", "Kenya"]
+CTRY = re.compile(r"\b(" + "|".join(re.escape(c) for c in COUNTRIES) + r")\b", re.I)
+PAY = re.compile(r"(KSH|KES|AED|QAR|SAR|OMR|KWD|BHD|USD|EUR|GBP|PLN|\$|£|€)\.?\s?([\d,]{3,})|([\d,]{3,})\s?(KSH|KES|AED|QAR|SAR|OMR|KWD|BHD|USD|EUR|GBP|PLN)", re.I)
+NOT_TITLE = re.compile(r"^(home|about|contact|services|our |we |the |apply|login|register|read more|view|click|learn|get |how |why |what |who |faq|blog|news|gallery|testimonial|subscribe|copyright|privacy|terms)|@|https?:|\d{4}\s*©", re.I)
+
+
+def _norm_country(c):
+    c = c.strip()
+    m = {"uae": "United Arab Emirates", "dubai": "United Arab Emirates", "abu dhabi": "United Arab Emirates", "sharjah": "United Arab Emirates", "uk": "United Kingdom", "usa": "United States"}
+    return m.get(c.lower(), c.title() if c.islower() or c.isupper() else c)
+
+
+def site_jobs(agency):
+    """Read an agency's own website and list the job adverts it shows."""
+    base = agency["website"] if agency["website"].startswith("http") else "https://" + agency["website"]
+    home = get(base)
+    host = urlparse(home.url).netloc
+    soup = BeautifulSoup(home.text, "html.parser")
+    pages = [home.url]
+    for a in soup.find_all("a", href=True):
+        u = urljoin(home.url, a["href"]).split("#")[0]
+        if urlparse(u).netloc == host and JOB_PAGE.search(a.get_text(" ", strip=True) + " " + urlparse(u).path) and u not in pages and not u.lower().endswith((".jpg", ".png", ".pdf")):
+            pages.append(u)
+        if len(pages) >= 5:
+            break
+    out, seen = [], set()
+    for i, url in enumerate(pages):
+        try:
+            html = home.text if i == 0 else get(url).text
+        except Exception:
+            continue
+        sp = BeautifulSoup(html, "html.parser")
+        for t in sp(["script", "style", "nav", "header", "footer", "noscript", "form"]):
+            t.decompose()
+        is_jobs_page = bool(JOB_PAGE.search(url + " " + (sp.title.get_text() if sp.title else "")))
+        for el in sp.find_all(["h1", "h2", "h3", "h4", "h5", "strong", "b", "li", "td", "a", "p"]):
+            txt = " ".join(el.get_text(" ", strip=True).split())
+            if not (4 <= len(txt) <= 70) or len(txt.split()) > 9 or NOT_TITLE.search(txt) or not TITLE_WORDS.search(txt):
+                continue
+            box = el
+            for _ in range(3):  # widen to the job's own block, but never into the next job
+                p = box.parent
+                if p is None or len(p.get_text(" ", strip=True)) > 600:
+                    break
+                heads = [h for h in p.find_all(["h1", "h2", "h3", "h4", "h5", "strong", "b"]) if TITLE_WORDS.search(h.get_text(" ", strip=True))]
+                if len(heads) > 1:
+                    break
+                box = p
+            near = " ".join(box.get_text(" ", strip=True).split())[:600]
+            ctry = CTRY.search(txt) or CTRY.search(near)
+            if not ctry and not is_jobs_page:
+                continue
+            title = re.sub(r"\s*[-–|:]\s*(in\s+)?(" + "|".join(re.escape(c) for c in COUNTRIES) + r")\b.*$", "", txt, flags=re.I).strip(" -–:|")
+            title = re.sub(r"^\d+\s*[.)]\s*", "", title)
+            if len(title) < 4:
+                continue
+            country = _norm_country(ctry.group(1)) if ctry else ""
+            if country == "Kenya":
+                continue
+            key = (title.lower(), country)
+            if key in seen:
+                continue
+            seen.add(key)
+            cd = find_date(near) if re.search(r"clos|deadline|apply (by|before)|not later than|on or before", near, re.I) else None
+            if cd and cd < TODAY:
+                continue
+            closes = cd.isoformat() if cd else None
+            pm = PAY.search(near)
+            cur, amt = ((pm.group(1), pm.group(2)) if pm and pm.group(1) else (pm.group(4), pm.group(3)) if pm else (None, None))
+            out.append({
+                "id": hashlib.sha1((agency["id"] + title.lower() + country).encode()).hexdigest()[:12],
+                "type": "overseas", "title": title[:80], "agency": agency["id"], "org": agency["name"], "country": country,
+                "closes": closes, "pay": int(amt.replace(",", "")) if amt else None, "currency": (cur or "").upper().replace("$", "USD").replace("£", "GBP").replace("€", "EUR") or None,
+                "url": url, "source": host, "from_site": True,
+                "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
+            })
+            if len(out) >= 15:
+                return out
+    return out
+
+
+def agency_site_jobs(agencies, old_jobs, budget_s=600):
+    """Check licensed agencies' websites for job adverts, a share each day so each site is read every 3 days."""
+    import time
+    valid = {a["id"]: a for a in agencies if a.get("status") == "valid" and a.get("website")}
+    prev = [j for j in old_jobs if j.get("from_site") and j.get("agency") in valid]
+    by_ag = {}
+    for j in prev:
+        by_ag.setdefault(j["agency"], []).append(j)
+    old_ag = {a["id"]: a for a in read_json(DATA / "agencies.json", {"agencies": []}).get("agencies", [])}
+    due = []
+    for a in valid.values():
+        last = a.get("jobs_checked") or old_ag.get(a["id"], {}).get("jobs_checked")
+        a["jobs_checked"] = last
+        if not last or (TODAY - dt.date.fromisoformat(last)).days >= 3:
+            due.append(a)
+    start, done, found = time.time(), 0, 0
+    for a in due:
+        if time.time() - start > budget_s:
+            break
+        try:
+            js = site_jobs(a)
+            old_ids = {j["id"]: j for j in by_ag.get(a["id"], [])}
+            for j in js:
+                j["posted"] = old_ids[j["id"]]["posted"] if j["id"] in old_ids else TODAY.isoformat()
+            by_ag[a["id"]] = js
+            found += len(js)
+            done += 1
+        except Exception:
+            pass
+        a["jobs_checked"] = TODAY.isoformat()
+    jobs = [j for js in by_ag.values() for j in js]
+    log(f"Agency websites read for jobs today: {done} of {len(due)} due, {found} adverts found; {len(jobs)} agency-website jobs in app")
+    return jobs
 
 
 def main():
@@ -403,6 +523,18 @@ def main():
             log(f"FAIL NEA agency list: only {len(ag)} rows read, kept the last good list")
     except Exception as e:
         log(f"FAIL NEA agency list: {e.__class__.__name__}: {str(e)[:120]}")
+
+    try:  # jobs on licensed agencies' own websites
+        ag_now = read_json(DATA / "agencies.json", {"agencies": []})
+        site = agency_site_jobs(ag_now.get("agencies", []), old_jobs)
+        cur = read_json(DATA / "jobs.json", {"jobs": []})
+        keep_ids = {j["id"] for j in site}
+        merged = [j for j in cur.get("jobs", []) if not j.get("from_site")] + [j for j in site if j["id"] in keep_ids]
+        (DATA / "jobs.json").write_text(json.dumps({"updated": now, "jobs": merged}, ensure_ascii=False, indent=1), encoding="utf-8")
+        (DATA / "agencies.json").write_text(json.dumps(ag_now, ensure_ascii=False, indent=1), encoding="utf-8")
+        log(f"Jobs in app with agency websites: {len(merged)}")
+    except Exception as e:
+        log(f"FAIL agency website jobs: {e.__class__.__name__}: {str(e)[:120]}")
 
     wk = read_json(HERE / "workers_approved.json", {"workers": []}).get("workers", [])
     (DATA / "workers.json").write_text(json.dumps({"updated": now, "workers": wk}, ensure_ascii=False, indent=1), encoding="utf-8")
