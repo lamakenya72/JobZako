@@ -504,6 +504,80 @@ def agency_site_jobs(agencies, old_jobs, budget_s=600):
     return jobs
 
 
+# ---------- Embassy jobs in Kenya ----------
+EMB_WORDS = re.compile(r"vacanc|job opening|we are hiring|is (currently )?looking for|recruit|position of|\b(officer|assistant|driver|manager|specialist|clerk|cleaner|adviser|advisor|coordinator|technician|engineer|nurse|guard|librarian|analyst|receptionist|secretary|translator|interpreter|accountant|gardener|cook|chauffeur|mechanic|electrician|plumber|carpenter|supervisor|head of|intern|economist|consultant)\b", re.I)
+EMB_SKIP = re.compile(r"^(home|jobs?|careers?|vacancies|job vacancies|job opportunities|current vacancies|apply|search|login|sign in|register|menu|contact|about|read more|more|next|previous|back)$|cookie|privacy|newsletter|subscribe|visa|passport|consular services|tender|scholarship|\bgrant", re.I)
+
+
+def embassy_jobs(embs, budget_s=420):
+    import time
+    from playwright.sync_api import sync_playwright
+    out, logs, start = [], [], time.time()
+    yr = TODAY.year
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(user_agent=UA["User-Agent"])
+        for e in embs:
+            found, tried = 0, []
+            for url in e["pages"]:
+                if time.time() - start > budget_s:
+                    break
+                try:
+                    pg.goto(url, wait_until="networkidle", timeout=60_000)
+                    pg.wait_for_timeout(2500)
+                    html, final = pg.content(), pg.url
+                except Exception as ex:
+                    tried.append(f"{url} FAIL {ex.__class__.__name__}")
+                    continue
+                sp = BeautifulSoup(html, "html.parser")
+                for t in sp(["script", "style", "nav", "footer", "noscript"]):
+                    t.decompose()
+                n0 = found
+                for el in sp.find_all(["a", "h2", "h3", "h4", "li", "td", "strong"]):
+                    txt = " ".join(el.get_text(" ", strip=True).split())
+                    if not (6 <= len(txt) <= 140) or EMB_SKIP.search(txt) or not EMB_WORDS.search(txt):
+                        continue
+                    box = el
+                    for _ in range(3):  # widen to this advert's block, never into the next advert
+                        q = box.parent
+                        if q is None or len(q.get_text(" ", strip=True)) > 700:
+                            break
+                        if len([h for h in q.find_all(["a", "h2", "h3", "h4", "strong"]) if EMB_WORDS.search(h.get_text(" ", strip=True)) and not EMB_SKIP.search(h.get_text(" ", strip=True))]) > 2:
+                            break
+                        box = q
+                    near = " ".join(box.get_text(" ", strip=True).split())[:700]
+                    if e.get("must") and not re.search(e["must"], near, re.I):
+                        continue
+                    years = [int(y) for y in re.findall(r"\b(20[12]\d)\b", near)]
+                    if years and max(years) < yr - (1 if TODAY.month == 1 else 0):
+                        continue  # an old advert
+                    cd = find_date(near) if re.search(r"clos|deadline|apply (by|before)|not later than|on or before|until|expires", near, re.I) else None
+                    if cd and cd < TODAY:
+                        continue
+                    a = el if el.name == "a" else el.find("a", href=True) or el.find_parent("a")
+                    link = urljoin(final, a["href"]) if a is not None and a.get("href") and not a["href"].startswith(("javascript", "mailto", "#")) else final
+                    title = re.sub(r"^(job opening|vacancy|vacancies|job vacancy|we are hiring)\s*[:\-–]\s*", "", txt, flags=re.I)
+                    title = re.sub(r"^the embassy of .{3,60}? (in nairobi )?is (currently )?looking for an? ", "", title, flags=re.I).strip(" -–:")
+                    title = re.sub(r"\s*\((male|female|m/f|f/m|male/female)\)\s*", " ", title, flags=re.I).strip()
+                    if len(title) < 5:
+                        continue
+                    jid = hashlib.sha1((e["name"] + title.lower()).encode()).hexdigest()[:12]
+                    if any(j["id"] == jid for j in out):
+                        continue
+                    out.append({"id": jid, "type": "embassy", "cat": "embassy", "title": title[:110], "org": e["name"], "county": "Nairobi", "location": "Nairobi",
+                                "embassy_country": e["country"], "closes": cd.isoformat() if cd else None, "url": link, "source": urlparse(final).netloc})
+                    found += 1
+                    if found >= 20:
+                        break
+                tried.append(f"{url} -> {found - n0}")
+            logs.append(f"   {e['name']}: {found} jobs ({'; '.join(tried)[:220]})")
+        b.close()
+    log(f"Embassy jobs: {len(out)}")
+    for l in logs:
+        log(l)
+    return out
+
+
 def main():
     cfg = read_json(HERE / "sources.json", {"sources": []})
     old = read_json(DATA / "jobs.json", {"jobs": []})
@@ -573,6 +647,21 @@ def main():
         log(f"Jobs in app with agency websites: {len(merged)}")
     except Exception as e:
         log(f"FAIL agency website jobs: {e.__class__.__name__}: {str(e)[:120]}")
+
+    try:  # embassy jobs in Kenya
+        old_emb = [j for j in old_jobs if j.get("type") == "embassy"]
+        emb = embassy_jobs(cfg.get("embassies", []))
+        prev = {j["id"]: j for j in old_emb}
+        for j in emb:
+            j["posted"] = prev[j["id"]]["posted"] if j["id"] in prev else TODAY.isoformat()
+        if not emb and old_emb:
+            emb = [j for j in old_emb if not j.get("closes") or j["closes"] >= TODAY.isoformat()]
+            log("   no embassy jobs read today: kept yesterday's")
+        cur = read_json(DATA / "jobs.json", {"jobs": []})
+        merged = [j for j in cur.get("jobs", []) if j.get("type") != "embassy"] + emb
+        (DATA / "jobs.json").write_text(json.dumps({"updated": now, "jobs": merged}, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as e:
+        log(f"FAIL embassy jobs: {e.__class__.__name__}: {str(e)[:120]}")
 
     wk = read_json(HERE / "workers_approved.json", {"workers": []}).get("workers", [])
     (DATA / "workers.json").write_text(json.dumps({"updated": now, "workers": wk}, ensure_ascii=False, indent=1), encoding="utf-8")
