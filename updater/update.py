@@ -431,6 +431,44 @@ def site_jobs(agency):
     return out
 
 
+CLEAN = [r"^job description\s*[:–\-]\s*", r"^(urgent(ly)?|now hiring|hiring|wanted|vacancy|vacancies)\s*[:–\-!]*\s*", r"\b(interviews?|recruitment)\s+(on-?going|ongoing)\b.*$", r"\bcall us\b.*$", r"\bfree training.*$", r"^(security|service|construction|hospitality|health ?care|domestic) industry\s+(?=\S)", r"\s*[-–|:]\s*$"]
+
+
+def clean_site_jobs(jobs):
+    """Keep only overseas jobs with a country, tidy their titles and drop repeats."""
+    out = []
+    for j in jobs:
+        if not j.get("country") or j["country"] == "Kenya":
+            continue
+        t = j["title"]
+        for p in CLEAN:
+            t = re.sub(p, "", t, flags=re.I).strip(" -–:|!,")
+        t = re.sub(r"\s+(in\s+)?\b(" + "|".join(re.escape(c) for c in COUNTRIES) + r")\b\s*$", "", t, flags=re.I).strip(" -–:|")
+        words = t.split()
+        if len(words) >= 2 and len(words) % 2 == 0 and words[:len(words)//2] == words[len(words)//2:]:
+            t = " ".join(words[:len(words)//2])  # "Domestic Workers Domestic Workers"
+        t = re.sub(r"\s*[x×]\s*\d+\s*$", "", t, flags=re.I).strip()
+        if re.match(r"^[A-Z][a-z]+ [A-Z][a-z]+\s*[-–,]", t):  # "Jane Doe - Waitress" is a testimonial with a person's name
+            continue
+        if re.match(r"^\w+ing\b", t, re.I) and not re.match(r"^(housekeeping|catering|cleaning|nursing|building|marketing|accounting|engineering|plumbing|welding|painting|driving|banking|farming|tiling)\b", t, re.I):
+            continue
+        if re.search(r"\b(kenyan|migrant|destined|we |our |you |testimonial|success|story|client)\b", t, re.I) or t.endswith((" for", " to", " and", " of", " in")):
+            continue
+        if re.match(r"^(experience|requirement|must|minimum|age|salary|duties|qualification|benefit|contract|working|free|good|able|ability)\b", t, re.I) or "(" in t and "preferred" in t.lower():
+            continue
+        if len(t) < 4 or not TITLE_WORDS.search(t):
+            continue
+        out.append(dict(j, title=t))
+    out.sort(key=lambda j: len(j["title"]))
+    keep = []
+    for j in out:  # drop a longer title that repeats a shorter one from the same agency and country
+        k = j["title"].lower()
+        if any(x["agency"] == j["agency"] and x["country"] == j["country"] and (x["title"].lower() in k or k in x["title"].lower()) for x in keep):
+            continue
+        keep.append(j)
+    return keep
+
+
 def agency_site_jobs(agencies, old_jobs, budget_s=600):
     """Check licensed agencies' websites for job adverts, a share each day so each site is read every 3 days."""
     import time
@@ -461,7 +499,7 @@ def agency_site_jobs(agencies, old_jobs, budget_s=600):
         except Exception:
             pass
         a["jobs_checked"] = TODAY.isoformat()
-    jobs = [j for js in by_ag.values() for j in js]
+    jobs = clean_site_jobs([j for js in by_ag.values() for j in js])
     log(f"Agency websites read for jobs today: {done} of {len(due)} due, {found} adverts found; {len(jobs)} agency-website jobs in app")
     return jobs
 
