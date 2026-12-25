@@ -1,13 +1,110 @@
-Run on 2026-12-25T03:50:40+00:00
+Run on 2026-12-25T16:55:47+00:00
+Counties with a jobs page: 29 of 47
+   Baringo: 0 job pages found (https://baringo.go.ke 2 links, no jobs)
+   Bomet: 2 job pages found
+   Bungoma: 2 job pages found
+   Busia: 2 job pages found
+   Elgeyo-Marakwet: 2 job pages found
+   Embu: 0 job pages found (http://embu.go.ke x; https://cpsb.embu.go.ke x)
+   Garissa: 2 job pages found
+   Homa Bay: 0 job pages found (https://homabay.go.ke 5 links, no jobs)
+   Isiolo: 0 job pages found (https://isiolo.go.ke 0 links, no jobs)
+   Kajiado: 0 job pages found (https://kajiado.go.ke 5 links, no jobs)
+   Kakamega: 0 job pages found (https://www.kakamega.go.ke x; http://kakamega.go.ke 5 links, no jobs)
+   Kericho: 1 job pages found
+   Kiambu: 2 job pages found
+   Kilifi: 0 job pages found (https://kilifi.go.ke 0 links, no jobs)
+   Kirinyaga: 2 job pages found
+   Kisii: 2 job pages found
+   Kitui: 2 job pages found
+   Kwale: 2 job pages found
+   Laikipia: 2 job pages found
+   Lamu: 2 job pages found
+   Machakos: 1 job pages found
+   Makueni: 2 job pages found
+   Mandera: 2 job pages found
+   Marsabit: 0 job pages found (http://marsabit.go.ke x; https://cpsb.marsabit.go.ke x)
+   Meru: 2 job pages found
+   Migori: 0 job pages found (https://migori.go.ke 2 links, no jobs)
+   Mombasa: 2 job pages found
+   Murang’a: 0 job pages found (https://muranga.go.ke 4 links, no jobs)
+   Nairobi: 0 job pages found (http://nairobi.go.ke x; https://cpsb.nairobi.go.ke 0 links, no jobs)
+   Nandi: 2 job pages found
+   Narok: 2 job pages found
+   Nyamira: 0 job pages found (https://nyamira.go.ke 3 links, no jobs)
+   Nyandarua: 1 job pages found
+   Nyeri: 0 job pages found (http://nyeri.go.ke x; https://cpsb.nyeri.go.ke x)
+   Samburu: 0 job pages found (https://samburu.go.ke 0 links, no jobs)
+   Siaya: 2 job pages found
+   Taita-Taveta: 0 job pages found (https://taitataveta.go.ke 0 links, no jobs)
+   Tana River: 2 job pages found
+   Tharaka-Nithi: 2 job pages found
+   Trans Nzoia: 2 job pages found
+   Turkana: 0 job pages found (https://turkana.go.ke 0 links, no jobs)
+   Uasin Gishu: 2 job pages found
+   Vihiga: 2 job pages found
+   Wajir: 0 job pages found (https://wajir.go.ke 4 links, no jobs)
+   West Pokot: 0 job pages found (http://westpokot.go.ke x; https://cpsb.westpokot.go.ke x)
 OK   PSC Jobs portal: 2 adverts
 FAIL Public Service Commission: HTTPError: 500 Server Error: Internal Server Error for url: https://www.publicservice.go.ke/
 OK   Kisumu County Public Service Board: 14 adverts
 OK   Nakuru County Public Service Board: 4 adverts
-Jobs in app: 20
+OK   Bomet County Government: 1 adverts
+OK   Bomet County Government: 1 adverts
+OK   Bungoma County Government: 5 adverts
+OK   Bungoma County Government: 2 adverts
+OK   Busia County Government: 17 adverts
+OK   Busia County Government: 17 adverts
+OK   Elgeyo-Marakwet County Government: 2 adverts
+OK   Elgeyo-Marakwet County Government: 2 adverts
+OK   Garissa County Government: 2 adverts
+OK   Garissa County Government: 2 adverts
+OK   Kericho County Government: 1 adverts
+OK   Kiambu County Government: 6 adverts
+OK   Kiambu County Government: 6 adverts
+OK   Kirinyaga County Government: 1 adverts
+OK   Kirinyaga County Government: 1 adverts
+OK   Kisii County Government: 1 adverts
+OK   Kisii County Government: 1 adverts
+OK   Kitui County Government: 1 adverts
+OK   Kitui County Government: 1 adverts
+OK   Kwale County Government: 81 adverts
+OK   Kwale County Government: 81 adverts
+OK   Laikipia County Government: 13 adverts
+OK   Laikipia County Government: 13 adverts
+OK   Lamu County Government: 4 adverts
+OK   Lamu County Government: 4 adverts
+OK   Machakos County Government: 1 adverts
+OK   Makueni County Government: 9 adverts
+OK   Makueni County Government: 9 adverts
+OK   Mandera County Government: 6 adverts
+OK   Mandera County Government: 6 adverts
+OK   Meru County Government: 93 adverts
+OK   Meru County Government: 93 adverts
+OK   Mombasa County Government: 5 adverts
+OK   Mombasa County Government: 5 adverts
+OK   Nandi County Government: 9 adverts
+OK   Nandi County Government: 9 adverts
+OK   Narok County Government: 2 adverts
+OK   Narok County Government: 2 adverts
+OK   Nyandarua County Government: 2 adverts
+OK   Siaya County Government: 1 adverts
+OK   Siaya County Government: 1 adverts
+OK   Tana River County Government: 1 adverts
+OK   Tana River County Government: 1 adverts
+OK   Tharaka-Nithi County Government: 1 adverts
+OK   Tharaka-Nithi County Government: 1 adverts
+OK   Trans Nzoia County Government: 5 adverts
+OK   Trans Nzoia County Government: 5 adverts
+OK   Uasin Gishu County Government: 1 adverts
+OK   Uasin Gishu County Government: 1 adverts
+OK   Vihiga County Government: 12 adverts
+OK   Vihiga County Government: 12 adverts
+Jobs in app: 187
 Agency websites checked for social links today: 0 of 0 due
 OK   NEA agency list: 1369 agencies
 Agency websites read for jobs today: 0 of 0 due, 0 adverts found; 102 agency-website jobs in app
-Jobs in app with agency websites: 122
+Jobs in app with agency websites: 289
 Embassy jobs: 2
    U.S. Embassy Nairobi: 0 jobs (https://erajobs.state.gov/dos-era/ken/vacancysearch/searchVacancies.hms -> 0; https://ke.usembassy.gov/embassy/jobs/ -> 0)
    British High Commission Nairobi: 1 jobs (https://fco.tal.net/vx/lang-en-GB/mobile-0/appcentre-ext/brand-2/candidate/jobboard/vacancy/1/adv/ -> 1)
