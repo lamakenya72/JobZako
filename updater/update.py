@@ -173,7 +173,10 @@ def collect(source):
             if not re.search(r"vacanc|advert|recruit|position|post of|job|career|intern|officer|assistant|clerk|driver|nurse|engineer|manager|director|accountant|teacher|technician|attendant|board members|chief|secretary|warden|inspector|chairperson", text + " " + href, re.I):
                 continue
             yrs = [int(y) for y in re.findall(r"\b(20[12]\d)\b", text + " " + href + " " + ctx_text[:600])]
-            if not closes and (not yrs or max(yrs) < TODAY.year - (1 if TODAY.month <= 2 else 0)):
+            if source.get("type") == "private":
+                if yrs and max(yrs) < TODAY.year - 1:
+                    continue  # company careers pages list current openings; only drop clearly old ones
+            elif not closes and (not yrs or max(yrs) < TODAY.year - (1 if TODAY.month <= 2 else 0)):
                 continue  # no date we can trust: probably an old notice
             if closes and closes < TODAY:
                 continue
@@ -526,7 +529,7 @@ def agency_site_jobs(agencies, old_jobs, budget_s=600):
 
 # ---------- Embassy jobs in Kenya ----------
 EMB_WORDS = re.compile(r"vacanc|job opening|we are hiring|is (currently )?looking for|recruit|position of|\b(officer|assistant|driver|manager|specialist|clerk|cleaner|adviser|advisor|coordinator|technician|engineer|nurse|guard|librarian|analyst|receptionist|secretary|translator|interpreter|accountant|gardener|cook|chauffeur|mechanic|electrician|plumber|carpenter|supervisor|head of|intern|economist|consultant)\b", re.I)
-EMB_SKIP = re.compile(r"filter has|open vacanc|suggested sections|internal applicants only|efms only|usefms|speech|statement|press release|forum|minister|ambassador (visit|meets|attend)|secretary-general|celebrat|conference|workshop|webinar|^(home|jobs?|careers?|vacancies|job vacancies|job openings|job opportunities|current vacancies|current opportunities|apply|search|login|sign in|register|menu|contact|about|read more|more|next|previous|back)$|cookie|privacy|newsletter|subscribe|visa|passport|consular services|tender|scholarship|\bgrant", re.I)
+EMB_SKIP = re.compile(r"filter has|open vacanc|suggested sections|internal applicants only|efms only|usefms|speech|statement|press release|forum|minister|ambassador (visit|meets|attend)|secretary-general|celebrat|conference|workshop|webinar|^(home|jobs?|careers?|vacancies|job vacancies|job openings|job opportunities|current vacancies|current opportunities|search vacancies|view all jobs|apply|search|login|sign in|register|menu|contact|about|read more|more|next|previous|back)$|cookie|privacy|newsletter|subscribe|visa|passport|consular services|tender|scholarship|\bgrant", re.I)
 
 
 def embassy_jobs(embs, budget_s=420):
@@ -597,7 +600,8 @@ def embassy_jobs(embs, budget_s=420):
                     title = re.sub(r"^(job opening|vacancy|vacancies|job vacancy|we are hiring)\s*[:\-–]\s*", "", txt, flags=re.I)
                     title = re.sub(r"^the embassy of .{3,60}? (in nairobi )?is (currently )?looking for an? ", "", title, flags=re.I).strip(" -–:")
                     title = re.sub(r"\s*\((male|female|m/f|f/m|male/female)\)\s*", " ", title, flags=re.I).strip()
-                    if len(title) < 5:
+                    title = re.sub(r"\s+\d{3,5}\s+[PGD]\d{1,2}\b.*$", "", title).strip()  # "Health Economist 3143 P2 Ethiopia 12/14/26 ..."
+                    if len(title) < 5 or any(j["org"] == e["name"] and (j["title"].lower() == title.lower() or title.lower() in j["title"].lower() or j["title"].lower() in title.lower()) for j in out):
                         continue
                     jid = hashlib.sha1((e["name"] + title.lower()).encode()).hexdigest()[:12]
                     if any(j["id"] == jid for j in out):
@@ -646,7 +650,8 @@ def find_county_pages(c):
                 u = urljoin(r.url, a["href"]).split("#")[0]
                 txt = " ".join(a.get_text(" ", strip=True).split())
                 host = urlparse(u).netloc
-                if not (host.endswith(".go.ke") or host.endswith(d.split("/")[0]) or host.endswith(".co.ke") or host.endswith(".or.ke") or host.endswith(".ac.ke")) or u.lower().endswith((".pdf", ".doc", ".docx")):
+                ats_host = c.get("type") == "private" and re.search(r"myworkdayjobs\.com|successfactors|taleo\.net|smartrecruiters\.com|greenhouse\.io|lever\.co|bamboohr\.com|oraclecloud\.com|zohorecruit|breezy\.hr|workable\.com|recruitee\.com|teamtailor\.com", host)
+                if not (ats_host or host.endswith(".go.ke") or host.endswith(d.split("/")[0]) or host.endswith(".co.ke") or host.endswith(".or.ke") or host.endswith(".ac.ke")) or u.lower().endswith((".pdf", ".doc", ".docx")):
                     continue
                 blob = txt + " " + urlparse(u).path
                 if JOBLINK.search(blob) and not JOBLINK_BAD.search(blob) and u not in cands:
