@@ -1,34 +1,11 @@
-Run on 2026-12-25T18:26:58+00:00
+Run on 2026-12-25T18:38:37+00:00
 Counties with a jobs page: 11 of 47
 Ministries and state corporations with a jobs page: 7 of 74
-   NEMA: 0 job pages found
-   Kenya Literature Bureau: 0 job pages found
-   Kenya Institute of Curriculum Development: 1 job pages found
-   KNEC: 0 job pages found
-   HELB: 0 job pages found
-   Kenya Tourism Board: 0 job pages found
-   Kenya Ferry Services: 0 job pages found
-   Kenya Maritime Authority: 0 job pages found
-   National Transport and Safety Authority: 0 job pages found
-   Kenya Civil Aviation Authority: 0 job pages found
-   Kenya Dairy Board: 2 job pages found
-   Agriculture and Food Authority: 0 job pages found
-   Kenya Seed Company: 0 job pages found
-   Kenya Water Towers Agency: 0 job pages found
-   Water Resources Authority: 2 job pages found
-   National Housing Corporation: 0 job pages found
-   Kenya Defence Forces recruitment: 0 job pages found
-   National Police Service: 0 job pages found
-   Kenya Prisons Service: 0 job pages found
-   National Youth Service: 0 job pages found
-   Teachers Service Commission: 0 job pages found
-   Independent Electoral and Boundaries Commission: 0 job pages found
-   Kenya National Bureau of Statistics: 0 job pages found
-Companies with a careers page: 0 of 53
+Companies with a careers page: 10 of 53
    KCB Group: 0 job pages found
    Equity Bank: 0 job pages found
-   Co-operative Bank: 0 job pages found
-   NCBA Bank: 0 job pages found
+   Co-operative Bank: 1 job pages found
+   NCBA Bank: 2 job pages found
    Absa Bank Kenya: 0 job pages found
    Stanbic Bank Kenya: 0 job pages found
    I&M Bank: 0 job pages found
@@ -36,13 +13,13 @@ Companies with a careers page: 0 of 53
    Family Bank: 0 job pages found
    KWFT Bank: 0 job pages found
    Sidian Bank: 0 job pages found
-   Jubilee Insurance: 0 job pages found
-   Britam: 0 job pages found
+   Jubilee Insurance: 1 job pages found
+   Britam: 1 job pages found
    CIC Insurance: 0 job pages found
    Old Mutual Kenya: 0 job pages found
    Safaricom: 0 job pages found
    Airtel Kenya: 0 job pages found
-   Telkom Kenya: 0 job pages found
+   Telkom Kenya: 2 job pages found
    EABL: 0 job pages found
    BAT Kenya: 0 job pages found
    Bidco Africa: 0 job pages found
@@ -54,7 +31,7 @@ Companies with a careers page: 0 of 53
    Kapa Oil Refineries: 0 job pages found
    Coca-Cola Beverages Africa: 0 job pages found
    Kenafric Industries: 0 job pages found
-   KTDA: 0 job pages found
+   KTDA: 1 job pages found
    Menengai Oil: 0 job pages found
    Kenya Airways: 0 job pages found
    Siginon Group: 0 job pages found
@@ -63,7 +40,7 @@ Companies with a careers page: 0 of 53
    Bollore / AGL Kenya: 0 job pages found
    Vivo Energy Kenya: 0 job pages found
    TotalEnergies Kenya: 0 job pages found
-   Rubis Energy Kenya: 0 job pages found
+   Rubis Energy Kenya: 2 job pages found
    Naivas: 0 job pages found
    Quickmart: 0 job pages found
    Sarova Hotels: 0 job pages found
@@ -73,25 +50,25 @@ Companies with a careers page: 0 of 53
    SGA Security: 0 job pages found
    Aga Khan University Hospital: 0 job pages found
    The Nairobi Hospital: 0 job pages found
-   M.P. Shah Hospital: 0 job pages found
-   Kenya Red Cross: 0 job pages found
+   M.P. Shah Hospital: 2 job pages found
+   Kenya Red Cross: 2 job pages found
    Nation Media Group: 0 job pages found
-   Standard Group: 0 job pages found
+   Standard Group: 2 job pages found
    Royal Media Services: 0 job pages found
 OK   PSC Jobs portal: 2 adverts
-FAIL Public Service Commission: HTTPError: 500 Server Error: Internal Server Error for url: https://www.publicservice.go.ke/
+FAIL Public Service Commission: ConnectTimeout: HTTPSConnectionPool(host='www.publicservice.go.ke', port=443): Max retries exceeded with url: / (Caused by ConnectTimeou
 OK   Kisumu County Public Service Board: 14 adverts
 OK   Nakuru County Public Service Board: 4 adverts
 OK   Bungoma County Government: 2 adverts
 OK   Bungoma County Government: 1 adverts
-OK   Elgeyo-Marakwet County Government: 1 adverts
-OK   Elgeyo-Marakwet County Government: 1 adverts
+OK   Elgeyo-Marakwet County Government: 0 adverts
+OK   Elgeyo-Marakwet County Government: 0 adverts
 OK   Kirinyaga County Government: 0 adverts
 OK   Kirinyaga County Government: 0 adverts
 OK   Kwale County Government: 8 adverts
 OK   Lamu County Government: 2 adverts
 OK   Lamu County Government: 2 adverts
-OK   Meru County Government: 9 adverts
+FAIL Meru County Government: HTTPError: 429 Client Error: Too Many Requests for url: https://meru.go.ke/jobs-vacancies/
 OK   Meru County Government: 9 adverts
 OK   Nyandarua County Government: 1 adverts
 OK   Trans Nzoia County Government: 3 adverts
@@ -107,23 +84,39 @@ OK   Kenyatta National Hospital: 0 adverts
 OK   Kenya Institute of Curriculum Development: 1 adverts
 OK   Kenya Dairy Board: 2 adverts
 OK   Kenya Dairy Board: 2 adverts
-OK   Water Resources Authority: 2 adverts
-OK   Water Resources Authority: 2 adverts
-Jobs in app: 58
+OK   Water Resources Authority: 0 adverts
+OK   Water Resources Authority: 0 adverts
+OK   Co-operative Bank: 4 adverts
+OK   NCBA Bank: 4 adverts
+OK   NCBA Bank: 4 adverts
+OK   Jubilee Insurance: 1 adverts
+OK   Britam: 2 adverts
+OK   Telkom Kenya: 2 adverts
+OK   Telkom Kenya: 2 adverts
+OK   KTDA: 1 adverts
+OK   Rubis Energy Kenya: 1 adverts
+OK   Rubis Energy Kenya: 1 adverts
+OK   M.P. Shah Hospital: 2 adverts
+OK   M.P. Shah Hospital: 1 adverts
+OK   Kenya Red Cross: 1 adverts
+OK   Kenya Red Cross: 1 adverts
+OK   Standard Group: 37 adverts
+OK   Standard Group: 37 adverts
+Jobs in app: 111
 Agency websites checked for social links today: 0 of 0 due
 OK   NEA agency list: 1369 agencies
 Agency websites read for jobs today: 0 of 0 due, 0 adverts found; 102 agency-website jobs in app
-Jobs in app with agency websites: 160
-Embassy jobs: 13
+Jobs in app with agency websites: 213
+Embassy jobs: 8
    U.S. Embassy Nairobi: 0 jobs (https://erajobs.state.gov/dos-era/ken/vacancysearch/searchVacancies.hms -> 0; https://ke.usembassy.gov/embassy/jobs/ -> 0)
    British High Commission Nairobi: 1 jobs (https://fco.tal.net/vx/lang-en-GB/mobile-0/appcentre-ext/brand-2/candidate/jobboard/vacancy/1/adv/ -> 1)
    German Embassy Nairobi: 0 jobs (https://nairobi.diplo.de/ke-en -> 0; https://nairobi.diplo.de/ke-en/embassy -> 0)
    Embassy of Ireland Nairobi: 0 jobs (https://www.ireland.ie/en/kenya/nairobi/about/jobs/ -> 0; https://www.dfa.ie/irish-embassy/kenya/about-us/job-opportunities/ -> 0)
    Royal Norwegian Embassy Nairobi: 0 jobs (https://www.norway.no/en/kenya/ -> 0)
-   Embassy of Belgium Nairobi: 0 jobs (https://kenya.diplomatie.belgium.be/en/embassy-and-honorary-consulates/embassy-nairobi/job-openings -> 0)
-   Embassy of the Republic of Korea: 1 jobs (https://overseas.mofa.go.kr/ke-en/brd/m_10538/list.do -> 1)
+   Embassy of Belgium Nairobi: 0 jobs (https://kenya.diplomatie.belgium.be/en/embassy-and-honorary-consulates/embassy-nairobi/job-openings FAIL TimeoutError)
+   Embassy of the Republic of Korea: 0 jobs (https://overseas.mofa.go.kr/ke-en/brd/m_10538/list.do FAIL TimeoutError)
    Embassy of the Netherlands Nairobi: 0 jobs (https://www.netherlandsandyou.nl/web/kenya/about-us/vacancies -> 0; https://www.netherlandsandyou.nl/web/kenya -> 0)
    EU Delegation to Kenya: 0 jobs (https://www.eeas.europa.eu/delegations/kenya/vacancies_en -> 0; https://www.eeas.europa.eu/delegations/kenya_en -> 0)
    Embassy of Japan in Kenya: 0 jobs (https://www.ke.emb-japan.go.jp/itprtop_en/index.html -> 0)
-   African Union: 11 jobs (https://jobs.au.int/search/?q=&sortColumn=referencedate&sortDirection=desc -> 10; https://jobs.au.int/ -> 1)
+   African Union: 7 jobs (https://jobs.au.int/search/?q=&sortColumn=referencedate&sortDirection=desc -> 7; https://jobs.au.int/ -> 0)
 Worker profiles: 3

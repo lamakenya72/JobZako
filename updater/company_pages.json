@@ -1,7 +1,7 @@
 {
  "KCB Group": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.kcbgroup.com x",
    "https://psb.kcbgroup.com x",
@@ -11,7 +11,7 @@
  },
  "Equity Bank": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.equitygroupholdings.com x",
    "https://psb.equitygroupholdings.com x",
@@ -20,28 +20,27 @@
   ]
  },
  "Co-operative Bank": {
-  "pages": [],
-  "checked": "2000-01-01",
+  "pages": [
+   "https://www.co-opbank.co.ke/careers/"
+  ],
+  "checked": "2026-12-25",
   "tried": [
-   "https://cpsb.co-opbank.co.ke x",
-   "https://psb.co-opbank.co.ke x",
-   "https://recruitment.co-opbank.co.ke x",
-   "https://careers.co-opbank.co.ke x"
+   "https://co-opbank.co.ke ok"
   ]
  },
  "NCBA Bank": {
-  "pages": [],
-  "checked": "2000-01-01",
+  "pages": [
+   "https://ncbagroup.com/careers/",
+   "https://ncbagroup.com/careers"
+  ],
+  "checked": "2026-12-25",
   "tried": [
-   "https://cpsb.ncbagroup.com x",
-   "https://psb.ncbagroup.com x",
-   "https://recruitment.ncbagroup.com x",
-   "https://careers.ncbagroup.com x"
+   "https://ncbagroup.com ok"
   ]
  },
  "Absa Bank Kenya": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.absabank.co.ke x",
    "https://psb.absabank.co.ke x",
@@ -51,7 +50,7 @@
  },
  "Stanbic Bank Kenya": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.stanbicbank.co.ke x",
    "https://psb.stanbicbank.co.ke x",
@@ -61,7 +60,7 @@
  },
  "I&M Bank": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.imbankgroup.com x",
    "https://psb.imbankgroup.com x",
@@ -71,7 +70,7 @@
  },
  "Diamond Trust Bank": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.dtbafrica.com x",
    "https://psb.dtbafrica.com x",
@@ -81,7 +80,7 @@
  },
  "Family Bank": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.familybank.co.ke x",
    "https://psb.familybank.co.ke x",
@@ -91,7 +90,7 @@
  },
  "KWFT Bank": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.kwftbank.com x",
    "https://psb.kwftbank.com x",
@@ -101,7 +100,7 @@
  },
  "Sidian Bank": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.sidianbank.co.ke x",
    "https://psb.sidianbank.co.ke x",
@@ -110,28 +109,26 @@
   ]
  },
  "Jubilee Insurance": {
-  "pages": [],
-  "checked": "2000-01-01",
+  "pages": [
+   "https://jubileeinsurance.com/group/jubilee-insurance-careers/"
+  ],
+  "checked": "2026-12-25",
   "tried": [
-   "https://cpsb.jubileeinsurance.com x",
-   "https://psb.jubileeinsurance.com x",
-   "https://recruitment.jubileeinsurance.com x",
-   "https://careers.jubileeinsurance.com 5 links, no jobs"
+   "https://jubileeinsurance.com ok"
   ]
  },
  "Britam": {
-  "pages": [],
-  "checked": "2000-01-01",
+  "pages": [
+   "https://britam.com/careers"
+  ],
+  "checked": "2026-12-25",
   "tried": [
-   "https://cpsb.britam.com x",
-   "https://psb.britam.com x",
-   "https://recruitment.britam.com x",
-   "https://careers.britam.com x"
+   "https://britam.com ok"
   ]
  },
  "CIC Insurance": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.cic.co.ke x",
    "https://psb.cic.co.ke x",
@@ -141,7 +138,7 @@
  },
  "Old Mutual Kenya": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.oldmutual.co.ke x",
    "https://psb.oldmutual.co.ke x",
@@ -151,7 +148,7 @@
  },
  "Safaricom": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.safaricom.co.ke x",
    "https://psb.safaricom.co.ke x",
@@ -161,7 +158,7 @@
  },
  "Airtel Kenya": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.airtelkenya.com x",
    "https://psb.airtelkenya.com x",
@@ -170,18 +167,18 @@
   ]
  },
  "Telkom Kenya": {
-  "pages": [],
-  "checked": "2000-01-01",
+  "pages": [
+   "https://telkom.co.ke/about-us/careers/",
+   "https://telkom.co.ke/about-us/careers/"
+  ],
+  "checked": "2026-12-25",
   "tried": [
-   "https://cpsb.telkom.co.ke x",
-   "https://psb.telkom.co.ke x",
-   "https://recruitment.telkom.co.ke x",
-   "https://careers.telkom.co.ke x"
+   "https://telkom.co.ke ok"
   ]
  },
  "EABL": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.eabl.com x",
    "https://psb.eabl.com x",
@@ -191,7 +188,7 @@
  },
  "BAT Kenya": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.batkenya.com x",
    "https://psb.batkenya.com x",
@@ -201,7 +198,7 @@
  },
  "Bidco Africa": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.bidcoafrica.com x",
    "https://psb.bidcoafrica.com x",
@@ -211,7 +208,7 @@
  },
  "Bamburi Cement": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.bamburicement.com x",
    "https://psb.bamburicement.com x",
@@ -221,7 +218,7 @@
  },
  "Brookside Dairy": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.brookside.co.ke x",
    "https://psb.brookside.co.ke x",
@@ -231,7 +228,7 @@
  },
  "Pwani Oil": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.pwanioil.com x",
    "https://psb.pwanioil.com x",
@@ -241,7 +238,7 @@
  },
  "Mabati Rolling Mills": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.mabati.com x",
    "https://psb.mabati.com x",
@@ -251,7 +248,7 @@
  },
  "Devki Group": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.devkigroup.com x",
    "https://psb.devkigroup.com x",
@@ -261,7 +258,7 @@
  },
  "Kapa Oil Refineries": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.kapa-oil.com x",
    "https://psb.kapa-oil.com x",
@@ -271,7 +268,7 @@
  },
  "Coca-Cola Beverages Africa": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.ccbagroup.com x",
    "https://psb.ccbagroup.com x",
@@ -281,7 +278,7 @@
  },
  "Kenafric Industries": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.kenafric.com x",
    "https://psb.kenafric.com x",
@@ -290,18 +287,17 @@
   ]
  },
  "KTDA": {
-  "pages": [],
-  "checked": "2000-01-01",
+  "pages": [
+   "https://e-recruit.ktdateas.com/"
+  ],
+  "checked": "2026-12-25",
   "tried": [
-   "https://cpsb.ktdateas.com x",
-   "https://psb.ktdateas.com x",
-   "https://recruitment.ktdateas.com 4 links, no jobs",
-   "https://careers.ktdateas.com x"
+   "https://ktdateas.com ok"
   ]
  },
  "Menengai Oil": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.menengai.co.ke x",
    "https://psb.menengai.co.ke x",
@@ -311,7 +307,7 @@
  },
  "Kenya Airways": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.kenya-airways.com x",
    "https://psb.kenya-airways.com x",
@@ -321,7 +317,7 @@
  },
  "Siginon Group": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.siginon.com x",
    "https://psb.siginon.com x",
@@ -331,7 +327,7 @@
  },
  "Grain Bulk Handlers": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.gbhl.co.ke x",
    "https://psb.gbhl.co.ke x",
@@ -341,7 +337,7 @@
  },
  "Easy Coach": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.easycoach.co.ke x",
    "https://psb.easycoach.co.ke x",
@@ -351,7 +347,7 @@
  },
  "Bollore / AGL Kenya": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.aglgroup.com x",
    "https://psb.aglgroup.com x",
@@ -361,7 +357,7 @@
  },
  "Vivo Energy Kenya": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.vivoenergy.com x",
    "https://psb.vivoenergy.com x",
@@ -371,7 +367,7 @@
  },
  "TotalEnergies Kenya": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.totalenergies.ke x",
    "https://psb.totalenergies.ke x",
@@ -380,18 +376,18 @@
   ]
  },
  "Rubis Energy Kenya": {
-  "pages": [],
-  "checked": "2000-01-01",
+  "pages": [
+   "https://rubiskenya.com/about-us/?tab=careers",
+   "https://rubiskenya.com/about-us/?tab=careers"
+  ],
+  "checked": "2026-12-25",
   "tried": [
-   "https://cpsb.rubiskenya.com x",
-   "https://psb.rubiskenya.com x",
-   "https://recruitment.rubiskenya.com x",
-   "https://careers.rubiskenya.com x"
+   "https://rubiskenya.com ok"
   ]
  },
  "Naivas": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.naivas.co.ke x",
    "https://psb.naivas.co.ke x",
@@ -401,7 +397,7 @@
  },
  "Quickmart": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.quickmart.co.ke x",
    "https://psb.quickmart.co.ke x",
@@ -411,7 +407,7 @@
  },
  "Sarova Hotels": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.sarovahotels.com x",
    "https://psb.sarovahotels.com x",
@@ -421,7 +417,7 @@
  },
  "Serena Hotels": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.serenahotels.com x",
    "https://psb.serenahotels.com x",
@@ -431,7 +427,7 @@
  },
  "G4S Kenya": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.g4s.co.ke x",
    "https://psb.g4s.co.ke x",
@@ -441,7 +437,7 @@
  },
  "Wells Fargo Kenya": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.wellsfargo.co.ke x",
    "https://psb.wellsfargo.co.ke x",
@@ -451,7 +447,7 @@
  },
  "SGA Security": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.sgasecurity.com x",
    "https://psb.sgasecurity.com x",
@@ -461,7 +457,7 @@
  },
  "Aga Khan University Hospital": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.hospitals.aku.edu x",
    "https://psb.hospitals.aku.edu x",
@@ -471,7 +467,7 @@
  },
  "The Nairobi Hospital": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.nairobihospital.org x",
    "https://psb.nairobihospital.org x",
@@ -480,28 +476,31 @@
   ]
  },
  "M.P. Shah Hospital": {
-  "pages": [],
-  "checked": "2000-01-01",
+  "pages": [
+   "https://recruitment.mpshahhosp.org/",
+   "https://recruitment.mpshahhosp.org/job-list.php"
+  ],
+  "checked": "2026-12-25",
   "tried": [
+   "http://mpshahhosp.org x",
    "https://cpsb.mpshahhosp.org x",
    "https://psb.mpshahhosp.org x",
-   "https://recruitment.mpshahhosp.org 3 links, no jobs",
-   "https://careers.mpshahhosp.org x"
+   "https://recruitment.mpshahhosp.org ok"
   ]
  },
  "Kenya Red Cross": {
-  "pages": [],
-  "checked": "2000-01-01",
+  "pages": [
+   "https://redcross.or.ke/careers/",
+   "https://redcross.or.ke/careers/"
+  ],
+  "checked": "2026-12-25",
   "tried": [
-   "https://cpsb.redcross.or.ke x",
-   "https://psb.redcross.or.ke x",
-   "https://recruitment.redcross.or.ke x",
-   "https://careers.redcross.or.ke x"
+   "https://redcross.or.ke ok"
   ]
  },
  "Nation Media Group": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.nationmedia.com x",
    "https://psb.nationmedia.com x",
@@ -510,18 +509,18 @@
   ]
  },
  "Standard Group": {
-  "pages": [],
-  "checked": "2000-01-01",
+  "pages": [
+   "https://jobs.digger.co.ke/",
+   "https://jobs.digger.co.ke/"
+  ],
+  "checked": "2026-12-25",
   "tried": [
-   "https://cpsb.standardmedia.co.ke x",
-   "https://psb.standardmedia.co.ke x",
-   "https://recruitment.standardmedia.co.ke x",
-   "https://careers.standardmedia.co.ke x"
+   "https://standardmedia.co.ke ok"
   ]
  },
  "Royal Media Services": {
   "pages": [],
-  "checked": "2000-01-01",
+  "checked": "2026-12-25",
   "tried": [
    "https://cpsb.royalmedia.co.ke x",
    "https://psb.royalmedia.co.ke x",
