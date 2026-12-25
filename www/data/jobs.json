@@ -1,9 +1,10 @@
 {
- "updated": "2026-12-25T18:08:00+00:00",
+ "updated": "2026-12-25T18:26:58+00:00",
  "jobs": [
   {
    "id": "150824361c12",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "Advert Secretary CEO Bungoma CPSB 2026 (1)",
    "org": "Bungoma County Government",
@@ -16,6 +17,7 @@
   {
    "id": "745d9987965c",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "Advert for Vacancies Education 2026",
    "org": "Bungoma County Government",
@@ -26,20 +28,9 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "9a754760d989",
-   "auto": true,
-   "type": "county",
-   "title": "Open Hours: Mon - Fri 8.00 am - 6.00 pm",
-   "org": "Bungoma County Government",
-   "county": "Bungoma",
-   "url": "https://www.bungoma.go.ke/v-no-2-2026-secretary-ceo-bungoma-county-public-service-board-1-post/",
-   "source": "www.bungoma.go.ke",
-   "closes": null,
-   "posted": "2026-12-25"
-  },
-  {
    "id": "33062120f5ad",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "EMC Advert for Chair and Member CPSB - emc advert for cpsb chair & member - mar 2026",
    "org": "Elgeyo-Marakwet County Government",
@@ -50,20 +41,9 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "3073a5b7d7dd",
-   "auto": true,
-   "type": "county",
-   "title": "Web advert PDF",
-   "org": "Kirinyaga County Government",
-   "county": "Kirinyaga",
-   "url": "https://cpsb.kirinyaga.go.ke/wp-content/uploads/2026/12/WEB-ADVERT-DECEMBER-2026.pdf",
-   "source": "cpsb.kirinyaga.go.ke",
-   "closes": "2026-12-27",
-   "posted": "2026-12-25"
-  },
-  {
    "id": "bdde5272ac73",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "ASSISTANT AGRICULTURE OFFICER III JOB GROUP ‘H’",
    "org": "Kwale County Government",
@@ -76,6 +56,7 @@
   {
    "id": "93eda3ab6e86",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "ENGINEERING TECHNOLOGIST III (IRRIGATION) – JOB GROUP H",
    "org": "Kwale County Government",
@@ -88,6 +69,7 @@
   {
    "id": "54ceaeb4a8b7",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "ASSISTANT IRRIGATION ENGINEER I – JOB GROUP K",
    "org": "Kwale County Government",
@@ -100,6 +82,7 @@
   {
    "id": "351ca0efcd54",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "Vocational Training Instructor III Electrical installation technology Job Group “H”",
    "org": "Kwale County Government",
@@ -112,6 +95,7 @@
   {
    "id": "63b4ca676061",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "Vocational Training Instructor III Hospitality (Food and Beverage Management) Job Group “H”",
    "org": "Kwale County Government",
@@ -124,6 +108,7 @@
   {
    "id": "b8052d619689",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "Vocational Training Instructor III Welding and Fabrication Job Group “H”",
    "org": "Kwale County Government",
@@ -136,6 +121,7 @@
   {
    "id": "b2bca0d621a0",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "Vocational Training Instructor III Automotive engineering (Motor Vehicle Mechanics) Job Group “H”",
    "org": "Kwale County Government",
@@ -148,6 +134,7 @@
   {
    "id": "c86a204deb0a",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "Vocational Training Instructor III (Fashion Design & Garment Making) Job Group “H”",
    "org": "Kwale County Government",
@@ -160,6 +147,7 @@
   {
    "id": "a9e30ba28527",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "JOB ADVERTISEMENT – MAY 2026",
    "org": "Lamu County Government",
@@ -172,6 +160,7 @@
   {
    "id": "3d7b4cfb887c",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "JOB ADVERTISEMENT MARCH, 2026",
    "org": "Lamu County Government",
@@ -184,6 +173,7 @@
   {
    "id": "abb8af85efbd",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "VACANCIES AT MERU COUNTY REVENUE BOARD",
    "org": "Meru County Government",
@@ -196,6 +186,7 @@
   {
    "id": "83a01fcf8e4c",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "NOTICE FOR VACANCIES AT MERU COUNTY REVENUE BOARD",
    "org": "Meru County Government",
@@ -208,6 +199,7 @@
   {
    "id": "a8a44b40f97d",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "ADVERTISEMENT FOR MUNICIPAL BOARD MEMBERS FOR NKUBU MUNICIPALITY",
    "org": "Meru County Government",
@@ -220,6 +212,7 @@
   {
    "id": "e07510cc7ff2",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "EXTERNAL JOB ADVERTISEMENT IN THE MERU COUNTY PUBLIC SERVICE BOARD",
    "org": "Meru County Government",
@@ -232,6 +225,7 @@
   {
    "id": "397c3845297e",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "EXTERNAL ADVERTISEMENT FOR THE POSITION OF COUNTY CHIEF OFFICERS",
    "org": "Meru County Government",
@@ -244,6 +238,7 @@
   {
    "id": "413bb41fbcac",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "VACANCIES AT THE MERU COUNTY MICROFINANCE CORPORATION (MCMC)",
    "org": "Meru County Government",
@@ -256,6 +251,7 @@
   {
    "id": "96ac45ac047d",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "VACANCIES AT THE MERU COUNTY INVESTMENT AND DEVELOPMENT CORPORATION (MCIDC)",
    "org": "Meru County Government",
@@ -268,6 +264,7 @@
   {
    "id": "de1ec900fc9f",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "MERU YOUTH SERVICE 2026 RECRUITMENT CENTRES",
    "org": "Meru County Government",
@@ -280,6 +277,7 @@
   {
    "id": "810090c1aa62",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "MERU COUNTY REVENUE BOARD EXTERNAL ADVERTISEMENT",
    "org": "Meru County Government",
@@ -290,20 +288,9 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "61402f70eb73",
-   "auto": true,
-   "type": "county",
-   "title": "PUBLIC CAUTION NOTICE ON JOB APPLICATION FRAUD",
-   "org": "Meru County Government",
-   "county": "Meru",
-   "url": "https://meru.go.ke/jobs-vacancies/resource/2105-public-caution-notice-job-application-fraud",
-   "source": "meru.go.ke",
-   "closes": null,
-   "posted": "2026-12-25"
-  },
-  {
    "id": "1bb689e7ec91",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "ADDENDUM: ADVERTISEMENT",
    "org": "Nyandarua County Government",
@@ -316,6 +303,7 @@
   {
    "id": "eb9ee96ac339",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "DRIVER [3]",
    "org": "Trans Nzoia County Government",
@@ -328,6 +316,7 @@
   {
    "id": "53239aab63db",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "CLERICAL OFFICER [2]",
    "org": "Trans Nzoia County Government",
@@ -340,6 +329,7 @@
   {
    "id": "9e2197d60e51",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "RECEPTION ASSISTANT [3]",
    "org": "Trans Nzoia County Government",
@@ -352,6 +342,7 @@
   {
    "id": "10af4cfa7e4b",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "Declaration of Vacant Positions – Board of Kaimosi Municipality",
    "org": "Vihiga County Government",
@@ -364,6 +355,7 @@
   {
    "id": "d4cf9a924f94",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "Declaration of Vacant Positions – Board of Luanda Municipality",
    "org": "Vihiga County Government",
@@ -376,6 +368,7 @@
   {
    "id": "a912440a5b8e",
    "auto": true,
+   "sector": null,
    "type": "county",
    "title": "Members and Chairpersons of Hospital Management Boards",
    "org": "Vihiga County Government",
@@ -388,6 +381,7 @@
   {
    "id": "2394f4ec9e95",
    "auto": true,
+   "sector": null,
    "type": "national",
    "title": "LOCUM JOB OPPORTUNITIES",
    "org": "Ministry of Health",
@@ -400,6 +394,7 @@
   {
    "id": "9ac9fd5abf9e",
    "auto": true,
+   "sector": null,
    "type": "state",
    "title": "Deputy Director (Engineering) Roads",
    "org": "Kenya National Highways Authority",
@@ -412,6 +407,7 @@
   {
    "id": "383a537dd55b",
    "auto": true,
+   "sector": null,
    "type": "state",
    "title": "Assistant Director, (Engineering) Roads",
    "org": "Kenya National Highways Authority",
@@ -424,6 +420,7 @@
   {
    "id": "50a87e763bbe",
    "auto": true,
+   "sector": null,
    "type": "state",
    "title": "Vacancy Announcement",
    "org": "KEMRI",
@@ -434,20 +431,74 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "1e340eab131f",
+   "id": "75fe0524a40d",
    "auto": true,
+   "sector": null,
    "type": "state",
-   "title": "Full Profile of Positions Here",
-   "org": "Kenyatta National Hospital",
+   "title": "External Vacancies September 2026",
+   "org": "Kenya Institute of Curriculum Development",
    "county": null,
-   "url": "https://knh.or.ke/wp-content/uploads/2026/08/READVERTISEMENT-MEDICAL-SPECIALISTS-INDENT-July-2026.pdf",
-   "source": "knh.or.ke",
+   "url": "https://kicd.ac.ke/careers/external-vacancies-september-2026/",
+   "source": "kicd.ac.ke",
+   "closes": null,
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "40753647824e",
+   "auto": true,
+   "sector": null,
+   "type": "state",
+   "title": "Managing Director Employment Opportunity Details MD-2026",
+   "org": "Kenya Dairy Board",
+   "county": null,
+   "url": "https://kdb.go.ke/download/managing-director-employment-opportunity-details-md-2026/",
+   "source": "www.kdb.go.ke",
+   "closes": null,
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "dfaffb70194d",
+   "auto": true,
+   "sector": null,
+   "type": "state",
+   "title": "Managing Director Employment Opportunity Advert-2026",
+   "org": "Kenya Dairy Board",
+   "county": null,
+   "url": "https://kdb.go.ke/download/managing-director-employment-opportunity-advert-2026/",
+   "source": "www.kdb.go.ke",
+   "closes": null,
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "9ba6681fb9fc",
+   "auto": true,
+   "sector": null,
+   "type": "state",
+   "title": "External Advertisement- May 2026",
+   "org": "Water Resources Authority",
+   "county": null,
+   "url": "https://wra.go.ke/download/external-advertisement-may-2026/",
+   "source": "wra.go.ke",
+   "closes": null,
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "7eb1cd4b68a4",
+   "auto": true,
+   "sector": null,
+   "type": "state",
+   "title": "INTERNAL ADVERTISEMENT -FEBRUARY 2026",
+   "org": "Water Resources Authority",
+   "county": null,
+   "url": "https://wra.go.ke/download/internal-advertisement/",
+   "source": "wra.go.ke",
    "closes": null,
    "posted": "2026-12-25"
   },
   {
    "id": "3b7656dd1f7e",
    "auto": false,
+   "sector": null,
    "type": "national",
    "title": "Public Universities and Independent Offices Jobs",
    "org": "PSC Jobs portal",
@@ -460,6 +511,7 @@
   {
    "id": "a49991890eff",
    "auto": false,
+   "sector": null,
    "type": "national",
    "title": "Public Service Emerging Leaders Fellowship Programme",
    "org": "PSC Jobs portal",
@@ -472,6 +524,7 @@
   {
    "id": "14ef3c453e7b",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "ADVERT FOR DEPART. OF LAND, HOUSING, PHYSICAL PLANNING & URBAN DEVELOPMENT, CITY OF KISUMU AND KCPSB",
    "org": "Kisumu County Public Service Board",
@@ -484,6 +537,7 @@
   {
    "id": "1de9637c76a6",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "JOB VACANCY FOR DIRECTORS COUNTY GOVERNMENT OF KISUMU",
    "org": "Kisumu County Public Service Board",
@@ -496,6 +550,7 @@
   {
    "id": "21eab6087ac4",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "Job Vacancy Early Childhood Development Education Teacher II and Assistant Vocational and Technical Trainer III",
    "org": "Kisumu County Public Service Board",
@@ -508,6 +563,7 @@
   {
    "id": "45ab00d525fd",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "Job Vacancy Kisumu Public Service Board",
    "org": "Kisumu County Public Service Board",
@@ -520,6 +576,7 @@
   {
    "id": "de598df8ea51",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "INTERNAL JOB ADVERT",
    "org": "Kisumu County Public Service Board",
@@ -532,6 +589,7 @@
   {
    "id": "8af7d3899baa",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "Job Advert for ECDE and Vocational Trainers",
    "org": "Kisumu County Public Service Board",
@@ -544,6 +602,7 @@
   {
    "id": "ff54322a28ba",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "Audit Executive Committee Job Advert",
    "org": "Kisumu County Public Service Board",
@@ -556,6 +615,7 @@
   {
    "id": "d375d7dbc05e",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "Job Advert for Committee Members",
    "org": "Kisumu County Public Service Board",
@@ -568,6 +628,7 @@
   {
    "id": "8f7536d6c389",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "Village Administrators Advert",
    "org": "Kisumu County Public Service Board",
@@ -580,6 +641,7 @@
   {
    "id": "d09132418a64",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "INTERNAL ADVERT",
    "org": "Kisumu County Public Service Board",
@@ -592,6 +654,7 @@
   {
    "id": "50641477936c",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "Advert Dept Of Public Service,County Admin And Participatory Development",
    "org": "Kisumu County Public Service Board",
@@ -604,6 +667,7 @@
   {
    "id": "25182e80911d",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "City Job Advert and Job Description",
    "org": "Kisumu County Public Service Board",
@@ -616,6 +680,7 @@
   {
    "id": "64ac12b826e2",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "Revenue Board Advert and JD",
    "org": "Kisumu County Public Service Board",
@@ -628,6 +693,7 @@
   {
    "id": "72cbcda188be",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "Advert Chief Officers and Directors",
    "org": "Kisumu County Public Service Board",
@@ -640,6 +706,7 @@
   {
    "id": "e7726c9536b0",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "PRINCIPAL SUPPLY CHAIN MANAGEMENT OFFICER",
    "org": "Nakuru County Public Service Board",
@@ -652,6 +719,7 @@
   {
    "id": "8f6ade6d3228",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "SENIOR ECONOMIST",
    "org": "Nakuru County Public Service Board",
@@ -664,6 +732,7 @@
   {
    "id": "1cdb36498b58",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "PRINCIPAL FINANCE OFFICER",
    "org": "Nakuru County Public Service Board",
@@ -676,6 +745,7 @@
   {
    "id": "72e23e2d12c7",
    "auto": false,
+   "sector": null,
    "type": "county",
    "title": "PRINCIPAL ACCOUNTANT",
    "org": "Nakuru County Public Service Board",
@@ -2343,6 +2413,160 @@
    "closes": "2026-12-25",
    "url": "https://overseas.mofa.go.kr/ke-en/brd/m_10538/list.do",
    "source": "overseas.mofa.go.kr",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "6d74881c1c4f",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Security Control Room Operation Assistant (Africa CDC)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Security-Control-Room-Operation-Assistant-%28Africa-CDC%29/3151-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "4e764097f240",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Security Patrol and Intervention Assistant (Africa CDC)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Security-Patrol-and-Intervention-Assistant-%28Africa-CDC%29/3152-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "c390d9b1e3df",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Health Economist (Africa CDC) 3143 P2 Ethiopia 12/14/26 End Date 28/12/2026 11:59 PM GMT+3 Africa CDC Status O",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Health-Economist-%28Africa-CDC%29/3143-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "4378c6a62058",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Health Economist (Africa CDC)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Health-Economist-%28Africa-CDC%29/3143-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "379b28da0264",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Financial Review and Monitoring Officer 3149 P02 Ghana 12/17/26 End Date 16 January 2027 23:59 GMT AfCFTA Secr",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Financial-Review-and-Monitoring-Officer/3149-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "540f9e1442f6",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Financial Review and Monitoring Officer",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Financial-Review-and-Monitoring-Officer/3149-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "8a1c79d51fea",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Recruitment Assistant (HRM)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Recruitment-Assistant-%28HRM%29/3141-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "1aaa55afc737",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Finance Officer - Certification (AfCFTA) 1 3144 P02 Ghana 12/15/26 End Date 15 January 2027 23:59 PM GMT AfCFT",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Finance-Officer-Certification-%28AfCFTA%29-1/3144-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "bc4b5d48ca83",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Finance Officer - Certification (AfCFTA) 1",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Finance-Officer-Certification-%28AfCFTA%29-1/3144-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "de57028768ec",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Human Resources Officer (Recruitment)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Human-Resources-Officer-%28Recruitment%29/3142-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "564b0bdb923e",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Search Vacancies",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/",
+   "source": "jobs.au.int",
    "posted": "2026-12-25"
   }
  ]

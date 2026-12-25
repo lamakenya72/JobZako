@@ -508,5 +508,234 @@
    "https://recruitment.icta.go.ke 1 links, no jobs",
    "https://careers.icta.go.ke x"
   ]
+ },
+ "NEMA": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.nema.go.ke x",
+   "https://psb.nema.go.ke x",
+   "https://recruitment.nema.go.ke x",
+   "https://careers.nema.go.ke x"
+  ]
+ },
+ "Kenya Literature Bureau": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.klb.co.ke x",
+   "https://psb.klb.co.ke x",
+   "https://recruitment.klb.co.ke 5 links, no jobs",
+   "https://careers.klb.co.ke x"
+  ]
+ },
+ "Kenya Institute of Curriculum Development": {
+  "pages": [
+   "https://kicd.ac.ke/media-centre/careers/"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://kicd.ac.ke ok"
+  ]
+ },
+ "KNEC": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.knec.ac.ke x",
+   "https://psb.knec.ac.ke x",
+   "https://recruitment.knec.ac.ke x",
+   "https://careers.knec.ac.ke x"
+  ]
+ },
+ "HELB": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.helb.co.ke x",
+   "https://psb.helb.co.ke x",
+   "https://recruitment.helb.co.ke x",
+   "https://careers.helb.co.ke x"
+  ]
+ },
+ "Kenya Tourism Board": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.ktb.go.ke x",
+   "https://psb.ktb.go.ke x",
+   "https://recruitment.ktb.go.ke x",
+   "https://careers.ktb.go.ke x"
+  ]
+ },
+ "Kenya Ferry Services": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kenyaferry.co.ke 0 links, no jobs",
+   "https://psb.kenyaferry.co.ke 0 links, no jobs",
+   "https://recruitment.kenyaferry.co.ke 0 links, no jobs",
+   "https://careers.kenyaferry.co.ke 0 links, no jobs"
+  ]
+ },
+ "Kenya Maritime Authority": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kma.go.ke x",
+   "https://psb.kma.go.ke x",
+   "https://recruitment.kma.go.ke x",
+   "https://careers.kma.go.ke x"
+  ]
+ },
+ "National Transport and Safety Authority": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.ntsa.go.ke x",
+   "https://psb.ntsa.go.ke x",
+   "https://recruitment.ntsa.go.ke x",
+   "https://careers.ntsa.go.ke x"
+  ]
+ },
+ "Kenya Civil Aviation Authority": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kcaa.or.ke x",
+   "https://psb.kcaa.or.ke x",
+   "https://recruitment.kcaa.or.ke x",
+   "https://careers.kcaa.or.ke x"
+  ]
+ },
+ "Kenya Dairy Board": {
+  "pages": [
+   "https://kdb.go.ke/careers/",
+   "https://www.kdb.go.ke/careers/"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://kdb.go.ke ok"
+  ]
+ },
+ "Agriculture and Food Authority": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.afa.go.ke x",
+   "https://psb.afa.go.ke x",
+   "https://recruitment.afa.go.ke x",
+   "https://careers.afa.go.ke x"
+  ]
+ },
+ "Kenya Seed Company": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kenyaseed.co.ke x",
+   "https://psb.kenyaseed.co.ke x",
+   "https://recruitment.kenyaseed.co.ke x",
+   "https://careers.kenyaseed.co.ke x"
+  ]
+ },
+ "Kenya Water Towers Agency": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kwta.go.ke x",
+   "https://psb.kwta.go.ke x",
+   "https://recruitment.kwta.go.ke x",
+   "https://careers.kwta.go.ke x"
+  ]
+ },
+ "Water Resources Authority": {
+  "pages": [
+   "https://wra.go.ke/careers/",
+   "https://wra.go.ke/careers/"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://wra.go.ke ok"
+  ]
+ },
+ "National Housing Corporation": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.nhckenya.go.ke x",
+   "https://psb.nhckenya.go.ke x",
+   "https://recruitment.nhckenya.go.ke x",
+   "https://careers.nhckenya.go.ke 0 links, no jobs"
+  ]
+ },
+ "Kenya Defence Forces recruitment": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.mod.go.ke x",
+   "https://psb.mod.go.ke x",
+   "https://recruitment.mod.go.ke x",
+   "https://careers.mod.go.ke x"
+  ]
+ },
+ "National Police Service": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.nationalpolice.go.ke x",
+   "https://psb.nationalpolice.go.ke x",
+   "https://recruitment.nationalpolice.go.ke x",
+   "https://careers.nationalpolice.go.ke x"
+  ]
+ },
+ "Kenya Prisons Service": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.prisons.go.ke x",
+   "https://psb.prisons.go.ke x",
+   "https://recruitment.prisons.go.ke x",
+   "https://careers.prisons.go.ke x"
+  ]
+ },
+ "National Youth Service": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.nys.go.ke x",
+   "https://psb.nys.go.ke x",
+   "https://recruitment.nys.go.ke x",
+   "https://careers.nys.go.ke x"
+  ]
+ },
+ "Teachers Service Commission": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.tsc.go.ke x",
+   "https://psb.tsc.go.ke x",
+   "https://recruitment.tsc.go.ke 0 links, no jobs",
+   "https://careers.tsc.go.ke x"
+  ]
+ },
+ "Independent Electoral and Boundaries Commission": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.iebc.or.ke x",
+   "https://psb.iebc.or.ke x",
+   "https://recruitment.iebc.or.ke x",
+   "https://careers.iebc.or.ke x"
+  ]
+ },
+ "Kenya National Bureau of Statistics": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.knbs.or.ke x",
+   "https://psb.knbs.or.ke x",
+   "https://recruitment.knbs.or.ke x",
+   "https://careers.knbs.or.ke x"
+  ]
  }
 }
