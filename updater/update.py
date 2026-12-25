@@ -109,6 +109,9 @@ def clean_title(t):
     return t[:140]
 
 
+AUTO_BAD = re.compile(r"^(jobs?|careers?|vacancies|job notices|jobs? / vacancies|careers? / jobs|expired.*|read (the )?(full|more).*|view all.*|selection|downloads?|resources?)$|shortlist|short-list|interview|successful|appointment of|nominees|fraudster|tender|supply and delivery|supply of|quotation|bid\b|act,? 20|bill,? 20|budget|appropriation|gazette|minutes|report|regulations|policy|financial statement|results|award|ballot|@", re.I)
+
+
 def collect(source):
     """Return job adverts found on one source page."""
     page = get(source["url"])
@@ -159,6 +162,16 @@ def collect(source):
         closes = find_date(ctx_text)
         if not closes and href.lower().endswith(".pdf"):
             closes = find_date(pdf_text(href))
+        if source.get("auto"):  # stricter rules for pages the updater found by itself
+            if "#" in href or href.startswith("mailto") or AUTO_BAD.search(text) or re.match(r"^[\w &/'’-]{2,40} \d{1,3}$", text) or len(text.split()) < 2:
+                continue
+            if not re.search(r"vacanc|advert|recruit|position|post of|job|career|intern|officer|assistant|clerk|driver|nurse|engineer|manager|director|accountant|teacher|technician|attendant|board members|chief|secretary|warden|inspector|chairperson", text + " " + href, re.I):
+                continue
+            yrs = [int(y) for y in re.findall(r"\b(20[12]\d)\b", text + " " + href + " " + ctx_text[:600])]
+            if not closes and (not yrs or max(yrs) < TODAY.year - (1 if TODAY.month <= 2 else 0)):
+                continue  # no date we can trust: probably an old notice
+            if closes and closes < TODAY:
+                continue
         jobs.append({
             "id": hashlib.sha1(href.encode()).hexdigest()[:12],
             "type": source["type"],
@@ -608,7 +621,7 @@ JOBLINK_BAD = re.compile(r"tender|procure|bid|supplier|budget|bill|act\b|policy|
 
 
 def find_county_pages(c):
-    """Open the county website and return the pages that list its job adverts."""
+    """Open the county (or ministry) website and return the pages that list its job adverts."""
     tried = []
     for d in c["domains"]:
         for base in (f"https://{d}", f"https://www.{d}", f"http://{d}", f"https://cpsb.{d}"):
@@ -623,7 +636,7 @@ def find_county_pages(c):
                 u = urljoin(r.url, a["href"]).split("#")[0]
                 txt = " ".join(a.get_text(" ", strip=True).split())
                 host = urlparse(u).netloc
-                if not (host.endswith(".go.ke") or host.endswith(d.split("/")[0])) or u.lower().endswith((".pdf", ".doc", ".docx")):
+                if not (host.endswith(".go.ke") or host.endswith(d.split("/")[0]) or host.endswith(".co.ke") or host.endswith(".or.ke") or host.endswith(".ac.ke")) or u.lower().endswith((".pdf", ".doc", ".docx")):
                     continue
                 blob = txt + " " + urlparse(u).path
                 if JOBLINK.search(blob) and not JOBLINK_BAD.search(blob) and u not in cands:
@@ -633,7 +646,7 @@ def find_county_pages(c):
             good = []
             for u in cands:
                 try:
-                    n = len(collect({"name": c["county"] + " County", "type": "county", "county": c["county"], "url": u}))
+                    n = len(collect({"name": c.get("name") or c["county"] + " County", "type": c.get("type", "county"), "county": c.get("county"), "url": u, "auto": True}))
                 except Exception:
                     n = 0
                 if n:
@@ -663,10 +676,34 @@ def county_sources(cfg, budget_s=900):
             memo[c["county"]] = m
             notes.append(f"   {c['county']}: {len(pages)} job pages found" + ("" if pages else f" ({'; '.join(tried[-2:])[:120]})"))
         for u in m.get("pages", []):
-            out.append({"name": f"{c['county']} County Government", "type": "county", "county": c["county"], "url": u})
+            out.append({"name": f"{c['county']} County Government", "type": "county", "county": c["county"], "url": u, "auto": True})
     memo_p.write_text(json.dumps(memo, ensure_ascii=False, indent=1), encoding="utf-8")
     have = sum(1 for v in memo.values() if v.get("pages"))
     log(f"Counties with a jobs page: {have + len(known)} of 47")
+    for n in notes:
+        log(n)
+    return out
+
+
+
+def body_sources(cfg, budget_s=900):
+    """Ministries, commissions and state corporations: same as counties."""
+    import time
+    memo_p = HERE / "body_pages.json"
+    memo = read_json(memo_p, {})
+    out, start, notes = [], time.time(), []
+    for c in cfg.get("bodies", []):
+        m = memo.get(c["name"], {})
+        fresh = m.get("checked") and (TODAY - dt.date.fromisoformat(m["checked"])).days < (7 if m.get("pages") else 3)
+        if not fresh and time.time() - start < budget_s:
+            pages, tried = find_county_pages(c)
+            m = {"pages": pages, "checked": TODAY.isoformat(), "tried": tried[-4:]}
+            memo[c["name"]] = m
+            notes.append(f"   {c['name']}: {len(pages)} job pages found")
+        for u in m.get("pages", []):
+            out.append({"name": c["name"], "type": c["type"], "url": u, "auto": True})
+    memo_p.write_text(json.dumps(memo, ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"Ministries and state corporations with a jobs page: {sum(1 for v in memo.values() if v.get('pages'))} of {len(cfg.get('bodies', []))}")
     for n in notes:
         log(n)
     return out
@@ -684,10 +721,14 @@ def main():
     except Exception as e:
         extra = []
         log(f"FAIL county search: {e.__class__.__name__}: {str(e)[:120]}")
+    try:
+        extra += body_sources(cfg)
+    except Exception as e:
+        log(f"FAIL ministry search: {e.__class__.__name__}: {str(e)[:120]}")
     for s in cfg["sources"] + extra:
         try:
             found = collect(s)
-            if not found and any(j.get("org") == s["name"] for j in old_jobs):
+            if not found and not s.get("auto") and any(j.get("org") == s["name"] for j in old_jobs):
                 raise RuntimeError("0 adverts today but some yesterday, kept yesterday's")
             ok_sources.add(s["name"])
             for j in found:

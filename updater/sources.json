@@ -399,5 +399,525 @@
     "nakuru.go.ke"
    ]
   }
+ ],
+ "bodies": [
+  {
+   "name": "Ministry of Health",
+   "type": "national",
+   "domains": [
+    "health.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Education",
+   "type": "national",
+   "domains": [
+    "education.go.ke"
+   ]
+  },
+  {
+   "name": "The National Treasury",
+   "type": "national",
+   "domains": [
+    "treasury.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Interior and National Administration",
+   "type": "national",
+   "domains": [
+    "interior.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Agriculture and Livestock Development",
+   "type": "national",
+   "domains": [
+    "kilimo.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Roads and Transport",
+   "type": "national",
+   "domains": [
+    "transport.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Energy and Petroleum",
+   "type": "national",
+   "domains": [
+    "energy.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Water, Sanitation and Irrigation",
+   "type": "national",
+   "domains": [
+    "water.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Lands, Public Works, Housing and Urban Development",
+   "type": "national",
+   "domains": [
+    "lands.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of ICT and the Digital Economy",
+   "type": "national",
+   "domains": [
+    "ict.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Foreign and Diaspora Affairs",
+   "type": "national",
+   "domains": [
+    "mfa.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Labour and Social Protection",
+   "type": "national",
+   "domains": [
+    "labour.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Defence",
+   "type": "national",
+   "domains": [
+    "mod.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Trade, Investments and Industry",
+   "type": "national",
+   "domains": [
+    "trade.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Tourism and Wildlife",
+   "type": "national",
+   "domains": [
+    "tourism.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Environment, Climate Change and Forestry",
+   "type": "national",
+   "domains": [
+    "environment.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Mining, Blue Economy and Maritime Affairs",
+   "type": "national",
+   "domains": [
+    "mining.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Youth Affairs, Creative Economy and Sports",
+   "type": "national",
+   "domains": [
+    "sports.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Public Service",
+   "type": "national",
+   "domains": [
+    "publicservice.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Gender, Culture and Children Services",
+   "type": "national",
+   "domains": [
+    "gender.go.ke"
+   ]
+  },
+  {
+   "name": "Ministry of Co-operatives and MSMEs",
+   "type": "national",
+   "domains": [
+    "cooperatives.go.ke"
+   ]
+  },
+  {
+   "name": "Office of the Attorney General",
+   "type": "national",
+   "domains": [
+    "statelaw.go.ke"
+   ]
+  },
+  {
+   "name": "Judiciary of Kenya",
+   "type": "national",
+   "domains": [
+    "judiciary.go.ke"
+   ]
+  },
+  {
+   "name": "Parliamentary Service Commission",
+   "type": "national",
+   "domains": [
+    "parliament.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Revenue Authority",
+   "type": "state",
+   "domains": [
+    "kra.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Power",
+   "type": "state",
+   "domains": [
+    "kplc.co.ke"
+   ]
+  },
+  {
+   "name": "KenGen",
+   "type": "state",
+   "domains": [
+    "kengen.co.ke"
+   ]
+  },
+  {
+   "name": "Kenya Ports Authority",
+   "type": "state",
+   "domains": [
+    "kpa.co.ke"
+   ]
+  },
+  {
+   "name": "Kenya Pipeline Company",
+   "type": "state",
+   "domains": [
+    "kpc.co.ke"
+   ]
+  },
+  {
+   "name": "Kenya Railways",
+   "type": "state",
+   "domains": [
+    "krc.co.ke"
+   ]
+  },
+  {
+   "name": "Kenya Airports Authority",
+   "type": "state",
+   "domains": [
+    "kaa.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Urban Roads Authority",
+   "type": "state",
+   "domains": [
+    "kura.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya National Highways Authority",
+   "type": "state",
+   "domains": [
+    "kenha.co.ke"
+   ]
+  },
+  {
+   "name": "Kenya Rural Roads Authority",
+   "type": "state",
+   "domains": [
+    "kerra.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Wildlife Service",
+   "type": "state",
+   "domains": [
+    "kws.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Forest Service",
+   "type": "state",
+   "domains": [
+    "kenyaforestservice.org"
+   ]
+  },
+  {
+   "name": "Social Health Authority",
+   "type": "state",
+   "domains": [
+    "sha.go.ke"
+   ]
+  },
+  {
+   "name": "NSSF",
+   "type": "state",
+   "domains": [
+    "nssf.or.ke"
+   ]
+  },
+  {
+   "name": "Kenya Bureau of Standards",
+   "type": "state",
+   "domains": [
+    "kebs.org"
+   ]
+  },
+  {
+   "name": "KEMRI",
+   "type": "state",
+   "domains": [
+    "kemri.go.ke"
+   ]
+  },
+  {
+   "name": "Kenyatta National Hospital",
+   "type": "state",
+   "domains": [
+    "knh.or.ke"
+   ]
+  },
+  {
+   "name": "Moi Teaching and Referral Hospital",
+   "type": "state",
+   "domains": [
+    "mtrh.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Medical Supplies Authority",
+   "type": "state",
+   "domains": [
+    "kemsa.co.ke"
+   ]
+  },
+  {
+   "name": "Kenya Electricity Transmission Company",
+   "type": "state",
+   "domains": [
+    "ketraco.co.ke"
+   ]
+  },
+  {
+   "name": "Rural Electrification and Renewable Energy Corporation",
+   "type": "state",
+   "domains": [
+    "rerec.co.ke"
+   ]
+  },
+  {
+   "name": "Kenya Power Generation EPRA",
+   "type": "state",
+   "domains": [
+    "epra.go.ke"
+   ]
+  },
+  {
+   "name": "Central Bank of Kenya",
+   "type": "state",
+   "domains": [
+    "centralbank.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Broadcasting Corporation",
+   "type": "state",
+   "domains": [
+    "kbc.co.ke"
+   ]
+  },
+  {
+   "name": "Postal Corporation of Kenya",
+   "type": "state",
+   "domains": [
+    "posta.co.ke"
+   ]
+  },
+  {
+   "name": "Communications Authority of Kenya",
+   "type": "state",
+   "domains": [
+    "ca.go.ke"
+   ]
+  },
+  {
+   "name": "ICT Authority",
+   "type": "state",
+   "domains": [
+    "icta.go.ke"
+   ]
+  },
+  {
+   "name": "NEMA",
+   "type": "state",
+   "domains": [
+    "nema.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Literature Bureau",
+   "type": "state",
+   "domains": [
+    "klb.co.ke"
+   ]
+  },
+  {
+   "name": "Kenya Institute of Curriculum Development",
+   "type": "state",
+   "domains": [
+    "kicd.ac.ke"
+   ]
+  },
+  {
+   "name": "KNEC",
+   "type": "state",
+   "domains": [
+    "knec.ac.ke"
+   ]
+  },
+  {
+   "name": "HELB",
+   "type": "state",
+   "domains": [
+    "helb.co.ke"
+   ]
+  },
+  {
+   "name": "Kenya Tourism Board",
+   "type": "state",
+   "domains": [
+    "ktb.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Ferry Services",
+   "type": "state",
+   "domains": [
+    "kenyaferry.co.ke"
+   ]
+  },
+  {
+   "name": "Kenya Maritime Authority",
+   "type": "state",
+   "domains": [
+    "kma.go.ke"
+   ]
+  },
+  {
+   "name": "National Transport and Safety Authority",
+   "type": "state",
+   "domains": [
+    "ntsa.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Civil Aviation Authority",
+   "type": "state",
+   "domains": [
+    "kcaa.or.ke"
+   ]
+  },
+  {
+   "name": "Kenya Dairy Board",
+   "type": "state",
+   "domains": [
+    "kdb.go.ke"
+   ]
+  },
+  {
+   "name": "Agriculture and Food Authority",
+   "type": "state",
+   "domains": [
+    "afa.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Seed Company",
+   "type": "state",
+   "domains": [
+    "kenyaseed.co.ke"
+   ]
+  },
+  {
+   "name": "Kenya Water Towers Agency",
+   "type": "state",
+   "domains": [
+    "kwta.go.ke"
+   ]
+  },
+  {
+   "name": "Water Resources Authority",
+   "type": "state",
+   "domains": [
+    "wra.go.ke"
+   ]
+  },
+  {
+   "name": "National Housing Corporation",
+   "type": "state",
+   "domains": [
+    "nhckenya.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Defence Forces recruitment",
+   "type": "national",
+   "domains": [
+    "mod.go.ke"
+   ]
+  },
+  {
+   "name": "National Police Service",
+   "type": "national",
+   "domains": [
+    "nationalpolice.go.ke"
+   ]
+  },
+  {
+   "name": "Kenya Prisons Service",
+   "type": "national",
+   "domains": [
+    "prisons.go.ke"
+   ]
+  },
+  {
+   "name": "National Youth Service",
+   "type": "national",
+   "domains": [
+    "nys.go.ke"
+   ]
+  },
+  {
+   "name": "Teachers Service Commission",
+   "type": "national",
+   "domains": [
+    "tsc.go.ke"
+   ]
+  },
+  {
+   "name": "Independent Electoral and Boundaries Commission",
+   "type": "national",
+   "domains": [
+    "iebc.or.ke"
+   ]
+  },
+  {
+   "name": "Kenya National Bureau of Statistics",
+   "type": "state",
+   "domains": [
+    "knbs.or.ke"
+   ]
+  }
  ]
 }
