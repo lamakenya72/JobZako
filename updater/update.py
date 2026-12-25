@@ -49,8 +49,8 @@ def read_json(path, default):
         return default
 
 
-def get(url, **kw):
-    r = requests.get(url, headers=UA, timeout=40, **kw)
+def get(url, timeout=40, **kw):
+    r = requests.get(url, headers=UA, timeout=timeout, **kw)
     r.raise_for_status()
     return r
 
@@ -109,7 +109,7 @@ def clean_title(t):
     return t[:140]
 
 
-AUTO_BAD = re.compile(r"^(jobs?|careers?|vacancies|job notices|jobs? / vacancies|careers? / jobs|expired.*|read (the )?(full|more).*|view all.*|selection|downloads?|resources?)$|shortlist|short-list|interview|successful|appointment of|nominees|fraudster|tender|supply and delivery|supply of|quotation|bid\b|act,? 20|bill,? 20|budget|appropriation|gazette|minutes|report|regulations|policy|financial statement|results|award|ballot|@", re.I)
+AUTO_BAD = re.compile(r"^(jobs?|careers?|vacancies|job notices|jobs? / vacancies|careers? / jobs|expired.*|read (the )?(full|more).*|view all.*|selection|downloads?|resources?)$|shortlist|short-list|interview|successful|appointment of|nominees|fraudster|tender|supply and delivery|supply of|quotation|bid\b|act,? 20|bill,? 20|budget|appropriation|gazette|minutes|report|regulations|policy|financial statement|results|award|ballot|conference|postpon|list of (applicants|candidates)|long ?list|^view( pdf)?$|^download|intake|admission|course|@", re.I)
 
 
 def collect(source):
@@ -162,6 +162,8 @@ def collect(source):
         closes = find_date(ctx_text)
         if not closes and href.lower().endswith(".pdf"):
             closes = find_date(pdf_text(href))
+        if source.get("auto"):
+            text = re.sub(r"^(view ?/ ?download|view|download|click here( to)?( view)?)\s*[:\-]?\s*", "", text, flags=re.I).strip()
         if source.get("auto"):  # stricter rules for pages the updater found by itself
             if "#" in href or href.startswith("mailto") or AUTO_BAD.search(text) or re.match(r"^[\w &/'’-]{2,40} \d{1,3}$", text) or len(text.split()) < 2:
                 continue
@@ -174,6 +176,7 @@ def collect(source):
                 continue
         jobs.append({
             "id": hashlib.sha1(href.encode()).hexdigest()[:12],
+            "auto": bool(source.get("auto")),
             "type": source["type"],
             "title": text,
             "org": source["name"],
@@ -624,9 +627,12 @@ def find_county_pages(c):
     """Open the county (or ministry) website and return the pages that list its job adverts."""
     tried = []
     for d in c["domains"]:
-        for base in (f"https://{d}", f"https://www.{d}", f"http://{d}", f"https://cpsb.{d}"):
+        opened = False
+        for base in (f"https://{d}", f"https://www.{d}", f"http://{d}", f"https://cpsb.{d}", f"https://psb.{d}", f"https://recruitment.{d}", f"https://careers.{d}"):
+            if opened and not re.search(r"//(cpsb|psb|recruitment|careers)\.", base):
+                continue  # main site already read: only try job subdomains
             try:
-                r = get(base)
+                r = get(base, timeout=15)
             except Exception as e:
                 tried.append(f"{base} x")
                 continue
@@ -651,10 +657,16 @@ def find_county_pages(c):
                     n = 0
                 if n:
                     good.append((n, u))
+            if not cands and base.count("/") == 2 and urlparse(r.url).netloc.split(".")[0] in ("cpsb", "psb", "recruitment", "careers"):
+                try:  # a job subdomain is itself the list of jobs
+                    if collect({"name": c.get("name") or c["county"] + " County", "type": c.get("type", "county"), "county": c.get("county"), "url": r.url, "auto": True}):
+                        good.append((1, r.url))
+                except Exception:
+                    pass
             if good:
                 return [u for _, u in sorted(good, key=lambda x: -x[0])[:2]], tried + [f"{base} ok"]
             tried.append(f"{base} {len(cands)} links, no jobs")
-            break  # the site opened: no need to try other spellings
+            opened = True
     return [], tried
 
 
@@ -741,7 +753,8 @@ def main():
 
     # Keep jobs from sources that failed today, so the app never empties.
     for j in old_jobs:
-        if j.get("type") in ("national", "county", "state") and j["org"] not in ok_sources and j["id"] not in jobs:
+        auto_org = j.get("auto") or j["org"].endswith("County Government") or j["org"] in {b["name"] for b in cfg.get("bodies", [])}
+        if j.get("type") in ("national", "county", "state") and not auto_org and j["org"] not in ok_sources and j["id"] not in jobs:
             jobs[j["id"]] = j
 
     # Jobs you approved by hand: overseas (licensed agencies) and private/NGO.
