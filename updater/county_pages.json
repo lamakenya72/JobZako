@@ -1,0 +1,455 @@
+{
+ "Baringo": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.baringo.go.ke x",
+   "https://psb.baringo.go.ke x",
+   "https://recruitment.baringo.go.ke x",
+   "https://careers.baringo.go.ke x"
+  ]
+ },
+ "Bomet": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.bomet.go.ke x",
+   "https://psb.bomet.go.ke x",
+   "https://recruitment.bomet.go.ke x",
+   "https://careers.bomet.go.ke x"
+  ]
+ },
+ "Bungoma": {
+  "pages": [
+   "https://bungoma.go.ke/jobs/",
+   "https://www.bungoma.go.ke/v-no-2-2026-secretary-ceo-bungoma-county-public-service-board-1-post/"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://bungoma.go.ke ok"
+  ]
+ },
+ "Busia": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.busia.go.ke x",
+   "https://psb.busia.go.ke x",
+   "https://recruitment.busia.go.ke x",
+   "https://careers.busia.go.ke x"
+  ]
+ },
+ "Elgeyo-Marakwet": {
+  "pages": [
+   "https://elgeyomarakwet.go.ke/vacancies/",
+   "https://elgeyomarakwet.go.ke/vacancies/"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://elgeyomarakwet.go.ke ok"
+  ]
+ },
+ "Embu": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.embu.go.ke x",
+   "https://psb.embu.go.ke x",
+   "https://recruitment.embu.go.ke x",
+   "https://careers.embu.go.ke x"
+  ]
+ },
+ "Garissa": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.garissa.go.ke x",
+   "https://psb.garissa.go.ke x",
+   "https://recruitment.garissa.go.ke x",
+   "https://careers.garissa.go.ke x"
+  ]
+ },
+ "Homa Bay": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.homabay.go.ke x",
+   "https://psb.homabay.go.ke x",
+   "https://recruitment.homabay.go.ke x",
+   "https://careers.homabay.go.ke x"
+  ]
+ },
+ "Isiolo": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.isiolo.go.ke x",
+   "https://psb.isiolo.go.ke x",
+   "https://recruitment.isiolo.go.ke x",
+   "https://careers.isiolo.go.ke x"
+  ]
+ },
+ "Kajiado": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kajiado.go.ke x",
+   "https://psb.kajiado.go.ke x",
+   "https://recruitment.kajiado.go.ke x",
+   "https://careers.kajiado.go.ke x"
+  ]
+ },
+ "Kakamega": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kakamega.go.ke x",
+   "https://psb.kakamega.go.ke x",
+   "https://recruitment.kakamega.go.ke x",
+   "https://careers.kakamega.go.ke x"
+  ]
+ },
+ "Kericho": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kericho.go.ke x",
+   "https://psb.kericho.go.ke x",
+   "https://recruitment.kericho.go.ke x",
+   "https://careers.kericho.go.ke x"
+  ]
+ },
+ "Kiambu": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kiambu.go.ke x",
+   "https://psb.kiambu.go.ke x",
+   "https://recruitment.kiambu.go.ke x",
+   "https://careers.kiambu.go.ke x"
+  ]
+ },
+ "Kilifi": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kilifi.go.ke x",
+   "https://psb.kilifi.go.ke x",
+   "https://recruitment.kilifi.go.ke x",
+   "https://careers.kilifi.go.ke x"
+  ]
+ },
+ "Kirinyaga": {
+  "pages": [
+   "https://cpsb.kirinyaga.go.ke/jobs/job-re-advertisement-medical-drivers/",
+   "https://cpsb.kirinyaga.go.ke/jobs/job-re-advertisement-32-financial-analyst-kida/"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://kirinyaga.go.ke x",
+   "https://www.kirinyaga.go.ke x",
+   "http://kirinyaga.go.ke x",
+   "https://cpsb.kirinyaga.go.ke ok"
+  ]
+ },
+ "Kisii": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kisii.go.ke x",
+   "https://psb.kisii.go.ke x",
+   "https://recruitment.kisii.go.ke x",
+   "https://careers.kisii.go.ke x"
+  ]
+ },
+ "Kitui": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kitui.go.ke x",
+   "https://psb.kitui.go.ke x",
+   "https://recruitment.kitui.go.ke x",
+   "https://careers.kitui.go.ke 4 links, no jobs"
+  ]
+ },
+ "Kwale": {
+  "pages": [
+   "https://kwale.go.ke/career/interview-schedule-for-administrative-officers-and-legal-officers/"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://psb.kwalecountygov.com 0 links, no jobs",
+   "https://recruitment.kwalecountygov.com 0 links, no jobs",
+   "https://careers.kwalecountygov.com 0 links, no jobs",
+   "https://kwale.go.ke ok"
+  ]
+ },
+ "Laikipia": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.laikipia.go.ke x",
+   "https://psb.laikipia.go.ke x",
+   "https://recruitment.laikipia.go.ke x",
+   "https://careers.laikipia.go.ke x"
+  ]
+ },
+ "Lamu": {
+  "pages": [
+   "https://lamu.go.ke/careers/",
+   "https://lamu.go.ke/careers/"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://lamu.go.ke ok"
+  ]
+ },
+ "Machakos": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.machakos.go.ke x",
+   "https://psb.machakos.go.ke x",
+   "https://recruitment.machakos.go.ke x",
+   "https://careers.machakos.go.ke x"
+  ]
+ },
+ "Makueni": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.makueni.go.ke x",
+   "https://psb.makueni.go.ke x",
+   "https://recruitment.makueni.go.ke x",
+   "https://careers.makueni.go.ke x"
+  ]
+ },
+ "Mandera": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.mandera.go.ke x",
+   "https://psb.mandera.go.ke x",
+   "https://recruitment.mandera.go.ke x",
+   "https://careers.mandera.go.ke x"
+  ]
+ },
+ "Marsabit": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.marsabit.go.ke x",
+   "https://psb.marsabit.go.ke x",
+   "https://recruitment.marsabit.go.ke x",
+   "https://careers.marsabit.go.ke x"
+  ]
+ },
+ "Meru": {
+  "pages": [
+   "https://meru.go.ke/jobs-vacancies/",
+   "https://meru.go.ke/jobs-vacancies/?tk=1798220667&res=vac"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://meru.go.ke ok"
+  ]
+ },
+ "Migori": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.migori.go.ke x",
+   "https://psb.migori.go.ke x",
+   "https://recruitment.migori.go.ke x",
+   "https://careers.migori.go.ke x"
+  ]
+ },
+ "Mombasa": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.mombasa.go.ke x",
+   "https://psb.mombasa.go.ke 0 links, no jobs",
+   "https://recruitment.mombasa.go.ke x",
+   "https://careers.mombasa.go.ke x"
+  ]
+ },
+ "Murang’a": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.muranga.go.ke x",
+   "https://psb.muranga.go.ke 1 links, no jobs",
+   "https://recruitment.muranga.go.ke x",
+   "https://careers.muranga.go.ke x"
+  ]
+ },
+ "Nairobi": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.nairobi.go.ke 0 links, no jobs",
+   "https://psb.nairobi.go.ke x",
+   "https://recruitment.nairobi.go.ke x",
+   "https://careers.nairobi.go.ke x"
+  ]
+ },
+ "Nandi": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.nandi.go.ke x",
+   "https://psb.nandi.go.ke x",
+   "https://recruitment.nandi.go.ke x",
+   "https://careers.nandi.go.ke x"
+  ]
+ },
+ "Narok": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.narok.go.ke x",
+   "https://psb.narok.go.ke x",
+   "https://recruitment.narok.go.ke x",
+   "https://careers.narok.go.ke x"
+  ]
+ },
+ "Nyamira": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.nyamira.go.ke 0 links, no jobs",
+   "https://psb.nyamira.go.ke x",
+   "https://recruitment.nyamira.go.ke x",
+   "https://careers.nyamira.go.ke x"
+  ]
+ },
+ "Nyandarua": {
+  "pages": [
+   "https://www.nyandarua.go.ke/?page_id=9944"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://nyandarua.go.ke ok"
+  ]
+ },
+ "Nyeri": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.nyeri.go.ke x",
+   "https://psb.nyeri.go.ke x",
+   "https://recruitment.nyeri.go.ke x",
+   "https://careers.nyeri.go.ke x"
+  ]
+ },
+ "Samburu": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.samburu.go.ke x",
+   "https://psb.samburu.go.ke x",
+   "https://recruitment.samburu.go.ke x",
+   "https://careers.samburu.go.ke x"
+  ]
+ },
+ "Siaya": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.siaya.go.ke 5 links, no jobs",
+   "https://psb.siaya.go.ke x",
+   "https://recruitment.siaya.go.ke x",
+   "https://careers.siaya.go.ke x"
+  ]
+ },
+ "Taita-Taveta": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.taitataveta.go.ke x",
+   "https://psb.taitataveta.go.ke x",
+   "https://recruitment.taitataveta.go.ke x",
+   "https://careers.taitataveta.go.ke x"
+  ]
+ },
+ "Tana River": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.tanariver.go.ke 5 links, no jobs",
+   "https://psb.tanariver.go.ke x",
+   "https://recruitment.tanariver.go.ke x",
+   "https://careers.tanariver.go.ke x"
+  ]
+ },
+ "Tharaka-Nithi": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.tharakanithi.go.ke x",
+   "https://psb.tharakanithi.go.ke x",
+   "https://recruitment.tharakanithi.go.ke x",
+   "https://careers.tharakanithi.go.ke x"
+  ]
+ },
+ "Trans Nzoia": {
+  "pages": [
+   "https://cpsbtransnzoia.co.ke/"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://transnzoia.go.ke ok"
+  ]
+ },
+ "Turkana": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.turkana.go.ke x",
+   "https://psb.turkana.go.ke x",
+   "https://recruitment.turkana.go.ke x",
+   "https://careers.turkana.go.ke x"
+  ]
+ },
+ "Uasin Gishu": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.uasingishu.go.ke x",
+   "https://psb.uasingishu.go.ke x",
+   "https://recruitment.uasingishu.go.ke x",
+   "https://careers.uasingishu.go.ke x"
+  ]
+ },
+ "Vihiga": {
+  "pages": [
+   "https://vihiga.go.ke/careers",
+   "https://vihiga.go.ke/careers"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://vihiga.go.ke ok"
+  ]
+ },
+ "Wajir": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.wajir.go.ke x",
+   "https://psb.wajir.go.ke x",
+   "https://recruitment.wajir.go.ke x",
+   "https://careers.wajir.go.ke x"
+  ]
+ },
+ "West Pokot": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.westpokot.go.ke x",
+   "https://psb.westpokot.go.ke x",
+   "https://recruitment.westpokot.go.ke x",
+   "https://careers.westpokot.go.ke x"
+  ]
+ }
+}

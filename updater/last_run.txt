@@ -1,64 +1,64 @@
-Run on 2026-12-25T17:31:47+00:00
-Counties with a jobs page: 9 of 47
-   Baringo: 0 job pages found (https://baringo.go.ke 0 links, no jobs)
-   Bomet: 0 job pages found (https://bomet.go.ke 5 links, no jobs)
+Run on 2026-12-25T18:08:00+00:00
+Counties with a jobs page: 11 of 47
+   Baringo: 0 job pages found (https://recruitment.baringo.go.ke x; https://careers.baringo.go.ke x)
+   Bomet: 0 job pages found (https://recruitment.bomet.go.ke x; https://careers.bomet.go.ke x)
    Bungoma: 2 job pages found
-   Busia: 0 job pages found (http://busia.go.ke x; https://cpsb.busia.go.ke x)
-   Elgeyo-Marakwet: 0 job pages found (https://elgeyomarakwet.go.ke 0 links, no jobs)
-   Embu: 0 job pages found (http://embu.go.ke x; https://cpsb.embu.go.ke x)
-   Garissa: 0 job pages found (https://garissa.go.ke 5 links, no jobs)
-   Homa Bay: 0 job pages found (https://homabay.go.ke 5 links, no jobs)
-   Isiolo: 0 job pages found (https://isiolo.go.ke 0 links, no jobs)
-   Kajiado: 0 job pages found (https://kajiado.go.ke 5 links, no jobs)
-   Kakamega: 0 job pages found (https://www.kakamega.go.ke x; http://kakamega.go.ke 5 links, no jobs)
-   Kericho: 0 job pages found (https://kericho.go.ke 0 links, no jobs)
-   Kiambu: 0 job pages found (https://kiambu.go.ke 5 links, no jobs)
-   Kilifi: 0 job pages found (https://kilifi.go.ke 0 links, no jobs)
+   Busia: 0 job pages found (https://recruitment.busia.go.ke x; https://careers.busia.go.ke x)
+   Elgeyo-Marakwet: 2 job pages found
+   Embu: 0 job pages found (https://recruitment.embu.go.ke x; https://careers.embu.go.ke x)
+   Garissa: 0 job pages found (https://recruitment.garissa.go.ke x; https://careers.garissa.go.ke x)
+   Homa Bay: 0 job pages found (https://recruitment.homabay.go.ke x; https://careers.homabay.go.ke x)
+   Isiolo: 0 job pages found (https://recruitment.isiolo.go.ke x; https://careers.isiolo.go.ke x)
+   Kajiado: 0 job pages found (https://recruitment.kajiado.go.ke x; https://careers.kajiado.go.ke x)
+   Kakamega: 0 job pages found (https://recruitment.kakamega.go.ke x; https://careers.kakamega.go.ke x)
+   Kericho: 0 job pages found (https://recruitment.kericho.go.ke x; https://careers.kericho.go.ke x)
+   Kiambu: 0 job pages found (https://recruitment.kiambu.go.ke x; https://careers.kiambu.go.ke x)
+   Kilifi: 0 job pages found (https://recruitment.kilifi.go.ke x; https://careers.kilifi.go.ke x)
    Kirinyaga: 2 job pages found
-   Kisii: 0 job pages found (https://kisii.go.ke 5 links, no jobs)
-   Kitui: 0 job pages found (https://kitui.go.ke 5 links, no jobs)
+   Kisii: 0 job pages found (https://recruitment.kisii.go.ke x; https://careers.kisii.go.ke x)
+   Kitui: 0 job pages found (https://recruitment.kitui.go.ke x; https://careers.kitui.go.ke 4 links, no jobs)
    Kwale: 1 job pages found
-   Laikipia: 0 job pages found (https://laikipia.go.ke 3 links, no jobs)
+   Laikipia: 0 job pages found (https://recruitment.laikipia.go.ke x; https://careers.laikipia.go.ke x)
    Lamu: 2 job pages found
-   Machakos: 0 job pages found (https://machakosgovernment.co.ke 0 links, no jobs; https://machakos.go.ke 0 links, no jobs)
-   Makueni: 0 job pages found (https://makueni.go.ke 5 links, no jobs)
-   Mandera: 0 job pages found (https://mandera.go.ke 5 links, no jobs)
-   Marsabit: 0 job pages found (http://marsabit.go.ke x; https://cpsb.marsabit.go.ke x)
+   Machakos: 0 job pages found (https://recruitment.machakos.go.ke x; https://careers.machakos.go.ke x)
+   Makueni: 0 job pages found (https://recruitment.makueni.go.ke x; https://careers.makueni.go.ke x)
+   Mandera: 0 job pages found (https://recruitment.mandera.go.ke x; https://careers.mandera.go.ke x)
+   Marsabit: 0 job pages found (https://recruitment.marsabit.go.ke x; https://careers.marsabit.go.ke x)
    Meru: 2 job pages found
-   Migori: 0 job pages found (https://migori.go.ke 0 links, no jobs)
-   Mombasa: 0 job pages found (https://mombasa.go.ke 0 links, no jobs)
-   Murang’a: 0 job pages found (https://muranga.go.ke 4 links, no jobs)
-   Nairobi: 0 job pages found (http://nairobi.go.ke x; https://cpsb.nairobi.go.ke 0 links, no jobs)
-   Nandi: 0 job pages found (https://nandi.go.ke 0 links, no jobs)
-   Narok: 0 job pages found (https://narok.go.ke 4 links, no jobs)
-   Nyamira: 0 job pages found (https://nyamira.go.ke 0 links, no jobs)
+   Migori: 0 job pages found (https://recruitment.migori.go.ke x; https://careers.migori.go.ke x)
+   Mombasa: 0 job pages found (https://recruitment.mombasa.go.ke x; https://careers.mombasa.go.ke x)
+   Murang’a: 0 job pages found (https://recruitment.muranga.go.ke x; https://careers.muranga.go.ke x)
+   Nairobi: 0 job pages found (https://recruitment.nairobi.go.ke x; https://careers.nairobi.go.ke x)
+   Nandi: 0 job pages found (https://recruitment.nandi.go.ke x; https://careers.nandi.go.ke x)
+   Narok: 0 job pages found (https://recruitment.narok.go.ke x; https://careers.narok.go.ke x)
+   Nyamira: 0 job pages found (https://recruitment.nyamira.go.ke x; https://careers.nyamira.go.ke x)
    Nyandarua: 1 job pages found
-   Nyeri: 0 job pages found (http://nyeri.go.ke x; https://cpsb.nyeri.go.ke x)
-   Samburu: 0 job pages found (https://samburu.go.ke 0 links, no jobs)
-   Siaya: 0 job pages found (https://siaya.go.ke 2 links, no jobs)
-   Taita-Taveta: 0 job pages found (https://taitataveta.go.ke 0 links, no jobs)
-   Tana River: 0 job pages found (https://tanariver.go.ke 5 links, no jobs)
-   Tharaka-Nithi: 0 job pages found (https://tharakanithi.go.ke 0 links, no jobs)
-   Trans Nzoia: 0 job pages found (https://transnzoia.go.ke 0 links, no jobs)
-   Turkana: 0 job pages found (https://turkana.go.ke 0 links, no jobs)
-   Uasin Gishu: 0 job pages found (https://uasingishu.go.ke 3 links, no jobs)
+   Nyeri: 0 job pages found (https://recruitment.nyeri.go.ke x; https://careers.nyeri.go.ke x)
+   Samburu: 0 job pages found (https://recruitment.samburu.go.ke x; https://careers.samburu.go.ke x)
+   Siaya: 0 job pages found (https://recruitment.siaya.go.ke x; https://careers.siaya.go.ke x)
+   Taita-Taveta: 0 job pages found (https://recruitment.taitataveta.go.ke x; https://careers.taitataveta.go.ke x)
+   Tana River: 0 job pages found (https://recruitment.tanariver.go.ke x; https://careers.tanariver.go.ke x)
+   Tharaka-Nithi: 0 job pages found (https://recruitment.tharakanithi.go.ke x; https://careers.tharakanithi.go.ke x)
+   Trans Nzoia: 1 job pages found
+   Turkana: 0 job pages found (https://recruitment.turkana.go.ke x; https://careers.turkana.go.ke x)
+   Uasin Gishu: 0 job pages found (https://recruitment.uasingishu.go.ke x; https://careers.uasingishu.go.ke x)
    Vihiga: 2 job pages found
-   Wajir: 0 job pages found (https://wajir.go.ke 0 links, no jobs)
-   West Pokot: 0 job pages found (http://westpokot.go.ke x; https://cpsb.westpokot.go.ke x)
-Ministries and state corporations with a jobs page: 6 of 74
-   Ministry of Health: 2 job pages found
+   Wajir: 0 job pages found (https://recruitment.wajir.go.ke x; https://careers.wajir.go.ke x)
+   West Pokot: 0 job pages found (https://recruitment.westpokot.go.ke x; https://careers.westpokot.go.ke x)
+Ministries and state corporations with a jobs page: 4 of 74
+   Ministry of Health: 1 job pages found
    Ministry of Education: 0 job pages found
    The National Treasury: 0 job pages found
    Ministry of Interior and National Administration: 0 job pages found
    Ministry of Agriculture and Livestock Development: 0 job pages found
-   Ministry of Roads and Transport: 1 job pages found
+   Ministry of Roads and Transport: 0 job pages found
    Ministry of Energy and Petroleum: 0 job pages found
    Ministry of Water, Sanitation and Irrigation: 0 job pages found
    Ministry of Lands, Public Works, Housing and Urban Development: 0 job pages found
    Ministry of ICT and the Digital Economy: 0 job pages found
    Ministry of Foreign and Diaspora Affairs: 0 job pages found
    Ministry of Labour and Social Protection: 0 job pages found
-   Ministry of Defence: 2 job pages found
+   Ministry of Defence: 0 job pages found
    Ministry of Trade, Investments and Industry: 0 job pages found
    Ministry of Tourism and Wildlife: 0 job pages found
    Ministry of Environment, Climate Change and Forestry: 0 job pages found
@@ -86,20 +86,25 @@ Ministries and state corporations with a jobs page: 6 of 74
    NSSF: 0 job pages found
    Kenya Bureau of Standards: 0 job pages found
    KEMRI: 2 job pages found
-   Kenyatta National Hospital: 0 job pages found
-   Moi Teaching and Referral Hospital: 2 job pages found
+   Kenyatta National Hospital: 2 job pages found
+   Moi Teaching and Referral Hospital: 0 job pages found
    Kenya Medical Supplies Authority: 0 job pages found
    Kenya Electricity Transmission Company: 0 job pages found
    Rural Electrification and Renewable Energy Corporation: 0 job pages found
    Kenya Power Generation EPRA: 0 job pages found
    Central Bank of Kenya: 0 job pages found
    Kenya Broadcasting Corporation: 0 job pages found
+   Postal Corporation of Kenya: 0 job pages found
+   Communications Authority of Kenya: 0 job pages found
+   ICT Authority: 0 job pages found
 OK   PSC Jobs portal: 2 adverts
-FAIL Public Service Commission: ConnectTimeout: HTTPSConnectionPool(host='www.publicservice.go.ke', port=443): Max retries exceeded with url: / (Caused by ConnectTimeou
+FAIL Public Service Commission: HTTPError: 500 Server Error: Internal Server Error for url: https://www.publicservice.go.ke/
 OK   Kisumu County Public Service Board: 14 adverts
 OK   Nakuru County Public Service Board: 4 adverts
 OK   Bungoma County Government: 2 adverts
 OK   Bungoma County Government: 2 adverts
+OK   Elgeyo-Marakwet County Government: 1 adverts
+OK   Elgeyo-Marakwet County Government: 1 adverts
 OK   Kirinyaga County Government: 1 adverts
 OK   Kirinyaga County Government: 1 adverts
 OK   Kwale County Government: 8 adverts
@@ -108,32 +113,29 @@ OK   Lamu County Government: 2 adverts
 OK   Meru County Government: 10 adverts
 OK   Meru County Government: 10 adverts
 OK   Nyandarua County Government: 1 adverts
+OK   Trans Nzoia County Government: 3 adverts
 OK   Vihiga County Government: 3 adverts
 OK   Vihiga County Government: 3 adverts
 OK   Ministry of Health: 1 adverts
-OK   Ministry of Health: 1 adverts
-OK   Ministry of Roads and Transport: 1 adverts
-OK   Ministry of Defence: 1 adverts
-OK   Ministry of Defence: 1 adverts
 OK   Kenya National Highways Authority: 2 adverts
 OK   Kenya National Highways Authority: 2 adverts
 OK   KEMRI: 1 adverts
 OK   KEMRI: 1 adverts
-OK   Moi Teaching and Referral Hospital: 1 adverts
-OK   Moi Teaching and Referral Hospital: 1 adverts
-Jobs in app: 112
+OK   Kenyatta National Hospital: 1 adverts
+OK   Kenyatta National Hospital: 1 adverts
+Jobs in app: 57
 Agency websites checked for social links today: 0 of 0 due
 OK   NEA agency list: 1369 agencies
 Agency websites read for jobs today: 0 of 0 due, 0 adverts found; 102 agency-website jobs in app
-Jobs in app with agency websites: 214
-Embassy jobs: 1
+Jobs in app with agency websites: 159
+Embassy jobs: 2
    U.S. Embassy Nairobi: 0 jobs (https://erajobs.state.gov/dos-era/ken/vacancysearch/searchVacancies.hms -> 0; https://ke.usembassy.gov/embassy/jobs/ -> 0)
    British High Commission Nairobi: 1 jobs (https://fco.tal.net/vx/lang-en-GB/mobile-0/appcentre-ext/brand-2/candidate/jobboard/vacancy/1/adv/ -> 1)
    German Embassy Nairobi: 0 jobs (https://nairobi.diplo.de/ke-en -> 0; https://nairobi.diplo.de/ke-en/embassy -> 0)
    Embassy of Ireland Nairobi: 0 jobs (https://www.ireland.ie/en/kenya/nairobi/about/jobs/ -> 0; https://www.dfa.ie/irish-embassy/kenya/about-us/job-opportunities/ -> 0)
    Royal Norwegian Embassy Nairobi: 0 jobs (https://www.norway.no/en/kenya/ -> 0)
    Embassy of Belgium Nairobi: 0 jobs (https://kenya.diplomatie.belgium.be/en/embassy-and-honorary-consulates/embassy-nairobi/job-openings -> 0)
-   Embassy of the Republic of Korea: 0 jobs (https://overseas.mofa.go.kr/ke-en/brd/m_10538/list.do FAIL TimeoutError)
+   Embassy of the Republic of Korea: 1 jobs (https://overseas.mofa.go.kr/ke-en/brd/m_10538/list.do -> 1)
    Embassy of the Netherlands Nairobi: 0 jobs (https://www.netherlandsandyou.nl/web/kenya/about-us/vacancies -> 0; https://www.netherlandsandyou.nl/web/kenya -> 0)
    EU Delegation to Kenya: 0 jobs (https://www.eeas.europa.eu/delegations/kenya/vacancies_en -> 0; https://www.eeas.europa.eu/delegations/kenya_en -> 0)
    Embassy of Japan in Kenya: 0 jobs (https://www.ke.emb-japan.go.jp/itprtop_en/index.html -> 0)

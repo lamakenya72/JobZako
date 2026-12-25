@@ -1,0 +1,512 @@
+{
+ "Ministry of Health": {
+  "pages": [
+   "https://health.go.ke/vacancies-internships"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://health.go.ke ok"
+  ]
+ },
+ "Ministry of Education": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.education.go.ke x",
+   "https://psb.education.go.ke x",
+   "https://recruitment.education.go.ke 2 links, no jobs",
+   "https://careers.education.go.ke x"
+  ]
+ },
+ "The National Treasury": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.treasury.go.ke x",
+   "https://psb.treasury.go.ke x",
+   "https://recruitment.treasury.go.ke x",
+   "https://careers.treasury.go.ke x"
+  ]
+ },
+ "Ministry of Interior and National Administration": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.interior.go.ke x",
+   "https://psb.interior.go.ke x",
+   "https://recruitment.interior.go.ke x",
+   "https://careers.interior.go.ke x"
+  ]
+ },
+ "Ministry of Agriculture and Livestock Development": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kilimo.go.ke x",
+   "https://psb.kilimo.go.ke x",
+   "https://recruitment.kilimo.go.ke x",
+   "https://careers.kilimo.go.ke x"
+  ]
+ },
+ "Ministry of Roads and Transport": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.transport.go.ke x",
+   "https://psb.transport.go.ke x",
+   "https://recruitment.transport.go.ke x",
+   "https://careers.transport.go.ke x"
+  ]
+ },
+ "Ministry of Energy and Petroleum": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.energy.go.ke x",
+   "https://psb.energy.go.ke x",
+   "https://recruitment.energy.go.ke x",
+   "https://careers.energy.go.ke x"
+  ]
+ },
+ "Ministry of Water, Sanitation and Irrigation": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.water.go.ke x",
+   "https://psb.water.go.ke x",
+   "https://recruitment.water.go.ke x",
+   "https://careers.water.go.ke x"
+  ]
+ },
+ "Ministry of Lands, Public Works, Housing and Urban Development": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.lands.go.ke x",
+   "https://psb.lands.go.ke x",
+   "https://recruitment.lands.go.ke x",
+   "https://careers.lands.go.ke x"
+  ]
+ },
+ "Ministry of ICT and the Digital Economy": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.ict.go.ke x",
+   "https://psb.ict.go.ke x",
+   "https://recruitment.ict.go.ke x",
+   "https://careers.ict.go.ke x"
+  ]
+ },
+ "Ministry of Foreign and Diaspora Affairs": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.mfa.go.ke x",
+   "https://psb.mfa.go.ke x",
+   "https://recruitment.mfa.go.ke x",
+   "https://careers.mfa.go.ke x"
+  ]
+ },
+ "Ministry of Labour and Social Protection": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.labour.go.ke x",
+   "https://psb.labour.go.ke x",
+   "https://recruitment.labour.go.ke x",
+   "https://careers.labour.go.ke x"
+  ]
+ },
+ "Ministry of Defence": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.mod.go.ke x",
+   "https://psb.mod.go.ke x",
+   "https://recruitment.mod.go.ke x",
+   "https://careers.mod.go.ke x"
+  ]
+ },
+ "Ministry of Trade, Investments and Industry": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.trade.go.ke x",
+   "https://psb.trade.go.ke x",
+   "https://recruitment.trade.go.ke x",
+   "https://careers.trade.go.ke x"
+  ]
+ },
+ "Ministry of Tourism and Wildlife": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.tourism.go.ke x",
+   "https://psb.tourism.go.ke x",
+   "https://recruitment.tourism.go.ke x",
+   "https://careers.tourism.go.ke x"
+  ]
+ },
+ "Ministry of Environment, Climate Change and Forestry": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.environment.go.ke x",
+   "https://psb.environment.go.ke x",
+   "https://recruitment.environment.go.ke x",
+   "https://careers.environment.go.ke x"
+  ]
+ },
+ "Ministry of Mining, Blue Economy and Maritime Affairs": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.mining.go.ke x",
+   "https://psb.mining.go.ke x",
+   "https://recruitment.mining.go.ke x",
+   "https://careers.mining.go.ke x"
+  ]
+ },
+ "Ministry of Youth Affairs, Creative Economy and Sports": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.sports.go.ke x",
+   "https://psb.sports.go.ke x",
+   "https://recruitment.sports.go.ke x",
+   "https://careers.sports.go.ke x"
+  ]
+ },
+ "Ministry of Public Service": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.publicservice.go.ke x",
+   "https://psb.publicservice.go.ke x",
+   "https://recruitment.publicservice.go.ke x",
+   "https://careers.publicservice.go.ke x"
+  ]
+ },
+ "Ministry of Gender, Culture and Children Services": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.gender.go.ke x",
+   "https://psb.gender.go.ke x",
+   "https://recruitment.gender.go.ke x",
+   "https://careers.gender.go.ke x"
+  ]
+ },
+ "Ministry of Co-operatives and MSMEs": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.cooperatives.go.ke x",
+   "https://psb.cooperatives.go.ke x",
+   "https://recruitment.cooperatives.go.ke x",
+   "https://careers.cooperatives.go.ke x"
+  ]
+ },
+ "Office of the Attorney General": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.statelaw.go.ke x",
+   "https://psb.statelaw.go.ke x",
+   "https://recruitment.statelaw.go.ke x",
+   "https://careers.statelaw.go.ke x"
+  ]
+ },
+ "Judiciary of Kenya": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.judiciary.go.ke x",
+   "https://psb.judiciary.go.ke x",
+   "https://recruitment.judiciary.go.ke x",
+   "https://careers.judiciary.go.ke x"
+  ]
+ },
+ "Parliamentary Service Commission": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.parliament.go.ke x",
+   "https://psb.parliament.go.ke x",
+   "https://recruitment.parliament.go.ke 0 links, no jobs",
+   "https://careers.parliament.go.ke x"
+  ]
+ },
+ "Kenya Revenue Authority": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kra.go.ke x",
+   "https://psb.kra.go.ke x",
+   "https://recruitment.kra.go.ke x",
+   "https://careers.kra.go.ke x"
+  ]
+ },
+ "Kenya Power": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kplc.co.ke x",
+   "https://psb.kplc.co.ke x",
+   "https://recruitment.kplc.co.ke x",
+   "https://careers.kplc.co.ke x"
+  ]
+ },
+ "KenGen": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kengen.co.ke x",
+   "https://psb.kengen.co.ke x",
+   "https://recruitment.kengen.co.ke x",
+   "https://careers.kengen.co.ke 0 links, no jobs"
+  ]
+ },
+ "Kenya Ports Authority": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kpa.co.ke x",
+   "https://psb.kpa.co.ke x",
+   "https://recruitment.kpa.co.ke x",
+   "https://careers.kpa.co.ke x"
+  ]
+ },
+ "Kenya Pipeline Company": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kpc.co.ke x",
+   "https://psb.kpc.co.ke x",
+   "https://recruitment.kpc.co.ke x",
+   "https://careers.kpc.co.ke x"
+  ]
+ },
+ "Kenya Railways": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.krc.co.ke x",
+   "https://psb.krc.co.ke x",
+   "https://recruitment.krc.co.ke x",
+   "https://careers.krc.co.ke x"
+  ]
+ },
+ "Kenya Airports Authority": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kaa.go.ke x",
+   "https://psb.kaa.go.ke x",
+   "https://recruitment.kaa.go.ke x",
+   "https://careers.kaa.go.ke x"
+  ]
+ },
+ "Kenya Urban Roads Authority": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kura.go.ke x",
+   "https://psb.kura.go.ke x",
+   "https://recruitment.kura.go.ke x",
+   "https://careers.kura.go.ke x"
+  ]
+ },
+ "Kenya National Highways Authority": {
+  "pages": [
+   "https://kenha.co.ke/careers/",
+   "https://kenha.co.ke/careers/"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://kenha.co.ke ok"
+  ]
+ },
+ "Kenya Rural Roads Authority": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kerra.go.ke x",
+   "https://psb.kerra.go.ke x",
+   "https://recruitment.kerra.go.ke x",
+   "https://careers.kerra.go.ke x"
+  ]
+ },
+ "Kenya Wildlife Service": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kws.go.ke x",
+   "https://psb.kws.go.ke x",
+   "https://recruitment.kws.go.ke x",
+   "https://careers.kws.go.ke x"
+  ]
+ },
+ "Kenya Forest Service": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kenyaforestservice.org x",
+   "https://psb.kenyaforestservice.org x",
+   "https://recruitment.kenyaforestservice.org 3 links, no jobs",
+   "https://careers.kenyaforestservice.org x"
+  ]
+ },
+ "Social Health Authority": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.sha.go.ke x",
+   "https://psb.sha.go.ke x",
+   "https://recruitment.sha.go.ke 0 links, no jobs",
+   "https://careers.sha.go.ke x"
+  ]
+ },
+ "NSSF": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.nssf.or.ke x",
+   "https://psb.nssf.or.ke x",
+   "https://recruitment.nssf.or.ke x",
+   "https://careers.nssf.or.ke x"
+  ]
+ },
+ "Kenya Bureau of Standards": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kebs.org x",
+   "https://psb.kebs.org x",
+   "https://recruitment.kebs.org x",
+   "https://careers.kebs.org x"
+  ]
+ },
+ "KEMRI": {
+  "pages": [
+   "https://www.kemri.go.ke/careers",
+   "https://www.kemri.go.ke/careers"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://kemri.go.ke x",
+   "https://www.kemri.go.ke ok"
+  ]
+ },
+ "Kenyatta National Hospital": {
+  "pages": [
+   "https://knh.or.ke/index.php/careers/",
+   "https://knh.or.ke/index.php/careers/"
+  ],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://knh.or.ke ok"
+  ]
+ },
+ "Moi Teaching and Referral Hospital": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.mtrh.go.ke x",
+   "https://psb.mtrh.go.ke x",
+   "https://recruitment.mtrh.go.ke x",
+   "https://careers.mtrh.go.ke 0 links, no jobs"
+  ]
+ },
+ "Kenya Medical Supplies Authority": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kemsa.co.ke 2 links, no jobs",
+   "https://psb.kemsa.co.ke 2 links, no jobs",
+   "https://recruitment.kemsa.co.ke 2 links, no jobs",
+   "https://careers.kemsa.co.ke 2 links, no jobs"
+  ]
+ },
+ "Kenya Electricity Transmission Company": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.ketraco.co.ke x",
+   "https://psb.ketraco.co.ke x",
+   "https://recruitment.ketraco.co.ke x",
+   "https://careers.ketraco.co.ke x"
+  ]
+ },
+ "Rural Electrification and Renewable Energy Corporation": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.rerec.co.ke x",
+   "https://psb.rerec.co.ke x",
+   "https://recruitment.rerec.co.ke x",
+   "https://careers.rerec.co.ke x"
+  ]
+ },
+ "Kenya Power Generation EPRA": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.epra.go.ke x",
+   "https://psb.epra.go.ke x",
+   "https://recruitment.epra.go.ke x",
+   "https://careers.epra.go.ke x"
+  ]
+ },
+ "Central Bank of Kenya": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.centralbank.go.ke x",
+   "https://psb.centralbank.go.ke x",
+   "https://recruitment.centralbank.go.ke x",
+   "https://careers.centralbank.go.ke x"
+  ]
+ },
+ "Kenya Broadcasting Corporation": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.kbc.co.ke x",
+   "https://psb.kbc.co.ke x",
+   "https://recruitment.kbc.co.ke x",
+   "https://careers.kbc.co.ke x"
+  ]
+ },
+ "Postal Corporation of Kenya": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.posta.co.ke x",
+   "https://psb.posta.co.ke x",
+   "https://recruitment.posta.co.ke x",
+   "https://careers.posta.co.ke x"
+  ]
+ },
+ "Communications Authority of Kenya": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.ca.go.ke x",
+   "https://psb.ca.go.ke x",
+   "https://recruitment.ca.go.ke x",
+   "https://careers.ca.go.ke x"
+  ]
+ },
+ "ICT Authority": {
+  "pages": [],
+  "checked": "2026-12-25",
+  "tried": [
+   "https://cpsb.icta.go.ke x",
+   "https://psb.icta.go.ke x",
+   "https://recruitment.icta.go.ke 1 links, no jobs",
+   "https://careers.icta.go.ke x"
+  ]
+ }
+}
