@@ -174,6 +174,8 @@ def collect(source):
                 continue
             yrs = [int(y) for y in re.findall(r"\b(20[12]\d)\b", text + " " + href + " " + ctx_text[:600])]
             if source.get("type") == "private":
+                if not TITLE_WORDS.search(text) or re.search(r"\b(learn|find|view|search|join|life at|culture|how we|plan|profile|banking|services|team|access|career centre|recommend|noticed|categor)\b", text, re.I) or len(text.split()) > 10:
+                    continue  # menus and category lists, not job adverts
                 if yrs and max(yrs) < TODAY.year - 1:
                     continue  # company careers pages list current openings; only drop clearly old ones
             elif not closes and (not yrs or max(yrs) < TODAY.year - (1 if TODAY.month <= 2 else 0)):
