@@ -112,5 +112,292 @@
    ],
    "home": "https://www.ke.emb-japan.go.jp/itprtop_en/index.html"
   }
+ ],
+ "counties": [
+  {
+   "county": "Baringo",
+   "domains": [
+    "baringo.go.ke"
+   ]
+  },
+  {
+   "county": "Bomet",
+   "domains": [
+    "bomet.go.ke"
+   ]
+  },
+  {
+   "county": "Bungoma",
+   "domains": [
+    "bungoma.go.ke"
+   ]
+  },
+  {
+   "county": "Busia",
+   "domains": [
+    "busiacounty.go.ke",
+    "busia.go.ke"
+   ]
+  },
+  {
+   "county": "Elgeyo-Marakwet",
+   "domains": [
+    "elgeyomarakwet.go.ke"
+   ]
+  },
+  {
+   "county": "Embu",
+   "domains": [
+    "embu.go.ke"
+   ]
+  },
+  {
+   "county": "Garissa",
+   "domains": [
+    "garissa.go.ke"
+   ]
+  },
+  {
+   "county": "Homa Bay",
+   "domains": [
+    "homabay.go.ke"
+   ]
+  },
+  {
+   "county": "Isiolo",
+   "domains": [
+    "isiolo.go.ke"
+   ]
+  },
+  {
+   "county": "Kajiado",
+   "domains": [
+    "kajiado.go.ke"
+   ]
+  },
+  {
+   "county": "Kakamega",
+   "domains": [
+    "kakamega.go.ke"
+   ]
+  },
+  {
+   "county": "Kericho",
+   "domains": [
+    "kericho.go.ke"
+   ]
+  },
+  {
+   "county": "Kiambu",
+   "domains": [
+    "kiambu.go.ke"
+   ]
+  },
+  {
+   "county": "Kilifi",
+   "domains": [
+    "kilifi.go.ke"
+   ]
+  },
+  {
+   "county": "Kirinyaga",
+   "domains": [
+    "kirinyaga.go.ke"
+   ]
+  },
+  {
+   "county": "Kisii",
+   "domains": [
+    "kisii.go.ke"
+   ]
+  },
+  {
+   "county": "Kitui",
+   "domains": [
+    "kitui.go.ke"
+   ]
+  },
+  {
+   "county": "Kwale",
+   "domains": [
+    "kwalecountygov.com",
+    "kwale.go.ke"
+   ]
+  },
+  {
+   "county": "Laikipia",
+   "domains": [
+    "laikipia.go.ke"
+   ]
+  },
+  {
+   "county": "Lamu",
+   "domains": [
+    "lamu.go.ke"
+   ]
+  },
+  {
+   "county": "Machakos",
+   "domains": [
+    "machakosgovernment.co.ke",
+    "machakos.go.ke"
+   ]
+  },
+  {
+   "county": "Makueni",
+   "domains": [
+    "makueni.go.ke"
+   ]
+  },
+  {
+   "county": "Mandera",
+   "domains": [
+    "mandera.go.ke"
+   ]
+  },
+  {
+   "county": "Marsabit",
+   "domains": [
+    "marsabit.go.ke"
+   ]
+  },
+  {
+   "county": "Meru",
+   "domains": [
+    "meru.go.ke"
+   ]
+  },
+  {
+   "county": "Migori",
+   "domains": [
+    "migori.go.ke"
+   ]
+  },
+  {
+   "county": "Mombasa",
+   "domains": [
+    "mombasa.go.ke"
+   ]
+  },
+  {
+   "county": "Murang’a",
+   "domains": [
+    "muranga.go.ke"
+   ]
+  },
+  {
+   "county": "Nairobi",
+   "domains": [
+    "nairobi.go.ke"
+   ]
+  },
+  {
+   "county": "Nandi",
+   "domains": [
+    "nandi.go.ke"
+   ]
+  },
+  {
+   "county": "Narok",
+   "domains": [
+    "narok.go.ke"
+   ]
+  },
+  {
+   "county": "Nyamira",
+   "domains": [
+    "nyamira.go.ke"
+   ]
+  },
+  {
+   "county": "Nyandarua",
+   "domains": [
+    "nyandarua.go.ke"
+   ]
+  },
+  {
+   "county": "Nyeri",
+   "domains": [
+    "nyeri.go.ke"
+   ]
+  },
+  {
+   "county": "Samburu",
+   "domains": [
+    "samburu.go.ke"
+   ]
+  },
+  {
+   "county": "Siaya",
+   "domains": [
+    "siaya.go.ke"
+   ]
+  },
+  {
+   "county": "Taita-Taveta",
+   "domains": [
+    "taitataveta.go.ke"
+   ]
+  },
+  {
+   "county": "Tana River",
+   "domains": [
+    "tanariver.go.ke"
+   ]
+  },
+  {
+   "county": "Tharaka-Nithi",
+   "domains": [
+    "tharakanithi.go.ke"
+   ]
+  },
+  {
+   "county": "Trans Nzoia",
+   "domains": [
+    "transnzoia.go.ke"
+   ]
+  },
+  {
+   "county": "Turkana",
+   "domains": [
+    "turkana.go.ke"
+   ]
+  },
+  {
+   "county": "Uasin Gishu",
+   "domains": [
+    "uasingishu.go.ke"
+   ]
+  },
+  {
+   "county": "Vihiga",
+   "domains": [
+    "vihiga.go.ke"
+   ]
+  },
+  {
+   "county": "Wajir",
+   "domains": [
+    "wajir.go.ke"
+   ]
+  },
+  {
+   "county": "West Pokot",
+   "domains": [
+    "westpokot.go.ke"
+   ]
+  },
+  {
+   "county": "Kisumu",
+   "domains": [
+    "kisumu.go.ke"
+   ]
+  },
+  {
+   "county": "Nakuru",
+   "domains": [
+    "nakuru.go.ke"
+   ]
+  }
  ]
 }

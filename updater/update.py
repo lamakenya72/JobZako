@@ -602,6 +602,76 @@ def embassy_jobs(embs, budget_s=420):
     return out
 
 
+# ---------- All 47 counties: find each county's jobs page by itself ----------
+JOBLINK = re.compile(r"career|vacanc|\bjobs?\b|recruit|employment|opportunit|advert|cpsb|public service board|internship", re.I)
+JOBLINK_BAD = re.compile(r"tender|procure|bid|supplier|budget|bill|act\b|policy|gazette|news|event|gallery|\.jpg|\.png|facebook|twitter|youtube|instagram|mailto|tel:", re.I)
+
+
+def find_county_pages(c):
+    """Open the county website and return the pages that list its job adverts."""
+    tried = []
+    for d in c["domains"]:
+        for base in (f"https://{d}", f"https://www.{d}", f"http://{d}", f"https://cpsb.{d}"):
+            try:
+                r = get(base)
+            except Exception as e:
+                tried.append(f"{base} x")
+                continue
+            soup = BeautifulSoup(r.text, "html.parser")
+            cands = []
+            for a in soup.find_all("a", href=True):
+                u = urljoin(r.url, a["href"]).split("#")[0]
+                txt = " ".join(a.get_text(" ", strip=True).split())
+                host = urlparse(u).netloc
+                if not (host.endswith(".go.ke") or host.endswith(d.split("/")[0])) or u.lower().endswith((".pdf", ".doc", ".docx")):
+                    continue
+                blob = txt + " " + urlparse(u).path
+                if JOBLINK.search(blob) and not JOBLINK_BAD.search(blob) and u not in cands:
+                    score = (3 if re.search(r"vacanc|career|jobs|recruit", txt, re.I) else 0) + (2 if "cpsb" in host or "recruit" in host else 0)
+                    cands.append((score, u))
+            cands = [u for _, u in sorted(cands, key=lambda x: -x[0])][:5]
+            good = []
+            for u in cands:
+                try:
+                    n = len(collect({"name": c["county"] + " County", "type": "county", "county": c["county"], "url": u}))
+                except Exception:
+                    n = 0
+                if n:
+                    good.append((n, u))
+            if good:
+                return [u for _, u in sorted(good, key=lambda x: -x[0])[:2]], tried + [f"{base} ok"]
+            tried.append(f"{base} {len(cands)} links, no jobs")
+            break  # the site opened: no need to try other spellings
+    return [], tried
+
+
+def county_sources(cfg, budget_s=900):
+    """Every county as a source. Found pages are remembered and looked for again each week."""
+    import time
+    memo_p = HERE / "county_pages.json"
+    memo = read_json(memo_p, {})
+    known = {s.get("county") for s in cfg["sources"] if s.get("type") == "county"}
+    out, start, notes = [], time.time(), []
+    for c in cfg.get("counties", []):
+        if c["county"] in known:
+            continue
+        m = memo.get(c["county"], {})
+        fresh = m.get("checked") and (TODAY - dt.date.fromisoformat(m["checked"])).days < (7 if m.get("pages") else 3)
+        if not fresh and time.time() - start < budget_s:
+            pages, tried = find_county_pages(c)
+            m = {"pages": pages, "checked": TODAY.isoformat(), "tried": tried[-4:]}
+            memo[c["county"]] = m
+            notes.append(f"   {c['county']}: {len(pages)} job pages found" + ("" if pages else f" ({'; '.join(tried[-2:])[:120]})"))
+        for u in m.get("pages", []):
+            out.append({"name": f"{c['county']} County Government", "type": "county", "county": c["county"], "url": u})
+    memo_p.write_text(json.dumps(memo, ensure_ascii=False, indent=1), encoding="utf-8")
+    have = sum(1 for v in memo.values() if v.get("pages"))
+    log(f"Counties with a jobs page: {have + len(known)} of 47")
+    for n in notes:
+        log(n)
+    return out
+
+
 def main():
     cfg = read_json(HERE / "sources.json", {"sources": []})
     old = read_json(DATA / "jobs.json", {"jobs": []})
@@ -609,7 +679,12 @@ def main():
     old_by_id = {j["id"]: j for j in old_jobs}
     jobs, ok_sources = {}, set()
 
-    for s in cfg["sources"]:
+    try:
+        extra = county_sources(cfg)
+    except Exception as e:
+        extra = []
+        log(f"FAIL county search: {e.__class__.__name__}: {str(e)[:120]}")
+    for s in cfg["sources"] + extra:
         try:
             found = collect(s)
             if not found and any(j.get("org") == s["name"] for j in old_jobs):
