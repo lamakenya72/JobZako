@@ -109,7 +109,7 @@ def clean_title(t):
     return t[:140]
 
 
-AUTO_BAD = re.compile(r"^(jobs?|careers?|vacancies|job notices|jobs? / vacancies|careers? / jobs|expired.*|read (the )?(full|more).*|view all.*|selection|downloads?|resources?)$|shortlist|short-list|interview|successful|appointment of|nominees|fraudster|tender|supply and delivery|supply of|quotation|bid\b|act,? 20|bill,? 20|budget|appropriation|gazette|minutes|report|regulations|policy|financial statement|results|award|ballot|conference|postpon|list of (applicants|candidates)|long ?list|^view( pdf)?$|^download|intake|admission|course|@", re.I)
+AUTO_BAD = re.compile(r"^(jobs?|careers?|vacancies|job notices|jobs? / vacancies|careers? / jobs|expired.*|read (the )?(full|more).*|view all.*|selection|downloads?|resources?)$|shortlist|short-list|interview|successful|appointment of|nominees|fraudster|tender|supply and delivery|supply of|quotation|bid\b|act,? 20|bill,? 20|budget|appropriation|gazette|minutes|report|regulations|policy|financial statement|results|award|ballot|conference|postpon|open hours|caution|fraud|full profile|^web advert|click here|\bhere$|list of (applicants|candidates)|long ?list|^view( pdf)?$|^download|intake|admission|course|@", re.I)
 
 
 def collect(source):
@@ -126,7 +126,10 @@ def collect(source):
         blob = text + " " + href
         if not JOB_WORDS.search(blob) or SKIP_WORDS.search(blob):
             continue
-        if urlparse(href).netloc not in (host, "") and not urlparse(href).netloc.endswith(".go.ke"):
+        lh = urlparse(href).netloc
+        ats = source.get("type") == "private" and re.search(r"myworkdayjobs\.com|successfactors|taleo\.net|smartrecruiters\.com|greenhouse\.io|lever\.co|bamboohr\.com|oraclecloud\.com|zohorecruit|breezy\.hr|workable\.com|recruitee\.com|teamtailor\.com|jobs\.|careers\.", lh)
+        same_org = lh.split(".")[-2:] == host.split(".")[-2:] or (lh.endswith(".co.ke") and host.endswith(".co.ke") and lh.split(".")[-3:] == host.split(".")[-3:])
+        if lh not in (host, "") and not lh.endswith(".go.ke") and not ats and not same_org:
             continue  # only official links
         ctx_block = None
         if text.lower().strip(" .") in GENERIC:
@@ -177,6 +180,7 @@ def collect(source):
         jobs.append({
             "id": hashlib.sha1(href.encode()).hexdigest()[:12],
             "auto": bool(source.get("auto")),
+            "sector": source.get("sector"),
             "type": source["type"],
             "title": text,
             "org": source["name"],
@@ -598,10 +602,10 @@ def embassy_jobs(embs, budget_s=420):
                     jid = hashlib.sha1((e["name"] + title.lower()).encode()).hexdigest()[:12]
                     if any(j["id"] == jid for j in out):
                         continue
-                    out.append({"id": jid, "type": "embassy", "cat": "embassy", "title": title[:110], "org": e["name"], "county": "Nairobi", "location": "Nairobi",
+                    out.append({"id": jid, "type": "embassy", "cat": "embassy", "title": title[:110], "org": e["name"], "county": None if e.get("location") else "Nairobi", "location": e.get("location", "Nairobi"),
                                 "embassy_country": e["country"], "closes": cd.isoformat() if cd else None, "url": link, "source": urlparse(final).netloc})
                     found += 1
-                    if found >= 20:
+                    if found >= e.get("max", 20):
                         break
                 tried.append(f"{url} -> {found - n0}")
                 if found == n0:
@@ -721,6 +725,30 @@ def body_sources(cfg, budget_s=900):
     return out
 
 
+
+def company_sources(cfg, budget_s=900):
+    """Big Kenyan employers: find each company's careers page by itself."""
+    import time
+    memo_p = HERE / "company_pages.json"
+    memo = read_json(memo_p, {})
+    out, start, notes = [], time.time(), []
+    for c in cfg.get("companies", []):
+        m = memo.get(c["name"], {})
+        fresh = m.get("checked") and (TODAY - dt.date.fromisoformat(m["checked"])).days < (7 if m.get("pages") else 3)
+        if not fresh and time.time() - start < budget_s:
+            pages, tried = find_county_pages(dict(c, type="private"))
+            m = {"pages": pages, "checked": TODAY.isoformat(), "tried": tried[-4:]}
+            memo[c["name"]] = m
+            notes.append(f"   {c['name']}: {len(pages)} job pages found")
+        for u in m.get("pages", []):
+            out.append({"name": c["name"], "type": "private", "sector": c["sector"], "url": u, "auto": True})
+    memo_p.write_text(json.dumps(memo, ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"Companies with a careers page: {sum(1 for v in memo.values() if v.get('pages'))} of {len(cfg.get('companies', []))}")
+    for n in notes:
+        log(n)
+    return out
+
+
 def main():
     cfg = read_json(HERE / "sources.json", {"sources": []})
     old = read_json(DATA / "jobs.json", {"jobs": []})
@@ -737,6 +765,10 @@ def main():
         extra += body_sources(cfg)
     except Exception as e:
         log(f"FAIL ministry search: {e.__class__.__name__}: {str(e)[:120]}")
+    try:
+        extra += company_sources(cfg)
+    except Exception as e:
+        log(f"FAIL company search: {e.__class__.__name__}: {str(e)[:120]}")
     for s in cfg["sources"] + extra:
         try:
             found = collect(s)

@@ -111,6 +111,17 @@
     "https://www.ke.emb-japan.go.jp/itprtop_en/index.html"
    ],
    "home": "https://www.ke.emb-japan.go.jp/itprtop_en/index.html"
+  },
+  {
+   "name": "African Union",
+   "country": "African Union",
+   "pages": [
+    "https://jobs.au.int/search/?q=&sortColumn=referencedate&sortDirection=desc",
+    "https://jobs.au.int/"
+   ],
+   "home": "https://jobs.au.int/",
+   "location": "See advert",
+   "max": 40
   }
  ],
  "counties": [
@@ -917,6 +928,379 @@
    "type": "state",
    "domains": [
     "knbs.or.ke"
+   ]
+  }
+ ],
+ "companies": [
+  {
+   "name": "KCB Group",
+   "sector": "Banking & finance",
+   "domains": [
+    "kcbgroup.com"
+   ]
+  },
+  {
+   "name": "Equity Bank",
+   "sector": "Banking & finance",
+   "domains": [
+    "equitygroupholdings.com"
+   ]
+  },
+  {
+   "name": "Co-operative Bank",
+   "sector": "Banking & finance",
+   "domains": [
+    "co-opbank.co.ke"
+   ]
+  },
+  {
+   "name": "NCBA Bank",
+   "sector": "Banking & finance",
+   "domains": [
+    "ncbagroup.com"
+   ]
+  },
+  {
+   "name": "Absa Bank Kenya",
+   "sector": "Banking & finance",
+   "domains": [
+    "absabank.co.ke"
+   ]
+  },
+  {
+   "name": "Stanbic Bank Kenya",
+   "sector": "Banking & finance",
+   "domains": [
+    "stanbicbank.co.ke"
+   ]
+  },
+  {
+   "name": "I&M Bank",
+   "sector": "Banking & finance",
+   "domains": [
+    "imbankgroup.com"
+   ]
+  },
+  {
+   "name": "Diamond Trust Bank",
+   "sector": "Banking & finance",
+   "domains": [
+    "dtbafrica.com"
+   ]
+  },
+  {
+   "name": "Family Bank",
+   "sector": "Banking & finance",
+   "domains": [
+    "familybank.co.ke"
+   ]
+  },
+  {
+   "name": "KWFT Bank",
+   "sector": "Banking & finance",
+   "domains": [
+    "kwftbank.com"
+   ]
+  },
+  {
+   "name": "Sidian Bank",
+   "sector": "Banking & finance",
+   "domains": [
+    "sidianbank.co.ke"
+   ]
+  },
+  {
+   "name": "Jubilee Insurance",
+   "sector": "Banking & finance",
+   "domains": [
+    "jubileeinsurance.com"
+   ]
+  },
+  {
+   "name": "Britam",
+   "sector": "Banking & finance",
+   "domains": [
+    "britam.com"
+   ]
+  },
+  {
+   "name": "CIC Insurance",
+   "sector": "Banking & finance",
+   "domains": [
+    "cic.co.ke"
+   ]
+  },
+  {
+   "name": "Old Mutual Kenya",
+   "sector": "Banking & finance",
+   "domains": [
+    "oldmutual.co.ke"
+   ]
+  },
+  {
+   "name": "Safaricom",
+   "sector": "Telecoms & tech",
+   "domains": [
+    "safaricom.co.ke"
+   ]
+  },
+  {
+   "name": "Airtel Kenya",
+   "sector": "Telecoms & tech",
+   "domains": [
+    "airtelkenya.com"
+   ]
+  },
+  {
+   "name": "Telkom Kenya",
+   "sector": "Telecoms & tech",
+   "domains": [
+    "telkom.co.ke"
+   ]
+  },
+  {
+   "name": "EABL",
+   "sector": "Manufacturing",
+   "domains": [
+    "eabl.com"
+   ]
+  },
+  {
+   "name": "BAT Kenya",
+   "sector": "Manufacturing",
+   "domains": [
+    "batkenya.com"
+   ]
+  },
+  {
+   "name": "Bidco Africa",
+   "sector": "Manufacturing",
+   "domains": [
+    "bidcoafrica.com"
+   ]
+  },
+  {
+   "name": "Bamburi Cement",
+   "sector": "Manufacturing",
+   "domains": [
+    "bamburicement.com"
+   ]
+  },
+  {
+   "name": "Brookside Dairy",
+   "sector": "Manufacturing",
+   "domains": [
+    "brookside.co.ke"
+   ]
+  },
+  {
+   "name": "Pwani Oil",
+   "sector": "Manufacturing",
+   "domains": [
+    "pwanioil.com"
+   ]
+  },
+  {
+   "name": "Mabati Rolling Mills",
+   "sector": "Manufacturing",
+   "domains": [
+    "mabati.com"
+   ]
+  },
+  {
+   "name": "Devki Group",
+   "sector": "Manufacturing",
+   "domains": [
+    "devkigroup.com"
+   ]
+  },
+  {
+   "name": "Kapa Oil Refineries",
+   "sector": "Manufacturing",
+   "domains": [
+    "kapa-oil.com"
+   ]
+  },
+  {
+   "name": "Coca-Cola Beverages Africa",
+   "sector": "Manufacturing",
+   "domains": [
+    "ccbagroup.com"
+   ]
+  },
+  {
+   "name": "Kenafric Industries",
+   "sector": "Manufacturing",
+   "domains": [
+    "kenafric.com"
+   ]
+  },
+  {
+   "name": "KTDA",
+   "sector": "Manufacturing",
+   "domains": [
+    "ktdateas.com"
+   ]
+  },
+  {
+   "name": "Menengai Oil",
+   "sector": "Manufacturing",
+   "domains": [
+    "menengai.co.ke"
+   ]
+  },
+  {
+   "name": "Kenya Airways",
+   "sector": "Transport & logistics",
+   "domains": [
+    "kenya-airways.com"
+   ]
+  },
+  {
+   "name": "Siginon Group",
+   "sector": "Transport & logistics",
+   "domains": [
+    "siginon.com"
+   ]
+  },
+  {
+   "name": "Grain Bulk Handlers",
+   "sector": "Transport & logistics",
+   "domains": [
+    "gbhl.co.ke"
+   ]
+  },
+  {
+   "name": "Easy Coach",
+   "sector": "Transport & logistics",
+   "domains": [
+    "easycoach.co.ke"
+   ]
+  },
+  {
+   "name": "Bollore / AGL Kenya",
+   "sector": "Transport & logistics",
+   "domains": [
+    "aglgroup.com"
+   ]
+  },
+  {
+   "name": "Vivo Energy Kenya",
+   "sector": "Transport & logistics",
+   "domains": [
+    "vivoenergy.com"
+   ]
+  },
+  {
+   "name": "TotalEnergies Kenya",
+   "sector": "Transport & logistics",
+   "domains": [
+    "totalenergies.ke"
+   ]
+  },
+  {
+   "name": "Rubis Energy Kenya",
+   "sector": "Transport & logistics",
+   "domains": [
+    "rubiskenya.com"
+   ]
+  },
+  {
+   "name": "Naivas",
+   "sector": "Retail & hotels",
+   "domains": [
+    "naivas.co.ke"
+   ]
+  },
+  {
+   "name": "Quickmart",
+   "sector": "Retail & hotels",
+   "domains": [
+    "quickmart.co.ke"
+   ]
+  },
+  {
+   "name": "Sarova Hotels",
+   "sector": "Retail & hotels",
+   "domains": [
+    "sarovahotels.com"
+   ]
+  },
+  {
+   "name": "Serena Hotels",
+   "sector": "Retail & hotels",
+   "domains": [
+    "serenahotels.com"
+   ]
+  },
+  {
+   "name": "G4S Kenya",
+   "sector": "Security",
+   "domains": [
+    "g4s.co.ke"
+   ]
+  },
+  {
+   "name": "Wells Fargo Kenya",
+   "sector": "Security",
+   "domains": [
+    "wellsfargo.co.ke"
+   ]
+  },
+  {
+   "name": "SGA Security",
+   "sector": "Security",
+   "domains": [
+    "sgasecurity.com"
+   ]
+  },
+  {
+   "name": "Aga Khan University Hospital",
+   "sector": "Health",
+   "domains": [
+    "hospitals.aku.edu"
+   ]
+  },
+  {
+   "name": "The Nairobi Hospital",
+   "sector": "Health",
+   "domains": [
+    "nairobihospital.org"
+   ]
+  },
+  {
+   "name": "M.P. Shah Hospital",
+   "sector": "Health",
+   "domains": [
+    "mpshahhosp.org"
+   ]
+  },
+  {
+   "name": "Kenya Red Cross",
+   "sector": "Health",
+   "domains": [
+    "redcross.or.ke"
+   ]
+  },
+  {
+   "name": "Nation Media Group",
+   "sector": "Media",
+   "domains": [
+    "nationmedia.com"
+   ]
+  },
+  {
+   "name": "Standard Group",
+   "sector": "Media",
+   "domains": [
+    "standardmedia.co.ke"
+   ]
+  },
+  {
+   "name": "Royal Media Services",
+   "sector": "Media",
+   "domains": [
+    "royalmedia.co.ke"
    ]
   }
  ]
