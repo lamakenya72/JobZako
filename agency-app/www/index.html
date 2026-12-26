@@ -77,6 +77,14 @@ button{cursor:pointer}
 
 .tile.docs i{background:var(--gold);color:#1b1400}
 .tile.docs small{color:#c9d6d8}
+.bigtab{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:20px;padding:18px 16px;background:linear-gradient(120deg,var(--g),var(--g3));color:#fff;text-align:left;box-shadow:0 8px 20px rgba(13,69,110,.25);flex:none}
+.bigtab i{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+.bigtab b{display:block;font-size:20px;font-weight:800}
+.bigtab small{font-size:13px;opacity:.9}
+.bigtab span{flex:1}
+.bigtab em{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--goldink,#fff);display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+.bigtab.staff{background:linear-gradient(120deg,#1d2b30,#33464d);box-shadow:none}
+.bigtab.staff i{color:var(--gold2)}
 .staffbtn{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700;color:var(--mute);background:none;border:1px dashed #c8d3d1;border-radius:14px;padding:12px;width:100%}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;flex:none}
 .row{display:flex;gap:12px;padding:14px;align-items:flex-start;width:100%;background:none;border:0;text-align:left;text-decoration:none;color:inherit}
@@ -199,16 +207,16 @@ const PAGES = {
       `<h2>Your career in the<br><em>Middle East</em> starts here.</h2><p>Hotels, construction, healthcare, transport, domestic, office and many more jobs in the Gulf. Apply and send your documents from your phone.</p>` +
       `<div class="cta"><button class="btn gold" data-a="go" data-v="apply">Apply now</button></div></section>` +
       `<div class="stats"><div class="stat"><b>${jobs.length}</b><small>Open jobs</small></div><div class="stat"><b>${countries.length}</b><small>Countries</small></div><div class="stat"><b>Free</b><small>To apply</small></div></div>` +
+      `<button class="bigtab" data-a="go" data-v="jobs"><i>${ic('brief', 26)}</i><span><b>All jobs</b><small>${jobs.length} open in ${countries.length} countries · ${CATS.filter(c => jobs.some(j => j.cat === c[0])).length} job types</small></span><em>${ic('chev', 20)}</em></button>` +
       `<div class="sh"><h3>Where you can work</h3></div>` +
       `<div class="scroll">${countries.map(c => { const f = FLAGS[c] || ['🌍', '#0b5d4b']; const n = jobs.filter(j => j.country === c).length; return `<button class="dest" data-a="country" data-v="${esc(c)}" style="background:${f[1]}"><span class="fl">${f[0]}</span><b>${esc(c)}</b><small>${n} job${n > 1 ? 's' : ''}</small></button>`; }).join('')}</div>` +
       `<div class="sh"><h3>Job types</h3></div><div class="scroll">${CATS.map(c => { const n = jobs.filter(j => j.cat === c[0]).length; return `<button class="cat" data-a="catgo" data-v="${esc(c[0])}" style="flex:none;width:112px"><i style="background:${c[3]};color:${c[4]}">${ic(c[1], 24)}</i><b>${esc(c[0])}</b><small>${n ? n + ' open' : esc(c[2])}</small></button>`; }).join('')}</div>` +
       `<div class="tiles">` +
-      `<button class="tile" data-a="go" data-v="jobs"><i>${ic('brief')}</i><span><b>Jobs</b><small>${jobs.length} open</small></span></button>` +
       `<button class="tile" data-a="go" data-v="docs"><i>${ic('up')}</i><span><b>My documents</b><small>${docCount()} of ${DOCS.length} added</small></span></button>` +
       `<button class="tile" data-a="go" data-v="tips"><i>${ic('shield')}</i><span><b>Travel tips</b><small>Before you go</small></span></button>` +
-      `<button class="tile" data-a="go" data-v="contact"><i>${ic('phone')}</i><span><b>About & contact</b><small>Call or WhatsApp</small></span></button></div>` +
+      `<button class="tile" data-a="go" data-v="contact" style="grid-column:1/-1"><i>${ic('phone')}</i><span><b>About & contact</b><small>Call or WhatsApp</small></span></button></div>` +
       `<div class="sh"><h3>How it works</h3></div><div class="steps">${[['Apply and send documents', 'A short form and your CV, passport and photo'], ['Interview', 'We call you'], ['Medical, contract and visa', 'Approved clinic and a written contract'], ['Travel', 'Start your new job']].map((s, i) => `<div class="step"><i>${i + 1}</i><span><b>${s[0]}</b><small>${s[1]}</small></span></div>`).join('')}</div>` +
-      `<button class="staffbtn" data-a="go" data-v="staff">${ic('lock', 16)}${esc(C.SHORT)} staff</button>` };
+      `<button class="bigtab staff" data-a="go" data-v="staff"><i>${ic('lock', 24)}</i><span><b>${esc(C.SHORT)} staff</b><small>Private · applications, documents and jobs</small></span><em>${ic('chev', 20)}</em></button>` };
   },
   jobs(r) {
     const l = allJobs().filter(j => openJ(j) && (!r.cat || j.cat === r.cat) && (!r.country || j.country === r.country));
@@ -261,14 +269,15 @@ const PAGES = {
 
   /* ---------- Staff area (sample) ---------- */
   staff() {
-    if (!staffIn) return { title: C.SHORT + ' staff', staff: true, body: `<div class="lock"><i>${ic('lock', 32)}</i><h2 style="margin:0">Staff only</h2><span class="note">Enter the 4-digit staff PIN.</span><div class="pin">${[0, 1, 2, 3].map(i => `<input id="p${i}" inputmode="numeric" maxlength="1" type="password" aria-label="PIN digit ${i + 1}">`).join('')}</div><div id="ferr" class="err" hidden></div>${C.SAMPLE ? `<span class="note">Sample PIN: ${esc(C.STAFF_PIN)}</span>` : ''}</div>`,
+    if (!staffIn) return { title: C.SHORT + ' staff', staff: true, body: `<div class="lock"><i>${ic('lock', 32)}</i><h2 style="margin:0">Staff only</h2><span class="note">Enter the 4-digit staff PIN.</span><div class="pin">${[0, 1, 2, 3].map(i => `<input id="p${i}" inputmode="numeric" maxlength="1" type="password" aria-label="PIN digit ${i + 1}">`).join('')}</div><div id="ferr" class="err" hidden></div></div>`,
       foot: `<button class="btn dark" data-a="login">Open staff area</button>`, after: () => { const ps = [0, 1, 2, 3].map(i => $('p' + i)); ps.forEach((p, i) => p.oninput = () => { if (p.value && ps[i + 1]) ps[i + 1].focus(); if (i === 3 && p.value) A.login(); }); ps[0].focus(); } };
     const apps = SAMPLE_APPS, nd = apps.filter(a => a.docs.length >= 5).length;
     return { title: 'Staff area', staff: true, right: `<button class="ib" data-a="logout" aria-label="Log out">${ic('out', 18)}</button>`, body:
       `<div class="sgrid" style="grid-template-columns:repeat(3,1fr)"><div class="scard"><b>${apps.length}</b><small>Applications</small></div><div class="scard"><b style="color:var(--g)">${nd}</b><small>Documents complete</small></div><div class="scard"><b style="color:var(--blue)">${allJobs().filter(openJ).length}</b><small>Open jobs</small></div></div>` +
-      `<button class="btn dark" data-a="go" data-v="postjob">${ic('plus', 18)}Post a new job</button>` +
-      `<div class="sh"><h3>Latest applications</h3><span class="b y">Sample data</span></div>` +
-      `<div class="card">${apps.map((a, i) => `<button class="row" data-a="app" data-v="${i}"><span class="av" style="background:${['#e8efff', '#fff4d8', '#e4f4ef', '#fdecea'][i % 4]};color:${['#2457c5', '#9a6400', '#0b5d4b', '#b3261e'][i % 4]}">${esc(a.name[0])}</span><span class="rt"><span class="t">${esc(a.name)}</span><span class="m">${esc(a.job)} · ${esc(a.county)}</span><span class="meta"><span class="b ${a.status === 'New' ? 'bl' : a.status === 'Shortlisted' ? 'g' : 'y'}">${a.status}</span><span class="b">${a.docs.length}/${DOCS.length} documents</span></span></span><span style="color:#9fb0ad;align-self:center">${ic('chev', 18)}</span></button>`).join('')}</div>` +
+      `<div class="g2"><button class="btn dark sm" data-a="go" data-v="postjob">${ic('plus', 18)}Post a job</button><button class="btn o sm" data-a="bulk">${ic('send', 17)}Message all</button></div>` +
+      `<div class="sh"><h3>Applications</h3><span class="b y">Sample data</span></div>` +
+      `<div class="chips">${['All', 'New', 'Shortlisted', 'Waiting for documents'].map(f => `<button class="chip" data-a="sf" data-v="${f}" aria-pressed="${(cur().sf || 'All') === f}">${f}</button>`).join('')}</div>` +
+      `<div class="card">${apps.map((a, i) => [a, i]).filter(([a]) => !cur().sf || cur().sf === 'All' || a.status === cur().sf).map(([a, i]) => `<button class="row" data-a="app" data-v="${i}"><span class="av" style="background:${['#e8efff', '#fff4d8', '#e4f4ef', '#fdecea'][i % 4]};color:${['#2457c5', '#9a6400', '#0b5d4b', '#b3261e'][i % 4]}">${esc(a.name[0])}</span><span class="rt"><span class="t">${esc(a.name)}</span><span class="m">${esc(a.job)} · ${esc(a.county)}</span><span class="meta"><span class="b ${a.status === 'New' ? 'bl' : a.status === 'Shortlisted' ? 'g' : 'y'}">${a.status}</span><span class="b">${a.docs.length}/${DOCS.length} documents</span></span></span><span style="color:#9fb0ad;align-self:center">${ic('chev', 18)}</span></button>`).join('')}</div>` +
       `<div class="sh"><h3>Your jobs</h3></div><div class="card">${allJobs().map(j => `<div class="row" style="align-items:center"><span class="lg" style="width:38px;height:38px;font-size:18px">${(FLAGS[j.country] || ['🌍'])[0]}</span><span class="rt"><span class="t" style="font-size:14px">${esc(j.title)}</span><span class="m">${esc(j.country)}${j.local ? ' · posted from this phone' : ''}</span></span>${j.local ? `<button class="ib" style="border-color:#e3e9e8;background:#fff;color:#b3261e" data-a="jdel" data-v="${esc(j.id)}" aria-label="Delete">${ic('trash', 17)}</button>` : ''}</div>`).join('')}</div>` +
       `<p class="foot-note">Sample staff area. In the live version, applications and documents arrive in a secure staff inbox.</p>` };
   },
@@ -277,9 +286,9 @@ const PAGES = {
     return { title: a.name, staff: true, body:
       `<div class="hd"><span class="b ${a.status === 'New' ? 'bl' : a.status === 'Shortlisted' ? 'g' : 'y'}" style="align-self:flex-start">${a.status}</span><h2>${esc(a.name)}</h2><span class="m">${esc(a.job)} · ${esc(a.county)} · Age ${a.age}</span></div>` +
       `<div class="card">${[['Phone', a.phone], ['Experience', a.exp + ' years'], ['Passport', a.passport], ['Applied', a.date]].map(([x, y]) => `<div class="kv"><span>${x}</span><b>${esc(y)}</b></div>`).join('')}</div>` +
-      `<div class="sh"><h3>Documents</h3><span class="note">${a.docs.length} of ${DOCS.length}</span></div><div class="docgrid">${DOCS.map(d => `<div class="dthumb" style="${a.docs.includes(d[0]) ? '' : 'opacity:.4;border-style:dashed'}"><span>${d[3]}</span>${esc(d[1])}${a.docs.includes(d[0]) ? '' : '<small>Missing</small>'}</div>`).join('')}</div>` +
+      `<div class="sh"><h3>Documents</h3><span class="note">${a.docs.length} of ${DOCS.length}</span></div><div class="docgrid">${DOCS.map(d => `<div class="dthumb" ${a.docs.includes(d[0]) ? `data-a="viewdoc" data-v="${esc(d[1])}" role="button"` : ''} style="${a.docs.includes(d[0]) ? '' : 'opacity:.4;border-style:dashed'}"><span>${d[3]}</span>${esc(d[1])}${a.docs.includes(d[0]) ? '' : '<small>Missing</small>'}</div>`).join('')}</div>` +
       `<span class="note">Sample applicant. Real documents open here in the live version.</span>`,
-      foot: `<a class="btn o" href="tel:${esc(a.phone.replace(/\s/g, ''))}">${ic('phone', 18)}Call</a><button class="btn" data-a="short" data-v="${r.i}">Shortlist</button>` };
+      foot: `<a class="btn o" href="https://wa.me/254${esc(a.phone.replace(/\s/g, '').replace(/^0/, ''))}" target="_blank" rel="noopener">${ic('send', 18)}WhatsApp</a><button class="btn" data-a="short" data-v="${r.i}">${a.status === 'Shortlisted' ? 'Invite to interview' : 'Shortlist'}</button>` };
   },
   postjob() {
     const opt = xs => xs.map(x => `<option>${esc(x)}</option>`).join('');
@@ -353,7 +362,10 @@ const A = {
   login() { const pin = [0, 1, 2, 3].map(i => val('p' + i)).join(''); if (pin === String(C.STAFF_PIN)) { staffIn = true; render(); } else { ferr('Wrong PIN.'); [0, 1, 2, 3].forEach(i => $('p' + i).value = ''); $('p0').focus(); } },
   logout() { staffIn = false; stack = [{ p: 'home' }]; render(); },
   app(v) { go('app', { i: +v }); },
-  short(v) { SAMPLE_APPS[+v].status = 'Shortlisted'; toast('Shortlisted. In the live version the applicant gets an SMS.'); back(); },
+  short(v) { const a = SAMPLE_APPS[+v]; if (a.status === 'Shortlisted') { a.status = 'Interview'; toast('Interview invite sent (sample).'); } else { a.status = 'Shortlisted'; toast('Shortlisted (sample).'); } back(); },
+  sf(v) { cur().sf = v; render(); },
+  bulk() { toast('Sample: in the live version this sends one SMS or WhatsApp to all shortlisted applicants.'); },
+  viewdoc(v) { toast(v + ': in the live version the document opens here.'); },
   savejob() {
     if (!val('j1') || !val('j4')) return ferr('Add the job title and pay.');
     const j = { id: 'l' + Date.now(), local: true, title: val('j1'), cat: val('j2'), country: val('j3'), pay: val('j4'), posts: val('j5'), months: val('j6'), closes: val('j7'), needs: val('j8'), benefits: val('j9') };
