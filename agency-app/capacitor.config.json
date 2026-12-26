@@ -1,6 +1,8 @@
 {
   "appId": "ke.alsana.agency",
-  "appName": "Alsana Agencies",
+  "appName": "Al-Sana Agencies",
   "webDir": "www",
-  "android": { "backgroundColor": "#0b5d4b" }
+  "android": {
+    "backgroundColor": "#0d456e"
+  }
 }

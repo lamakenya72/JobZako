@@ -32,6 +32,7 @@ jobs:
       - name: Make the Android project
         run: |
           npx cap add android
+          npx --yes @capacitor/assets@3 generate --android --iconBackgroundColor "#ffffff" --iconBackgroundColorDark "#ffffff" --splashBackgroundColor "#0d456e" --splashBackgroundColorDark "#0d456e" || echo "icon step skipped"
           npx cap sync android
       - name: Use a fixed test key so new versions install over old ones
         run: |

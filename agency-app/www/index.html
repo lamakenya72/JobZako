@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b5d4b">
-<title>Alsana Agencies</title>
+<meta name="theme-color" content="#0d456e">
+<title>Al-Sana General Agencies</title>
 <style>
 :root{--g:#0b5d4b;--g2:#0e7a62;--g3:#12a07f;--gs:#e4f4ef;--gold:#f2b632;--gold2:#ffd76e;--ink:#122023;--mute:#5a6b6e;--line:#e3e9e8;--bg:#f4f7f6;--red:#b3261e;--redbg:#fdecea;--amb:#7a4f00;--ambbg:#fff4d8;--blue:#2457c5;--bluebg:#e8efff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -19,7 +19,10 @@ button{cursor:pointer}
 .ib{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;padding:0}
 .main{flex:1;overflow-y:auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:14px}
 .hero{background:linear-gradient(150deg,var(--g) 0%,var(--g2) 60%,var(--g3) 100%);color:#fff;margin:-14px -16px 0;padding:calc(env(safe-area-inset-top) + 18px) 20px 48px;border-radius:0 0 30px 30px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;flex:none}
-.hero .sun{position:absolute;right:-50px;top:-80px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--gold2),var(--gold) 60%,transparent 61%);opacity:.9}
+.hero .sun{position:absolute;right:-60px;bottom:-70px;width:180px;height:180px;border-radius:50%;border:14px solid var(--gold);opacity:.35}
+.logobar{background:#fff;border-radius:18px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.logobar img{height:86px;max-width:80%;object-fit:contain}
+.logobar .tag{background:var(--gs);color:var(--g);border-color:transparent}
 .hero svg.dunes{position:absolute;left:0;right:0;bottom:0;width:100%;height:90px}
 .hero>*{position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:10px}
@@ -29,13 +32,13 @@ button{cursor:pointer}
 .brand small{display:block;font-size:12px;opacity:.85;font-weight:600}
 .tag{font-size:11px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:4px 9px;border-radius:999px;text-transform:uppercase}
 .hero h2{margin:4px 0 0;font-size:30px;line-height:1.05;letter-spacing:-.035em}
-.hero h2 em{font-style:normal;color:var(--gold2)}
+.hero h2 em{font-style:normal;color:#ffb3b5}
 .hero p{margin:0;font-size:14px;opacity:.92;max-width:300px}
 .cta{display:flex;gap:10px}
 .cta .btn{flex:1}
 .btn{min-height:52px;border-radius:999px;border:0;background:var(--g);color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none;padding:0 16px}
-.btn.gold{background:var(--gold);color:#1b1400;box-shadow:0 5px 0 #b98410}
-.btn.gold:active{transform:translateY(3px);box-shadow:0 2px 0 #b98410}
+.btn.gold{background:var(--gold);color:var(--goldink,#1b1400);box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.btn.gold:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
 .btn.glass{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.5);color:#fff}
 .btn.o{background:#fff;color:var(--g);border:1.5px solid var(--g)}
 .btn.dark{background:#1d2b30}
@@ -146,7 +149,7 @@ textarea.field{padding:12px 14px;min-height:80px}
 <script>
 (() => {
 const C = window.AGENCY, $ = id => document.getElementById(id);
-if (C.COLORS) { const r = document.documentElement.style; if (C.COLORS.main) { r.setProperty('--g', C.COLORS.main); r.setProperty('--g2', C.COLORS.main2 || C.COLORS.main); r.setProperty('--g3', C.COLORS.main3 || C.COLORS.main); } if (C.COLORS.light) r.setProperty('--gs', C.COLORS.light); if (C.COLORS.accent) { r.setProperty('--gold', C.COLORS.accent); r.setProperty('--gold2', C.COLORS.accent2 || C.COLORS.accent); } }
+if (C.COLORS) { const r = document.documentElement.style; if (C.COLORS.main) { r.setProperty('--g', C.COLORS.main); r.setProperty('--g2', C.COLORS.main2 || C.COLORS.main); r.setProperty('--g3', C.COLORS.main3 || C.COLORS.main); } if (C.COLORS.light) r.setProperty('--gs', C.COLORS.light); if (C.COLORS.accent) { r.setProperty('--gold', C.COLORS.accent); r.setProperty('--gold2', C.COLORS.accent2 || C.COLORS.accent); } if (C.COLORS.accentInk) r.setProperty('--goldink', C.COLORS.accentInk); }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const IC = {
   back: 'M15 18l-6-6 6-6', home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', brief: 'M4 8h16v12H4zM9 8V5h6v3M4 13h16',
@@ -191,8 +194,8 @@ const PAGES = {
   home() {
     const jobs = allJobs().filter(openJ), countries = [...new Set(jobs.map(j => j.country))];
     return { hero: true, body:
-      `<section class="hero"><span class="sun"></span><svg class="dunes" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q80 20 170 55 T400 40 V90 H0Z" fill="rgba(242,182,50,.35)"/><path d="M0 75 Q120 45 230 72 T400 62 V90 H0Z" fill="rgba(255,255,255,.12)"/></svg>` +
-      `<div class="brand">${C.LOGO ? `<img class="mark" src="${esc(C.LOGO)}" alt="" style="object-fit:contain;padding:3px">` : '<span class="mark">A</span>'}<b>${esc(C.SHORT)}<small>${esc(C.NAME)}</small></b>${C.SAMPLE ? '<span class="tag">Sample</span>' : ''}</div>` +
+      `<section class="hero"><span class="sun"></span><svg class="dunes" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q80 20 170 55 T400 40 V90 H0Z" fill="rgba(255,255,255,.08)"/><path d="M0 75 Q120 45 230 72 T400 62 V90 H0Z" fill="rgba(255,255,255,.12)"/></svg>` +
+      (C.LOGO ? `<div class="logobar"><img src="${esc(C.LOGO)}" alt="${esc(C.NAME)}">${C.SAMPLE ? '<span class="tag">Sample</span>' : ''}</div>` : `<div class="brand"><span class="mark">A</span><b>${esc(C.SHORT)}<small>${esc(C.NAME)}</small></b>${C.SAMPLE ? '<span class="tag">Sample</span>' : ''}</div>`) +
       `<h2>Your career in the<br><em>Middle East</em> starts here.</h2><p>Hotels, construction, healthcare, transport, domestic, office and many more jobs in the Gulf. Apply and send your documents from your phone.</p>` +
       `<div class="cta"><button class="btn gold" data-a="go" data-v="apply">Apply now</button></div></section>` +
       `<div class="stats"><div class="stat"><b>${jobs.length}</b><small>Open jobs</small></div><div class="stat"><b>${countries.length}</b><small>Countries</small></div><div class="stat"><b>Free</b><small>To apply</small></div></div>` +
@@ -205,7 +208,7 @@ const PAGES = {
       `<button class="tile" data-a="go" data-v="tips"><i>${ic('shield')}</i><span><b>Travel tips</b><small>Before you go</small></span></button>` +
       `<button class="tile" data-a="go" data-v="contact"><i>${ic('phone')}</i><span><b>About & contact</b><small>Call or WhatsApp</small></span></button></div>` +
       `<div class="sh"><h3>How it works</h3></div><div class="steps">${[['Apply and send documents', 'A short form and your CV, passport and photo'], ['Interview', 'We call you'], ['Medical, contract and visa', 'Approved clinic and a written contract'], ['Travel', 'Start your new job']].map((s, i) => `<div class="step"><i>${i + 1}</i><span><b>${s[0]}</b><small>${s[1]}</small></span></div>`).join('')}</div>` +
-      `<button class="staffbtn" data-a="go" data-v="staff">${ic('lock', 16)}Alsana staff</button>` };
+      `<button class="staffbtn" data-a="go" data-v="staff">${ic('lock', 16)}${esc(C.SHORT)} staff</button>` };
   },
   jobs(r) {
     const l = allJobs().filter(j => openJ(j) && (!r.cat || j.cat === r.cat) && (!r.country || j.country === r.country));
@@ -252,13 +255,13 @@ const PAGES = {
     return { title: 'Travel tips', body: `<span class="grp">Do</span><div class="card">${Y.map(x => `<div class="li"><i>✓</i><span>${esc(x)}</span></div>`).join('')}</div><span class="grp" style="color:var(--red)">Never</span><div class="card">${N.map(x => `<div class="li no"><i>✕</i><span>${esc(x)}</span></div>`).join('')}</div>` };
   },
   contact() {
-    const R = [['phone', 'Call us', C.PHONE, 'tel:' + C.PHONE], ['send', 'WhatsApp', '+' + C.WHATSAPP, 'https://wa.me/' + C.WHATSAPP], ['mail', 'Email', C.EMAIL, 'mailto:' + C.EMAIL], ['web', 'Website', C.WEBSITE.replace(/^https?:\/\//, ''), C.WEBSITE], ['brief', 'Facebook', 'Alsana General Agencies', C.FACEBOOK]];
+    const R = [['phone', 'Call us', C.PHONE, 'tel:' + C.PHONE], ['send', 'WhatsApp', '+' + C.WHATSAPP, 'https://wa.me/' + C.WHATSAPP], ['mail', 'Email', C.EMAIL, 'mailto:' + C.EMAIL], ['web', 'Website', C.WEBSITE.replace(/^https?:\/\//, ''), C.WEBSITE], ['brief', 'Facebook', C.NAME, C.FACEBOOK]];
     return { title: 'About & contact', body: `<div class="hd"><h2 style="font-size:19px">${esc(C.NAME)}</h2><p style="margin:0;font-size:14px;color:#2f4144">We connect skilled, semi-skilled and unskilled workers from East Africa with employers in the Middle East, in hotels, construction, healthcare, transport, domestic work, retail, factories, offices and more.</p></div>${C.LICENSED ? `<div class="card"><div class="kv"><span>NEA licence no.</span><b>${esc(C.LICENCE_NO)}</b></div></div>` : ''}<div class="card">${R.map(([i, a, b, u]) => `<a class="row" href="${esc(u)}" target="_blank" rel="noopener" style="align-items:center"><span class="lg">${ic(i)}</span><span class="rt"><span class="t">${a}</span><span class="m">${esc(b)}</span></span><span style="color:#9fb0ad">${ic('ext', 16)}</span></a>`).join('')}</div><span class="note">${esc(C.ADDRESS)}</span>` };
   },
 
   /* ---------- Staff area (sample) ---------- */
   staff() {
-    if (!staffIn) return { title: 'Alsana staff', staff: true, body: `<div class="lock"><i>${ic('lock', 32)}</i><h2 style="margin:0">Staff only</h2><span class="note">Enter the 4-digit staff PIN.</span><div class="pin">${[0, 1, 2, 3].map(i => `<input id="p${i}" inputmode="numeric" maxlength="1" type="password" aria-label="PIN digit ${i + 1}">`).join('')}</div><div id="ferr" class="err" hidden></div>${C.SAMPLE ? `<span class="note">Sample PIN: ${esc(C.STAFF_PIN)}</span>` : ''}</div>`,
+    if (!staffIn) return { title: C.SHORT + ' staff', staff: true, body: `<div class="lock"><i>${ic('lock', 32)}</i><h2 style="margin:0">Staff only</h2><span class="note">Enter the 4-digit staff PIN.</span><div class="pin">${[0, 1, 2, 3].map(i => `<input id="p${i}" inputmode="numeric" maxlength="1" type="password" aria-label="PIN digit ${i + 1}">`).join('')}</div><div id="ferr" class="err" hidden></div>${C.SAMPLE ? `<span class="note">Sample PIN: ${esc(C.STAFF_PIN)}</span>` : ''}</div>`,
       foot: `<button class="btn dark" data-a="login">Open staff area</button>`, after: () => { const ps = [0, 1, 2, 3].map(i => $('p' + i)); ps.forEach((p, i) => p.oninput = () => { if (p.value && ps[i + 1]) ps[i + 1].focus(); if (i === 3 && p.value) A.login(); }); ps[0].focus(); } };
     const apps = SAMPLE_APPS, nd = apps.filter(a => a.docs.length >= 5).length;
     return { title: 'Staff area', staff: true, right: `<button class="ib" data-a="logout" aria-label="Log out">${ic('out', 18)}</button>`, body:
