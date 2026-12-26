@@ -1,11 +1,150 @@
 {
-  "updated": "2026-12-26",
-  "sample": true,
-  "jobs": [
-    {"id": "d1", "cat": "Drivers", "title": "Heavy truck driver", "country": "Saudi Arabia", "pay": "SAR 2,500 a month", "months": 24, "posts": 10, "closes": "2027-02-28", "needs": "Valid Class CE licence, 3 years experience, age 25–45", "benefits": "Free housing, transport and medical cover"},
-    {"id": "d2", "cat": "Drivers", "title": "Light vehicle driver", "country": "Qatar", "pay": "QAR 1,800 a month", "months": 24, "posts": 6, "closes": "2027-02-15", "needs": "Valid Class B licence, 2 years experience, basic English", "benefits": "Housing and food allowance"},
-    {"id": "s1", "cat": "Security", "title": "Security guard", "country": "United Arab Emirates", "pay": "AED 1,600 a month", "months": 24, "posts": 20, "closes": "2027-03-10", "needs": "KCSE, height 5'7\" and above, fit, no criminal record", "benefits": "Housing, uniform and medical cover"},
-    {"id": "h1", "cat": "Hospitality", "title": "Hotel housekeeper", "country": "Qatar", "pay": "QAR 1,500 a month", "months": 24, "posts": 15, "closes": "2027-02-20", "needs": "1 year hotel experience, good English", "benefits": "Free food, housing and transport"},
-    {"id": "h2", "cat": "Hospitality", "title": "Waiter or waitress", "country": "Oman", "pay": "OMR 150 a month", "months": 24, "posts": 8, "closes": "2027-03-01", "needs": "Certificate in food and beverage service, 1 year experience", "benefits": "Housing and meals"}
-  ]
+ "updated": "2026-12-26",
+ "sample": true,
+ "jobs": [
+  {
+   "id": "h1",
+   "cat": "Hospitality",
+   "title": "Hotel housekeeper",
+   "country": "Qatar",
+   "pay": "QAR 1,500 a month",
+   "months": 24,
+   "posts": 15,
+   "closes": "2027-02-20",
+   "needs": "1 year hotel experience, good English",
+   "benefits": "Free food, housing and transport"
+  },
+  {
+   "id": "h2",
+   "cat": "Hospitality",
+   "title": "Commis chef",
+   "country": "United Arab Emirates",
+   "pay": "AED 2,000 a month",
+   "months": 24,
+   "posts": 6,
+   "closes": "2027-03-01",
+   "needs": "Certificate in food production, 2 years experience",
+   "benefits": "Housing, meals, medical cover"
+  },
+  {
+   "id": "c1",
+   "cat": "Construction",
+   "title": "Steel fixer",
+   "country": "Saudi Arabia",
+   "pay": "SAR 1,800 a month",
+   "months": 24,
+   "posts": 30,
+   "closes": "2027-02-28",
+   "needs": "Trade test certificate, 2 years site experience",
+   "benefits": "Housing, transport, overtime pay"
+  },
+  {
+   "id": "c2",
+   "cat": "Construction",
+   "title": "Electrician",
+   "country": "Qatar",
+   "pay": "QAR 2,200 a month",
+   "months": 24,
+   "posts": 10,
+   "closes": "2027-03-05",
+   "needs": "Electrical installation certificate, 3 years experience",
+   "benefits": "Housing and transport"
+  },
+  {
+   "id": "d1",
+   "cat": "Drivers & transport",
+   "title": "Heavy truck driver",
+   "country": "Saudi Arabia",
+   "pay": "SAR 2,500 a month",
+   "months": 24,
+   "posts": 10,
+   "closes": "2027-02-28",
+   "needs": "Valid Class CE licence, 3 years experience, age 25–45",
+   "benefits": "Free housing, transport and medical cover"
+  },
+  {
+   "id": "m1",
+   "cat": "Healthcare",
+   "title": "Caregiver for the elderly",
+   "country": "Kuwait",
+   "pay": "KWD 180 a month",
+   "months": 24,
+   "posts": 8,
+   "closes": "2027-02-25",
+   "needs": "Caregiving certificate, 1 year experience",
+   "benefits": "Live-in housing, food, medical cover"
+  },
+  {
+   "id": "w1",
+   "cat": "Domestic work",
+   "title": "House help",
+   "country": "Oman",
+   "pay": "OMR 120 a month",
+   "months": 24,
+   "posts": 20,
+   "closes": "2027-03-10",
+   "needs": "Age 24–40, basic English or Arabic",
+   "benefits": "Live-in housing, food, return ticket"
+  },
+  {
+   "id": "s1",
+   "cat": "Security",
+   "title": "Security guard",
+   "country": "United Arab Emirates",
+   "pay": "AED 1,600 a month",
+   "months": 24,
+   "posts": 20,
+   "closes": "2027-03-10",
+   "needs": "KCSE, fit, no criminal record",
+   "benefits": "Housing, uniform and medical cover"
+  },
+  {
+   "id": "r1",
+   "cat": "Retail & sales",
+   "title": "Supermarket cashier",
+   "country": "Bahrain",
+   "pay": "BHD 180 a month",
+   "months": 24,
+   "posts": 12,
+   "closes": "2027-02-18",
+   "needs": "KCSE, good English, 1 year experience",
+   "benefits": "Housing and transport"
+  },
+  {
+   "id": "f1",
+   "cat": "Factory & warehouse",
+   "title": "Forklift operator",
+   "country": "United Arab Emirates",
+   "pay": "AED 1,900 a month",
+   "months": 24,
+   "posts": 8,
+   "closes": "2027-03-02",
+   "needs": "Forklift certificate, 2 years experience",
+   "benefits": "Housing and transport"
+  },
+  {
+   "id": "o1",
+   "cat": "Office & IT",
+   "title": "Receptionist",
+   "country": "Qatar",
+   "pay": "QAR 2,500 a month",
+   "months": 24,
+   "posts": 3,
+   "closes": "2027-02-22",
+   "needs": "Diploma, good English, computer skills",
+   "benefits": "Housing allowance, medical cover"
+  },
+  {
+   "id": "k1",
+   "cat": "Cleaning",
+   "title": "Hospital cleaner",
+   "country": "Saudi Arabia",
+   "pay": "SAR 1,300 a month",
+   "months": 24,
+   "posts": 25,
+   "closes": "2027-03-08",
+   "needs": "Age 22–40, fit",
+   "benefits": "Housing, food, transport"
+  }
+ ]
 }
