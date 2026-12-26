@@ -5,6 +5,8 @@ window.AGENCY = {
   TAGLINE: "Work in the Middle East, the safe way",
   // Trial mode stays ON until NEA confirms a valid licence on neaims.go.ke
   LICENSED: false,
+  STAFF_PIN: "2580",            // sample staff PIN; change it before giving the app to real staff
+  SAMPLE: true,                 // shows a small "Sample" tag; set false when the agency goes live
   LICENCE_NO: "PVT/2016/005026",
   LICENCE_EXPIRES: "",          // fill in the new expiry date when renewed, e.g. "2027-12-31"
   PHONE: "+254716365308",
