@@ -1,0 +1,46 @@
+name: Build Alsana trial app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "agency-app/**"
+      - ".github/workflows/build-agency-apk.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: agency-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install
+        run: npm install
+      - name: Make the Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+      - name: Use a fixed test key so new versions install over old ones
+        run: |
+          mkdir -p ~/.android
+          cp ../android/app/jobzako-test.keystore ~/.android/debug.keystore
+      - name: Build the APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: Upload the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Alsana-trial-apk
+          path: agency-app/android/app/build/outputs/apk/debug/app-debug.apk

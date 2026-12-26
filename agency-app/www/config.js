@@ -1,0 +1,17 @@
+/* Alsana app settings. Change these, push, and the app updates. */
+window.AGENCY = {
+  NAME: "Alsana General Agencies",
+  SHORT: "Alsana",
+  TAGLINE: "Work in the Middle East, the safe way",
+  // Trial mode stays ON until NEA confirms a valid licence on neaims.go.ke
+  LICENSED: false,
+  LICENCE_NO: "PVT/2016/005026",
+  LICENCE_EXPIRES: "",          // fill in the new expiry date when renewed, e.g. "2027-12-31"
+  PHONE: "+254716365308",
+  WHATSAPP: "254716365308",
+  EMAIL: "info@alsanaagencies.com",
+  WEBSITE: "https://alsanaagencies.com",
+  FACEBOOK: "http://www.facebook.com/Alsana-General-Agencies-",
+  ADDRESS: "P.O. Box 98557 - 80100",
+  JOBS_URL: "https://raw.githubusercontent.com/lamakenya72/JobZako/main/agency-app/www/jobs.json"
+};

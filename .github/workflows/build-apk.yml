@@ -6,6 +6,8 @@ on:
     paths-ignore:
       - "www/data/**"
       - "updater/**"
+      - "agency-app/**"
+      - ".github/workflows/build-agency-apk.yml"
   workflow_dispatch:
 
 jobs:

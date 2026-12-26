@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-26",
+  "sample": true,
+  "jobs": [
+    {"id": "d1", "cat": "Drivers", "title": "Heavy truck driver", "country": "Saudi Arabia", "pay": "SAR 2,500 a month", "months": 24, "posts": 10, "closes": "2027-02-28", "needs": "Valid Class CE licence, 3 years experience, age 25–45", "benefits": "Free housing, transport and medical cover"},
+    {"id": "d2", "cat": "Drivers", "title": "Light vehicle driver", "country": "Qatar", "pay": "QAR 1,800 a month", "months": 24, "posts": 6, "closes": "2027-02-15", "needs": "Valid Class B licence, 2 years experience, basic English", "benefits": "Housing and food allowance"},
+    {"id": "s1", "cat": "Security", "title": "Security guard", "country": "United Arab Emirates", "pay": "AED 1,600 a month", "months": 24, "posts": 20, "closes": "2027-03-10", "needs": "KCSE, height 5'7\" and above, fit, no criminal record", "benefits": "Housing, uniform and medical cover"},
+    {"id": "h1", "cat": "Hospitality", "title": "Hotel housekeeper", "country": "Qatar", "pay": "QAR 1,500 a month", "months": 24, "posts": 15, "closes": "2027-02-20", "needs": "1 year hotel experience, good English", "benefits": "Free food, housing and transport"},
+    {"id": "h2", "cat": "Hospitality", "title": "Waiter or waitress", "country": "Oman", "pay": "OMR 150 a month", "months": 24, "posts": 8, "closes": "2027-03-01", "needs": "Certificate in food and beverage service, 1 year experience", "benefits": "Housing and meals"}
+  ]
+}

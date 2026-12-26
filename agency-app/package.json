@@ -1,0 +1,12 @@
+{
+  "name": "alsana-agency-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Trial app for Alsana General Agencies (goes live only with a valid NEA licence)",
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  }
+}

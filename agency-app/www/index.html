@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5d4b">
+<title>Alsana Agencies</title>
+<style>
+:root{--g:#0b5d4b;--g2:#0e7a62;--gs:#e4f4ef;--gold:#f2b632;--ink:#122023;--mute:#5a6b6e;--line:#e3e9e8;--bg:#f4f7f6;--red:#b3261e;--redbg:#fdecea;--amb:#7a4f00;--ambbg:#fff4d8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+.top{flex:none;background:var(--g);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px}
+.top h1{margin:0;font-size:19px;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;padding:0}
+.main{flex:1;overflow-y:auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:12px}
+.hero{background:var(--g);color:#fff;margin:-14px -16px 0;padding:calc(env(safe-area-inset-top) + 20px) 20px 24px;border-radius:0 0 28px 28px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.hero::before{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:var(--g2)}
+.hero::after{content:"";position:absolute;right:40px;bottom:-40px;width:110px;height:110px;border-radius:50%;background:rgba(242,182,50,.25)}
+.hero>*{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:44px;height:44px;border-radius:14px;background:var(--gold);color:var(--g);font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+.brand b{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.brand small{display:block;font-size:12px;opacity:.85;font-weight:600}
+.hero h2{margin:6px 0 0;font-size:28px;line-height:1.1;letter-spacing:-.03em}
+.hero h2 em{font-style:normal;color:var(--gold)}
+.lic{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:600;flex:none;width:100%;text-align:left;border:0}
+.lic.trial{background:var(--ambbg);color:var(--amb);border:1px solid #f1d79a}
+.lic.ok{background:var(--gs);color:var(--g);border:1px solid #bfe3d8}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:8px;text-align:left;min-height:118px}
+.tile i{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-style:normal;background:var(--gs);color:var(--g)}
+.tile b{font-size:16px;font-weight:800}
+.tile small{font-size:12px;color:var(--mute);margin-top:-4px}
+.tile.big{grid-column:1/-1;background:var(--g);color:#fff;border:0;min-height:0;flex-direction:row;align-items:center}
+.tile.big i{background:var(--gold);color:var(--g)}
+.tile.big small{color:#d6efe7;margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;flex:none}
+.row{display:flex;gap:12px;padding:14px;align-items:flex-start;width:100%;background:none;border:0;text-align:left;text-decoration:none;color:inherit}
+.row+.row{border-top:1px solid #eef2f1}
+.lg{width:42px;height:42px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--gs);color:var(--g)}
+.rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.t{font-size:15px;font-weight:700}
+.m{font-size:13px;color:var(--mute)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.b{padding:3px 9px;border-radius:7px;font-size:12px;font-weight:700;background:#eef2f1;color:#2f4144}
+.b.g{background:var(--gs);color:var(--g)}.b.y{background:var(--ambbg);color:var(--amb)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none;flex:none}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:12px 14px;font-size:14px}
+.kv+.kv{border-top:1px solid #eef2f1}
+.kv span{color:var(--mute)}.kv b{text-align:right}
+.btn{min-height:52px;border-radius:999px;border:0;background:var(--g);color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none}
+.btn.o{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.foot{flex:none;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
+.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#2f4144;flex:none}
+.field{min-height:48px;border-radius:12px;border:1px solid #cfdad8;background:#fff;padding:0 14px;font-size:15px;font-weight:500;width:100%}
+textarea.field{padding:12px 14px;min-height:80px}
+.check{display:flex;gap:10px;font-size:14px;align-items:flex-start;flex:none}
+.check input{width:22px;height:22px;margin:0;accent-color:var(--g);flex:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{background:var(--redbg);color:var(--red);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.li{display:flex;gap:10px;padding:12px 14px;font-size:14px;align-items:flex-start}
+.li+.li{border-top:1px solid #eef2f1}
+.li i{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:900;background:var(--gs);color:var(--g)}
+.li.no i{background:var(--redbg);color:var(--red)}
+.grp{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--g);text-transform:uppercase;margin-top:4px}
+.note{font-size:13px;color:var(--mute)}
+.hd{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.hd h2{margin:0;font-size:22px;letter-spacing:-.02em}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;font-size:14px;font-weight:600;text-align:center;z-index:9}
+.foot-note{font-size:12px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" hidden></div>
+<script src="config.js"></script>
+<script>
+(() => {
+const C = window.AGENCY, $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const IC = {
+  back: 'M15 18l-6-6 6-6', home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', brief: 'M4 8h16v12H4zM9 8V5h6v3M4 13h16',
+  form: 'M7 3h10v18H7zM10 8h4M10 12h4M10 16h2', list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01', shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01', phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
+  car: 'M5 16h14l-1.5-6h-11zM7 16v2M17 16v2M7 13h.01M17 13h.01', guard: 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z', hotel: 'M3 21V8l9-5 9 5v13M9 21v-6h6v6',
+  chev: 'M9 18l6-6-6-6', ext: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', mail: 'M3 6h18v12H3zM3 7l9 6 9-6', web: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18'
+};
+const ic = (k, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+const CATS = [['Drivers', 'car', 'Heavy truck, bus and light vehicle drivers'], ['Security', 'guard', 'Guards and security officers'], ['Hospitality', 'hotel', 'Hotels, restaurants and catering']];
+let JOBS = { jobs: [], sample: true };
+let stack = [{ p: 'home' }];
+const cur = () => stack[stack.length - 1];
+const go = (p, a = {}) => { stack.push({ p, ...a }); render(); };
+const back = () => { if (stack.length > 1) { stack.pop(); render(); return true; } return false; };
+const App = window.Capacitor?.Plugins?.App;
+if (App) App.addListener('backButton', () => { if (!back()) App.exitApp(); });
+const fmt = s => { if (!s) return ''; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const openJ = j => !j.closes || new Date(j.closes) >= new Date(new Date().toDateString());
+
+function licBox() {
+  return C.LICENSED
+    ? `<button class="lic ok" data-a="go" data-v="about">${ic('shield')}<span>NEA licence ${esc(C.LICENCE_NO)} valid${C.LICENCE_EXPIRES ? ' until ' + esc(fmt(C.LICENCE_EXPIRES)) : ''}. Tap to check it yourself.</span></button>`
+    : `<button class="lic trial" data-a="go" data-v="about">${ic('info')}<span><b>Trial version.</b> Licence renewal in progress, so we are not recruiting yet. You can register your interest for free.</span></button>`;
+}
+const PAGES = {
+  home() {
+    return { hero: true, body:
+      `<section class="hero"><div class="brand"><span class="mark">A</span><b>${esc(C.SHORT)}<small>${esc(C.NAME)}</small></b></div><h2>${esc(C.TAGLINE.split(',')[0])},<br><em>${esc(C.TAGLINE.split(',').slice(1).join(',').trim() || 'the safe way')}.</em></h2></section>` +
+      licBox() +
+      `<div class="tiles"><button class="tile big" data-a="go" data-v="apply"><i>${ic('form')}</i><span><b>${C.LICENSED ? 'Apply now' : 'Register interest'}</b><br><small>Free. Takes 2 minutes.</small></span></button>` +
+      `<button class="tile" data-a="go" data-v="jobs"><i>${ic('brief')}</i><b>Jobs</b><small>${JOBS.jobs.filter(openJ).length} openings</small></button>` +
+      `<button class="tile" data-a="go" data-v="req"><i>${ic('list')}</i><b>Requirements</b><small>Documents you need</small></button>` +
+      `<button class="tile" data-a="go" data-v="safe"><i style="background:#fff4d8;color:#7a4f00">${ic('shield')}</i><b>Stay safe</b><small>Fees and fraud</small></button>` +
+      `<button class="tile" data-a="go" data-v="about"><i>${ic('info')}</i><b>About us</b><small>Licence and company</small></button>` +
+      `<button class="tile" data-a="go" data-v="contact" style="grid-column:1/-1;flex-direction:row;align-items:center;min-height:0"><i>${ic('phone')}</i><span><b>Contact us</b><br><small>Call, WhatsApp, email</small></span></button></div>` +
+      `<p class="foot-note">Licence status can be checked at neaims.go.ke</p>` };
+  },
+  jobs(r) {
+    const l = JOBS.jobs.filter(j => openJ(j) && (!r.cat || j.cat === r.cat));
+    return { title: 'Jobs', body:
+      (JOBS.sample ? `<div class="lic trial">${ic('info')}<span>These are sample jobs for the trial app. Real jobs will show when the licence is confirmed.</span></div>` : '') +
+      `<div class="chips"><button class="chip" data-a="cat" data-v="" aria-pressed="${!r.cat}">All</button>${CATS.map(c => `<button class="chip" data-a="cat" data-v="${c[0]}" aria-pressed="${r.cat === c[0]}">${c[0]}</button>`).join('')}</div>` +
+      (l.length ? `<div class="card">${l.map(j => `<button class="row" data-a="job" data-v="${esc(j.id)}"><span class="lg">${ic((CATS.find(c => c[0] === j.cat) || CATS[0])[1])}</span><span class="rt"><span class="t">${esc(j.title)}</span><span class="m">${esc(j.country)} · ${esc(j.pay)}</span><span class="meta"><span class="b g">${esc(j.cat)}</span>${j.posts ? `<span class="b">${esc(j.posts)} posts</span>` : ''}${j.closes ? `<span class="b y">Closes ${esc(fmt(j.closes))}</span>` : ''}</span></span><span style="color:#9fb0ad;align-self:center">${ic('chev', 18)}</span></button>`).join('')}</div>` : `<div class="hd"><span class="note">No openings in this category right now. Register your interest and we will contact you.</span></div>`) };
+  },
+  job(r) {
+    const j = JOBS.jobs.find(x => x.id === r.id); if (!j) return { title: '', body: '' };
+    return { title: 'Job details', body:
+      `<div class="hd"><span class="b g" style="align-self:flex-start">${esc(j.cat)}</span><h2>${esc(j.title)}</h2><span class="m">${esc(j.country)}</span></div>` +
+      `<div class="card">${[['Pay', j.pay], ['Contract', j.months && j.months + ' months'], ['Posts', j.posts], ['Closes', j.closes && fmt(j.closes)], ['You need', j.needs], ['Benefits', j.benefits]].filter(x => x[1]).map(([a, b]) => `<div class="kv"><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>` +
+      `<div class="lic trial" style="background:#fff;color:#2f4144;border:1px solid var(--line)">${ic('shield')}<span>You will get a written contract to read before you pay anything. The contract must be attested by the State Department for Labour.</span></div>`,
+      foot: `<button class="btn" data-a="go" data-v="apply" data-job="${esc(j.id)}">${C.LICENSED ? 'Apply for this job' : 'Register interest'}</button>` };
+  },
+  apply(r) {
+    const j = JOBS.jobs.find(x => x.id === r.job);
+    const opt = (xs, v) => xs.map(x => `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('');
+    return { title: C.LICENSED ? 'Apply' : 'Register interest', body:
+      (C.LICENSED ? '' : `<div class="lic trial">${ic('info')}<span>Trial: we are collecting interest only. No payment and no documents are needed now.</span></div>`) +
+      `<label class="f">Full name<input class="field" id="a1" autocomplete="name"></label>` +
+      `<div class="g2"><label class="f">Phone<input class="field" id="a2" type="tel" inputmode="tel"></label><label class="f">County<input class="field" id="a3"></label></div>` +
+      `<label class="f">Job you want<select class="field" id="a4">${opt(['Drivers', 'Security', 'Hospitality', 'Other'], j ? j.cat : '')}</select></label>` +
+      (j ? `<span class="note">For: ${esc(j.title)}, ${esc(j.country)}</span>` : '') +
+      `<div class="g2"><label class="f">Years of experience<input class="field" id="a5" type="number" min="0" inputmode="numeric"></label><label class="f">Passport<select class="field" id="a6">${opt(['No', 'Yes, valid', 'Applying'])}</select></label></div>` +
+      `<label class="f">Age<input class="field" id="a7" type="number" min="18" max="60" inputmode="numeric"></label>` +
+      `<label class="f">Anything else (licences, languages)<textarea class="field" id="a8" rows="3"></textarea></label>` +
+      `<label class="check"><input type="checkbox" id="a9"><span>I am 18 or over and agree that ${esc(C.SHORT)} can contact me about jobs.</span></label><div id="ferr" class="err" hidden></div>`,
+      foot: `<button class="btn" data-a="send" data-v="${esc(j ? j.title + ', ' + j.country : '')}">Send on WhatsApp</button>` };
+  },
+  req() {
+    const L = ['Valid passport (copy only, never the original)', 'Two passport photos', 'CV or a short summary of your work', 'Recommendation letter from a past employer', 'Academic certificates', 'Driving licence (for drivers)', 'Certificate of good conduct', 'Medical check at an approved clinic'];
+    return { title: 'Requirements', body: `<span class="note">You will need these when the job is confirmed. Keep your originals with you.</span><div class="card">${L.map(x => `<div class="li"><i>✓</i><span>${esc(x)}</span></div>`).join('')}</div>` };
+  },
+  safe() {
+    const Y = ['Check our licence on neaims.go.ke before you pay anything', 'Get a written contract and read it first', 'Have your contract attested by the State Department for Labour', 'Pay only to the company account and get a receipt'];
+    const N = ['Never pay to a personal M-Pesa number', 'Never travel on a tourist or visit visa for work', 'Never give your original passport to anyone', 'No agency can guarantee a job'];
+    return { title: 'Stay safe', body: `<span class="grp">Do</span><div class="card">${Y.map(x => `<div class="li"><i>✓</i><span>${esc(x)}</span></div>`).join('')}</div><span class="grp" style="color:var(--red)">Never</span><div class="card">${N.map(x => `<div class="li no"><i>✕</i><span>${esc(x)}</span></div>`).join('')}</div>` +
+      `<a class="btn o" href="https://www.neaims.go.ke" target="_blank" rel="noopener">Check agencies on NEA ${ic('ext', 17)}</a>` };
+  },
+  about() {
+    return { title: 'About us', body: `<div class="hd"><h2>${esc(C.NAME)}</h2><p style="margin:0;font-size:14px;color:#2f4144">We connect skilled, semi-skilled and unskilled workers from East Africa with employers in the Middle East, mainly as drivers, security guards and hospitality staff.</p></div>` +
+      licBox() +
+      `<div class="card"><div class="kv"><span>NEA licence no.</span><b>${esc(C.LICENCE_NO)}</b></div><div class="kv"><span>Status</span><b>${C.LICENSED ? 'Valid' + (C.LICENCE_EXPIRES ? ' to ' + esc(fmt(C.LICENCE_EXPIRES)) : '') : 'Renewal in progress'}</b></div><div class="kv"><span>Address</span><b>${esc(C.ADDRESS)}</b></div></div>` +
+      `<a class="btn o" href="https://www.neaims.go.ke" target="_blank" rel="noopener">Confirm our licence on NEA ${ic('ext', 17)}</a>` };
+  },
+  contact() {
+    const R = [['phone', 'Call us', C.PHONE, 'tel:' + C.PHONE], ['form', 'WhatsApp', '+' + C.WHATSAPP, 'https://wa.me/' + C.WHATSAPP], ['mail', 'Email', C.EMAIL, 'mailto:' + C.EMAIL], ['web', 'Website', C.WEBSITE.replace(/^https?:\/\//, ''), C.WEBSITE], ['brief', 'Facebook', 'Alsana General Agencies', C.FACEBOOK]];
+    return { title: 'Contact us', body: `<div class="card">${R.map(([i, a, b, u]) => `<a class="row" href="${esc(u)}" target="_blank" rel="noopener" style="align-items:center"><span class="lg">${ic(i)}</span><span class="rt"><span class="t">${a}</span><span class="m">${esc(b)}</span></span><span style="color:#9fb0ad">${ic('ext', 16)}</span></a>`).join('')}</div><span class="note">${esc(C.ADDRESS)}</span>` };
+  }
+};
+function render() {
+  const r = cur(), pg = PAGES[r.p](r);
+  $('app').innerHTML = (pg.hero ? '' : `<header class="top"><button class="ib" data-a="back" aria-label="Back">${ic('back')}</button><h1>${esc(pg.title)}</h1><button class="ib" data-a="home" aria-label="Home">${ic('home', 19)}</button></header>`) +
+    `<main class="main" id="main">${pg.body}</main>` + (pg.foot ? `<div class="foot">${pg.foot}</div>` : '');
+  $('main').scrollTop = 0;
+}
+function toast(x) { const t = $('toast'); t.textContent = x; t.hidden = false; setTimeout(() => t.hidden = true, 2800); }
+const val = id => ($(id)?.value || '').trim();
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a, v = el.dataset.v;
+  if (a === 'back') back();
+  else if (a === 'home') { stack = [{ p: 'home' }]; render(); }
+  else if (a === 'go') go(v, el.dataset.job ? { job: el.dataset.job } : {});
+  else if (a === 'job') go('job', { id: v });
+  else if (a === 'cat') { cur().cat = v; render(); }
+  else if (a === 'send') {
+    const err = $('ferr');
+    if (!val('a1') || !val('a2') || !val('a7')) { err.textContent = 'Fill in your name, phone and age.'; err.hidden = false; return; }
+    if (+val('a7') < 18) { err.textContent = 'You must be 18 or over.'; err.hidden = false; return; }
+    if (!$('a9').checked) { err.textContent = 'Tick the box to agree.'; err.hidden = false; return; }
+    const text = `${C.LICENSED ? 'Job application' : 'Interest (trial app)'} – ${C.SHORT}\nName: ${val('a1')}\nPhone: ${val('a2')}\nCounty: ${val('a3') || '-'}\nCategory: ${val('a4')}${v ? '\nJob: ' + v : ''}\nExperience: ${val('a5') || '-'} years\nPassport: ${val('a6')}\nAge: ${val('a7')}\nOther: ${val('a8') || '-'}`;
+    window.open('https://wa.me/' + C.WHATSAPP + '?text=' + encodeURIComponent(text), '_blank');
+    toast('Thank you! Send the WhatsApp message to finish.');
+  }
+});
+render();
+fetch(C.JOBS_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).catch(() => fetch('jobs.json').then(r => r.json())).then(d => { if (d) { JOBS = d; render(); } }).catch(() => {});
+})();
+</script>
+</body>
+</html>
