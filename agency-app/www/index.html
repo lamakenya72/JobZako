@@ -85,6 +85,9 @@ button{cursor:pointer}
 .bigtab em{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--goldink,#fff);display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
 .bigtab.staff{background:linear-gradient(120deg,#1d2b30,#33464d);box-shadow:none}
 .bigtab.staff i{color:var(--gold2)}
+.drop2{border:2px dashed #b9c8d8;border-radius:16px;background:#fff;padding:18px;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;color:var(--g);flex:none}
+.drop2 b{color:var(--ink);font-size:15px}
+.drop2 small{color:var(--mute);font-size:12px}
 .staffbtn{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700;color:var(--mute);background:none;border:1px dashed #c8d3d1;border-radius:14px;padding:12px;width:100%}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;flex:none}
 .row{display:flex;gap:12px;padding:14px;align-items:flex-start;width:100%;background:none;border:0;text-align:left;text-decoration:none;color:inherit}
@@ -274,6 +277,8 @@ const PAGES = {
     const apps = SAMPLE_APPS, nd = apps.filter(a => a.docs.length >= 5).length;
     return { title: 'Staff area', staff: true, right: `<button class="ib" data-a="logout" aria-label="Log out">${ic('out', 18)}</button>`, body:
       `<div class="sgrid" style="grid-template-columns:repeat(3,1fr)"><div class="scard"><b>${apps.length}</b><small>Applications</small></div><div class="scard"><b style="color:var(--g)">${nd}</b><small>Documents complete</small></div><div class="scard"><b style="color:var(--blue)">${allJobs().filter(openJ).length}</b><small>Open jobs</small></div></div>` +
+      `<button class="bigtab" data-a="go" data-v="inbox"><i>${ic('file', 24)}</i><span><b>Workers' documents</b><small>${apps.reduce((n, a) => n + a.docs.length, 0)} files from ${apps.length} workers</small></span><em>${ic('chev', 20)}</em></button>` +
+      `<button class="bigtab staff" data-a="go" data-v="sendout"><i>${ic('up', 24)}</i><span><b>Upload for workers</b><small>Offer letters, contracts, visas, tickets</small></span><em>${ic('chev', 20)}</em></button>` +
       `<div class="g2"><button class="btn dark sm" data-a="go" data-v="postjob">${ic('plus', 18)}Post a job</button><button class="btn o sm" data-a="bulk">${ic('send', 17)}Message all</button></div>` +
       `<div class="sh"><h3>Applications</h3><span class="b y">Sample data</span></div>` +
       `<div class="chips">${['All', 'New', 'Shortlisted', 'Waiting for documents'].map(f => `<button class="chip" data-a="sf" data-v="${f}" aria-pressed="${(cur().sf || 'All') === f}">${f}</button>`).join('')}</div>` +
@@ -287,8 +292,26 @@ const PAGES = {
       `<div class="hd"><span class="b ${a.status === 'New' ? 'bl' : a.status === 'Shortlisted' ? 'g' : 'y'}" style="align-self:flex-start">${a.status}</span><h2>${esc(a.name)}</h2><span class="m">${esc(a.job)} · ${esc(a.county)} · Age ${a.age}</span></div>` +
       `<div class="card">${[['Phone', a.phone], ['Experience', a.exp + ' years'], ['Passport', a.passport], ['Applied', a.date]].map(([x, y]) => `<div class="kv"><span>${x}</span><b>${esc(y)}</b></div>`).join('')}</div>` +
       `<div class="sh"><h3>Documents</h3><span class="note">${a.docs.length} of ${DOCS.length}</span></div><div class="docgrid">${DOCS.map(d => `<div class="dthumb" ${a.docs.includes(d[0]) ? `data-a="viewdoc" data-v="${esc(d[1])}" role="button"` : ''} style="${a.docs.includes(d[0]) ? '' : 'opacity:.4;border-style:dashed'}"><span>${d[3]}</span>${esc(d[1])}${a.docs.includes(d[0]) ? '' : '<small>Missing</small>'}</div>`).join('')}</div>` +
+      (() => { const mine = store.get('sent', []).filter(x => x.to === a.name); return `<div class="sh"><h3>Files from ${esc(C.SHORT)}</h3><span class="note">${mine.length}</span></div>` + (mine.length ? `<div class="card">${mine.map(x => `<div class="row" style="align-items:center"><span class="lg" style="width:38px;height:38px">${ic('file', 18)}</span><span class="rt"><span class="t" style="font-size:14px">${esc(x.type)}</span><span class="m">${esc(x.name)} · ${esc(x.when)}</span></span><span class="b g">Sent</span></div>`).join('')}</div>` : '') + `<button class="btn o sm" data-a="go" data-v="sendout">${ic('up', 17)}Upload a file for ${esc(a.name.split(' ')[0])}</button>`; })() +
       `<span class="note">Sample applicant. Real documents open here in the live version.</span>`,
       foot: `<a class="btn o" href="https://wa.me/254${esc(a.phone.replace(/\s/g, '').replace(/^0/, ''))}" target="_blank" rel="noopener">${ic('send', 18)}WhatsApp</a><button class="btn" data-a="short" data-v="${r.i}">${a.status === 'Shortlisted' ? 'Invite to interview' : 'Shortlist'}</button>` };
+  },
+  inbox(r) {
+    const apps = SAMPLE_APPS.map((a, i) => [a, i]).filter(([a]) => !r.q || (a.name + a.job).toLowerCase().includes(r.q));
+    return { title: "Workers' documents", staff: true, body:
+      `<span class="note">Everything workers have sent. Tap a worker to open their files.</span>` +
+      `<div class="card">${apps.map(([a, i]) => { const miss = DOCS.filter(d => !a.docs.includes(d[0])).map(d => d[1]); return `<button class="row" data-a="app" data-v="${i}"><span class="av" style="background:var(--gs);color:var(--g)">${esc(a.name[0])}</span><span class="rt"><span class="t">${esc(a.name)}</span><span class="m">${esc(a.job)}</span><span class="meta"><span class="b ${a.docs.length >= 6 ? 'g' : 'y'}">${a.docs.length} of ${DOCS.length} files</span>${miss.length ? `<span class="b r">Missing: ${esc(miss.slice(0, 2).join(', '))}${miss.length > 2 ? ' +' + (miss.length - 2) : ''}</span>` : '<span class="b g">Complete</span>'}</span></span><span style="color:#9fb0ad;align-self:center">${ic('chev', 18)}</span></button>`; }).join('')}</div>` +
+      `<p class="foot-note">Sample workers. In the live version, files arrive here from the app.</p>` };
+  },
+  sendout(r) {
+    const sent = store.get('sent', []), opt = xs => xs.map(x => `<option>${esc(x)}</option>`).join('');
+    return { title: 'Upload for workers', staff: true, body:
+      `<label class="f">Worker<select class="field" id="u1">${opt(SAMPLE_APPS.map(a => a.name + ' · ' + a.job))}</select></label>` +
+      `<label class="f">Document type<select class="field" id="u2">${opt(STAFFDOCS)}</select></label>` +
+      `<button class="drop2" data-a="spick">${ic('up', 24)}<b>${staffFile ? esc(staffFile.name) : 'Choose a file'}</b><small>${staffFile ? Math.max(1, Math.round(staffFile.size / 1024)) + ' KB · tap to change' : 'PDF, Word or a photo'}</small></button>` +
+      `<label class="f">Message to the worker (optional)<textarea class="field" id="u3" rows="2" placeholder="Please read, sign and send back by Friday."></textarea></label><div id="ferr" class="err" hidden></div>` +
+      (sent.length ? `<div class="sh"><h3>Sent files</h3><span class="note">${sent.length}</span></div><div class="card">${sent.map(x => `<div class="row" style="align-items:center"><span class="lg" style="width:38px;height:38px">${ic('file', 18)}</span><span class="rt"><span class="t" style="font-size:14px">${esc(x.type)}</span><span class="m">${esc(x.to)} · ${esc(x.name)} · ${esc(x.when)}</span></span><span class="b g">Sent</span></div>`).join('')}</div>` : ''),
+      foot: `<button class="btn dark" data-a="ssend">${ic('send', 18)}Send to worker</button>` };
   },
   postjob() {
     const opt = xs => xs.map(x => `<option>${esc(x)}</option>`).join('');
@@ -302,6 +325,8 @@ const PAGES = {
       foot: `<button class="btn dark" data-a="savejob">Publish job</button>` };
   }
 };
+const STAFFDOCS = ['Offer letter', 'Employment contract', 'Visa', 'Flight ticket', 'Medical form', 'Interview invitation', 'Other'];
+let staffFile = null;
 const SAMPLE_APPS = [
   { name: 'Mary Wanjiku', job: 'Hotel housekeeper, Qatar', county: 'Kiambu', age: 27, phone: '0700 000 001', exp: 3, passport: 'Yes, valid', status: 'New', date: 'Today', docs: ['cv', 'passport', 'photo', 'id', 'certs', 'conduct'] },
   { name: 'Peter Otieno', job: 'Heavy truck driver, Saudi Arabia', county: 'Mombasa', age: 34, phone: '0700 000 002', exp: 8, passport: 'Yes, valid', status: 'Shortlisted', date: 'Yesterday', docs: ['cv', 'passport', 'photo', 'id', 'licence', 'conduct', 'other'] },
@@ -365,6 +390,21 @@ const A = {
   short(v) { const a = SAMPLE_APPS[+v]; if (a.status === 'Shortlisted') { a.status = 'Interview'; toast('Interview invite sent (sample).'); } else { a.status = 'Shortlisted'; toast('Shortlisted (sample).'); } back(); },
   sf(v) { cur().sf = v; render(); },
   bulk() { toast('Sample: in the live version this sends one SMS or WhatsApp to all shortlisted applicants.'); },
+  spick() { picking = '__staff'; const f = $('file'); f.accept = 'image/*,application/pdf,.doc,.docx'; f.value = ''; f.click(); },
+  async ssend(v, el) {
+    if (!staffFile) return ferr('Choose a file first.');
+    const who = val('u1').split(' · ')[0], type = val('u2'), app = SAMPLE_APPS.find(a => a.name === who);
+    const list = store.get('sent', []); list.unshift({ to: who, type, name: staffFile.name, when: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) }); store.set('sent', list);
+    const FS = window.Capacitor?.Plugins?.Filesystem, SH = window.Capacitor?.Plugins?.Share, text = `${C.SHORT}: ${type} for ${who}. ${val('u3')}`.trim();
+    try {
+      if (FS && SH && window.Capacitor.isNativePlatform?.()) {
+        const b = new Uint8Array(await staffFile.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768));
+        const f = await FS.writeFile({ path: `${who} - ${type}${(staffFile.name.match(/\.\w+$/) || [''])[0]}`.replace(/[^\w .-]+/g, ''), data: btoa(s), directory: 'CACHE' });
+        await SH.share({ title: type, text, files: [f.uri], dialogTitle: `Send to ${who} (${app ? app.phone : ''})` });
+      }
+    } catch (e) {}
+    staffFile = null; toast(`${type} sent to ${who}`); render();
+  },
   viewdoc(v) { toast(v + ': in the live version the document opens here.'); },
   savejob() {
     if (!val('j1') || !val('j4')) return ferr('Add the job title and pay.');
@@ -375,6 +415,7 @@ const A = {
 };
 $('file').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f || !picking) return;
+  if (picking === '__staff') { staffFile = f; picking = null; render(); return; }
   if (f.size > 15 * 1024 * 1024) return toast('File is bigger than 15 MB.');
   const v = { name: f.name, size: f.size, type: f.type, blob: f, added: Date.now() };
   await dput(picking, v); myDocs[picking] = v;
