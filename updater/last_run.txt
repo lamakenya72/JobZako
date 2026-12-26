@@ -1,7 +1,7 @@
-Run on 2026-12-25T18:46:16+00:00
+Run on 2026-12-26T03:45:42+00:00
 Counties with a jobs page: 11 of 47
 Ministries and state corporations with a jobs page: 7 of 74
-Companies with a careers page: 10 of 53
+Companies with a careers page: 9 of 52
 OK   PSC Jobs portal: 2 adverts
 FAIL Public Service Commission: HTTPError: 500 Server Error: Internal Server Error for url: https://www.publicservice.go.ke/
 OK   Kisumu County Public Service Board: 14 adverts
@@ -47,13 +47,11 @@ OK   M.P. Shah Hospital: 0 adverts
 OK   M.P. Shah Hospital: 0 adverts
 OK   Kenya Red Cross: 0 adverts
 OK   Kenya Red Cross: 0 adverts
-OK   Standard Group: 1 adverts
-OK   Standard Group: 1 adverts
-Jobs in app: 59
+Jobs in app: 58
 Agency websites checked for social links today: 0 of 0 due
 OK   NEA agency list: 1369 agencies
 Agency websites read for jobs today: 0 of 0 due, 0 adverts found; 102 agency-website jobs in app
-Jobs in app with agency websites: 161
+Jobs in app with agency websites: 160
 Embassy jobs: 9
    U.S. Embassy Nairobi: 0 jobs (https://erajobs.state.gov/dos-era/ken/vacancysearch/searchVacancies.hms -> 0; https://ke.usembassy.gov/embassy/jobs/ -> 0)
    British High Commission Nairobi: 1 jobs (https://fco.tal.net/vx/lang-en-GB/mobile-0/appcentre-ext/brand-2/candidate/jobboard/vacancy/1/adv/ -> 1)

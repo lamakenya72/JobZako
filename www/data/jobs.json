@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T18:46:16+00:00",
+ "updated": "2026-12-26T03:45:42+00:00",
  "jobs": [
   {
    "id": "150824361c12",
@@ -492,19 +492,6 @@
    "county": null,
    "url": "https://wra.go.ke/download/internal-advertisement/",
    "source": "wra.go.ke",
-   "closes": null,
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "047e7c94399f",
-   "auto": true,
-   "sector": "Media",
-   "type": "private",
-   "title": "Courier Logistics",
-   "org": "Standard Group",
-   "county": null,
-   "url": "https://jobs.digger.co.ke/courier-logistics",
-   "source": "jobs.digger.co.ke",
    "closes": null,
    "posted": "2026-12-25"
   },
@@ -2423,51 +2410,9 @@
    "county": "Nairobi",
    "location": "Nairobi",
    "embassy_country": "South Korea",
-   "closes": "2026-12-25",
+   "closes": null,
    "url": "https://overseas.mofa.go.kr/ke-en/brd/m_10538/list.do",
    "source": "overseas.mofa.go.kr",
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "de57028768ec",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Human Resources Officer (Recruitment)",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Human-Resources-Officer-%28Recruitment%29/3142-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "bc4b5d48ca83",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Finance Officer - Certification (AfCFTA) 1",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Finance-Officer-Certification-%28AfCFTA%29-1/3144-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "8a1c79d51fea",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Recruitment Assistant (HRM)",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Recruitment-Assistant-%28HRM%29/3141-en_US",
-   "source": "jobs.au.int",
    "posted": "2026-12-25"
   },
   {
@@ -2499,6 +2444,20 @@
    "posted": "2026-12-25"
   },
   {
+   "id": "4378c6a62058",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Health Economist (Africa CDC)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Health-Economist-%28Africa-CDC%29/3143-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
    "id": "540f9e1442f6",
    "type": "embassy",
    "cat": "embassy",
@@ -2513,16 +2472,44 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "4378c6a62058",
+   "id": "8a1c79d51fea",
    "type": "embassy",
    "cat": "embassy",
-   "title": "Health Economist (Africa CDC)",
+   "title": "Recruitment Assistant (HRM)",
    "org": "African Union",
    "county": null,
    "location": "See advert",
    "embassy_country": "African Union",
    "closes": null,
-   "url": "https://jobs.au.int/job/Health-Economist-%28Africa-CDC%29/3143-en_US",
+   "url": "https://jobs.au.int/job/Recruitment-Assistant-%28HRM%29/3141-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "bc4b5d48ca83",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Finance Officer - Certification (AfCFTA) 1",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Finance-Officer-Certification-%28AfCFTA%29-1/3144-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "de57028768ec",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Human Resources Officer (Recruitment)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Human-Resources-Officer-%28Recruitment%29/3142-en_US",
    "source": "jobs.au.int",
    "posted": "2026-12-25"
   }
