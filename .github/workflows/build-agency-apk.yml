@@ -8,6 +8,9 @@ on:
       - ".github/workflows/build-agency-apk.yml"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -44,3 +47,11 @@ jobs:
         with:
           name: Alsana-trial-apk
           path: agency-app/android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish as a direct download link
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp agency-app/android/app/build/outputs/apk/debug/app-debug.apk Alsana-Agencies.apk
+          gh release view alsana-latest >/dev/null 2>&1 || gh release create alsana-latest --title "Alsana Agencies (latest test version)" --notes "Tap Alsana-Agencies.apk below to download and install. Test version." --prerelease
+          gh release upload alsana-latest Alsana-Agencies.apk --clobber

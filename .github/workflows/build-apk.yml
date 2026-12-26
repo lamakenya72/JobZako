@@ -10,6 +10,9 @@ on:
       - ".github/workflows/build-agency-apk.yml"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,3 +40,11 @@ jobs:
         with:
           name: JobZako-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish as a direct download link
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Job-Zako-Kenya.apk
+          gh release view jobzako-latest >/dev/null 2>&1 || gh release create jobzako-latest --title "Job Zako Kenya (latest test version)" --notes "Tap Job-Zako-Kenya.apk below to download and install. Test version." --prerelease
+          gh release upload jobzako-latest Job-Zako-Kenya.apk --clobber
