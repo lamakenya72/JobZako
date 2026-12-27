@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T03:45:42+00:00",
+ "updated": "2026-12-27T03:51:04+00:00",
  "jobs": [
   {
    "id": "150824361c12",
@@ -10,7 +10,7 @@
    "org": "Bungoma County Government",
    "county": "Bungoma",
    "url": "https://www.bungoma.go.ke/wp-content/uploads/2026/11/Advert_Secretary_CEO_Bungoma_CPSB_2026-1.pdf",
-   "source": "www.bungoma.go.ke",
+   "source": "bungoma.go.ke",
    "closes": null,
    "posted": "2026-12-25"
   },
@@ -2402,17 +2402,59 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "296aabcc7557",
+   "id": "ebaf420549f9",
    "type": "embassy",
    "cat": "embassy",
-   "title": "Vacancy Announcement – KOICA Kenya Office",
-   "org": "Embassy of the Republic of Korea",
+   "title": "27959 - Climate Change Portfolio Manager",
+   "org": "British High Commission Nairobi",
    "county": "Nairobi",
    "location": "Nairobi",
-   "embassy_country": "South Korea",
+   "embassy_country": "United Kingdom",
    "closes": null,
-   "url": "https://overseas.mofa.go.kr/ke-en/brd/m_10538/list.do",
-   "source": "overseas.mofa.go.kr",
+   "url": "https://fco.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-2/candidate/so/pm/4/pl/1/opp/27959-27959-Climate-Change-Portfolio-Manager/en-GB",
+   "source": "fco.tal.net",
+   "posted": "2026-12-27"
+  },
+  {
+   "id": "de57028768ec",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Human Resources Officer (Recruitment)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Human-Resources-Officer-%28Recruitment%29/3142-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "bc4b5d48ca83",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Finance Officer - Certification (AfCFTA) 1",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Finance-Officer-Certification-%28AfCFTA%29-1/3144-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "8a1c79d51fea",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Recruitment Assistant (HRM)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Recruitment-Assistant-%28HRM%29/3141-en_US",
+   "source": "jobs.au.int",
    "posted": "2026-12-25"
   },
   {
@@ -2444,20 +2486,6 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "4378c6a62058",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Health Economist (Africa CDC)",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Health-Economist-%28Africa-CDC%29/3143-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
-  },
-  {
    "id": "540f9e1442f6",
    "type": "embassy",
    "cat": "embassy",
@@ -2472,44 +2500,16 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "8a1c79d51fea",
+   "id": "4378c6a62058",
    "type": "embassy",
    "cat": "embassy",
-   "title": "Recruitment Assistant (HRM)",
+   "title": "Health Economist (Africa CDC)",
    "org": "African Union",
    "county": null,
    "location": "See advert",
    "embassy_country": "African Union",
    "closes": null,
-   "url": "https://jobs.au.int/job/Recruitment-Assistant-%28HRM%29/3141-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "bc4b5d48ca83",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Finance Officer - Certification (AfCFTA) 1",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Finance-Officer-Certification-%28AfCFTA%29-1/3144-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "de57028768ec",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Human Resources Officer (Recruitment)",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Human-Resources-Officer-%28Recruitment%29/3142-en_US",
+   "url": "https://jobs.au.int/job/Health-Economist-%28Africa-CDC%29/3143-en_US",
    "source": "jobs.au.int",
    "posted": "2026-12-25"
   }
