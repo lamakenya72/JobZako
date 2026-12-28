@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T03:51:04+00:00",
+ "updated": "2026-12-28T04:33:06+00:00",
  "jobs": [
   {
    "id": "150824361c12",
@@ -10,7 +10,7 @@
    "org": "Bungoma County Government",
    "county": "Bungoma",
    "url": "https://www.bungoma.go.ke/wp-content/uploads/2026/11/Advert_Secretary_CEO_Bungoma_CPSB_2026-1.pdf",
-   "source": "bungoma.go.ke",
+   "source": "www.bungoma.go.ke",
    "closes": null,
    "posted": "2026-12-25"
   },
@@ -2416,16 +2416,30 @@
    "posted": "2026-12-27"
   },
   {
-   "id": "de57028768ec",
+   "id": "296aabcc7557",
    "type": "embassy",
    "cat": "embassy",
-   "title": "Human Resources Officer (Recruitment)",
+   "title": "Vacancy Announcement – KOICA Kenya Office",
+   "org": "Embassy of the Republic of Korea",
+   "county": "Nairobi",
+   "location": "Nairobi",
+   "embassy_country": "South Korea",
+   "closes": null,
+   "url": "https://overseas.mofa.go.kr/ke-en/brd/m_10538/list.do",
+   "source": "overseas.mofa.go.kr",
+   "posted": "2026-12-28"
+  },
+  {
+   "id": "4e764097f240",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Security Patrol and Intervention Assistant (Africa CDC)",
    "org": "African Union",
    "county": null,
    "location": "See advert",
    "embassy_country": "African Union",
    "closes": null,
-   "url": "https://jobs.au.int/job/Human-Resources-Officer-%28Recruitment%29/3142-en_US",
+   "url": "https://jobs.au.int/job/Security-Patrol-and-Intervention-Assistant-%28Africa-CDC%29/3152-en_US",
    "source": "jobs.au.int",
    "posted": "2026-12-25"
   },
@@ -2444,16 +2458,30 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "8a1c79d51fea",
+   "id": "de57028768ec",
    "type": "embassy",
    "cat": "embassy",
-   "title": "Recruitment Assistant (HRM)",
+   "title": "Human Resources Officer (Recruitment)",
    "org": "African Union",
    "county": null,
    "location": "See advert",
    "embassy_country": "African Union",
    "closes": null,
-   "url": "https://jobs.au.int/job/Recruitment-Assistant-%28HRM%29/3141-en_US",
+   "url": "https://jobs.au.int/job/Human-Resources-Officer-%28Recruitment%29/3142-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "4378c6a62058",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Health Economist (Africa CDC)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Health-Economist-%28Africa-CDC%29/3143-en_US",
    "source": "jobs.au.int",
    "posted": "2026-12-25"
   },
@@ -2472,20 +2500,6 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "4e764097f240",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Security Patrol and Intervention Assistant (Africa CDC)",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Security-Patrol-and-Intervention-Assistant-%28Africa-CDC%29/3152-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
-  },
-  {
    "id": "540f9e1442f6",
    "type": "embassy",
    "cat": "embassy",
@@ -2500,16 +2514,16 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "4378c6a62058",
+   "id": "8a1c79d51fea",
    "type": "embassy",
    "cat": "embassy",
-   "title": "Health Economist (Africa CDC)",
+   "title": "Recruitment Assistant (HRM)",
    "org": "African Union",
    "county": null,
    "location": "See advert",
    "embassy_country": "African Union",
    "closes": null,
-   "url": "https://jobs.au.int/job/Health-Economist-%28Africa-CDC%29/3143-en_US",
+   "url": "https://jobs.au.int/job/Recruitment-Assistant-%28HRM%29/3141-en_US",
    "source": "jobs.au.int",
    "posted": "2026-12-25"
   }
