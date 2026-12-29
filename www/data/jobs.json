@@ -1,6 +1,32 @@
 {
- "updated": "2026-12-28T04:33:06+00:00",
+ "updated": "2026-12-29T05:19:08+00:00",
  "jobs": [
+  {
+   "id": "10935832315e",
+   "auto": true,
+   "sector": null,
+   "type": "state",
+   "title": "Industrial Attachment – Sept – Nov 2026",
+   "org": "Kenya Broadcasting Corporation",
+   "county": null,
+   "url": "https://www.kbc.co.ke/jobs/industrial-attachment-sept-nov-2026/",
+   "source": "www.kbc.co.ke",
+   "closes": null,
+   "posted": "2026-12-29"
+  },
+  {
+   "id": "368e10a65fb5",
+   "auto": true,
+   "sector": null,
+   "type": "state",
+   "title": "KBC Industrial Attachment – Jan – Mar 2026",
+   "org": "Kenya Broadcasting Corporation",
+   "county": null,
+   "url": "https://www.kbc.co.ke/jobs/kbc-industrial-attachment-jan-mar-2026/",
+   "source": "www.kbc.co.ke",
+   "closes": null,
+   "posted": "2026-12-29"
+  },
   {
    "id": "150824361c12",
    "auto": true,
@@ -2458,34 +2484,6 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "de57028768ec",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Human Resources Officer (Recruitment)",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Human-Resources-Officer-%28Recruitment%29/3142-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "4378c6a62058",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Health Economist (Africa CDC)",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Health-Economist-%28Africa-CDC%29/3143-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
-  },
-  {
    "id": "6d74881c1c4f",
    "type": "embassy",
    "cat": "embassy",
@@ -2524,6 +2522,20 @@
    "embassy_country": "African Union",
    "closes": null,
    "url": "https://jobs.au.int/job/Recruitment-Assistant-%28HRM%29/3141-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "de57028768ec",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Human Resources Officer (Recruitment)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Human-Resources-Officer-%28Recruitment%29/3142-en_US",
    "source": "jobs.au.int",
    "posted": "2026-12-25"
   }
