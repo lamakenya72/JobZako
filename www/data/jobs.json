@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T05:19:08+00:00",
+ "updated": "2026-12-30T03:55:09+00:00",
  "jobs": [
   {
    "id": "10935832315e",
@@ -1262,6 +1262,22 @@
    "posted": "2026-12-24"
   },
   {
+   "id": "f798d5b7a42e",
+   "type": "overseas",
+   "title": "Heavy driver",
+   "agency": "2e0b782d07",
+   "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
+   "country": "Kuwait",
+   "closes": null,
+   "pay": 230,
+   "currency": "KWD",
+   "url": "https://averdex.com/current-jobs/",
+   "source": "averdex.com",
+   "from_site": true,
+   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
+   "posted": "2026-12-30"
+  },
+  {
    "id": "da42684e4be7",
    "type": "overseas",
    "title": "Electricians",
@@ -1534,20 +1550,20 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "e1c101051fe3",
+   "id": "2d870c670423",
    "type": "overseas",
-   "title": "Nurse Technician",
+   "title": "Male Bus Drivers",
    "agency": "2e0b782d07",
    "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
-   "country": "Qatar",
+   "country": "United Arab Emirates",
    "closes": null,
-   "pay": 2300,
-   "currency": "QAR",
+   "pay": 105000,
+   "currency": "AED",
    "url": "https://averdex.com/current-jobs/",
    "source": "averdex.com",
    "from_site": true,
    "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-24"
+   "posted": "2026-12-30"
   },
   {
    "id": "111ce60e0291",
@@ -1724,6 +1740,22 @@
    "from_site": true,
    "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
    "posted": "2026-12-24"
+  },
+  {
+   "id": "6f5a20d769b3",
+   "type": "overseas",
+   "title": "Female Housemaids",
+   "agency": "2e0b782d07",
+   "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
+   "country": "Qatar",
+   "closes": null,
+   "pay": 1200,
+   "currency": "QAR",
+   "url": "https://averdex.com/current-jobs/",
+   "source": "averdex.com",
+   "from_site": true,
+   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
+   "posted": "2026-12-30"
   },
   {
    "id": "95c3e065861e",
@@ -2062,38 +2094,6 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "1c702e04152e",
-   "type": "overseas",
-   "title": "SALES MAN / SALES GIRL",
-   "agency": "2e0b782d07",
-   "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
-   "country": "Qatar",
-   "closes": null,
-   "pay": 53000,
-   "currency": "KSH",
-   "url": "https://averdex.com/current-jobs/",
-   "source": "averdex.com",
-   "from_site": true,
-   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-24"
-  },
-  {
-   "id": "ec683380dd47",
-   "type": "overseas",
-   "title": "SUPERMARKET SUPERVISOR",
-   "agency": "2e0b782d07",
-   "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
-   "country": "Qatar",
-   "closes": null,
-   "pay": 78000,
-   "currency": "KSH",
-   "url": "https://averdex.com/current-jobs/",
-   "source": "averdex.com",
-   "from_site": true,
-   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-24"
-  },
-  {
    "id": "58416c5576a6",
    "type": "overseas",
    "title": "Delivery Driver & Rider",
@@ -2142,20 +2142,20 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "5cc371b2940b",
+   "id": "6c8a71c8edd6",
    "type": "overseas",
-   "title": "COUNTER CASHIER (FEMALE)",
+   "title": "Hospital-Based Caregivers",
    "agency": "2e0b782d07",
    "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
-   "country": "Qatar",
+   "country": "Saudi Arabia",
    "closes": null,
-   "pay": 64000,
-   "currency": "KSH",
+   "pay": 1500,
+   "currency": "SAR",
    "url": "https://averdex.com/current-jobs/",
    "source": "averdex.com",
    "from_site": true,
    "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-24"
+   "posted": "2026-12-30"
   },
   {
    "id": "24d6cba3472b",
@@ -2508,20 +2508,6 @@
    "embassy_country": "African Union",
    "closes": null,
    "url": "https://jobs.au.int/job/Financial-Review-and-Monitoring-Officer/3149-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "8a1c79d51fea",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Recruitment Assistant (HRM)",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Recruitment-Assistant-%28HRM%29/3141-en_US",
    "source": "jobs.au.int",
    "posted": "2026-12-25"
   },
