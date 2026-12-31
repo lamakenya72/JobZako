@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:55:09+00:00",
+ "updated": "2026-12-31T04:34:22+00:00",
  "agencies": [
   {
    "id": "903981b9d5",
@@ -4434,21 +4434,6 @@
    "jobs_checked": null
   },
   {
-   "id": "63b3cc516c",
-   "name": "ONE STOP CAREER AGENCY",
-   "licence": "PVT-LRUY669K",
-   "status": "valid",
-   "expires": "2026-12-30",
-   "email": "onestophrcareers@gmail.com",
-   "phone": null,
-   "office": null,
-   "service": null,
-   "website": null,
-   "socials": {},
-   "socials_checked": null,
-   "jobs_checked": null
-  },
-  {
    "id": "fd32094ce0",
    "name": "ONE STOP RECRUITMENT AGENCY LIMITED",
    "licence": "PVT-RXU2XY3Z",
@@ -5742,6 +5727,25 @@
    "socials": {},
    "socials_checked": null,
    "jobs_checked": null
+  },
+  {
+   "id": "6961c76678",
+   "name": "Tafari consulting international",
+   "licence": "CPR2011/55678",
+   "status": "valid",
+   "expires": "2027-12-30",
+   "email": "info@tafari.consulting",
+   "phone": null,
+   "office": null,
+   "service": null,
+   "website": "tafari.consulting",
+   "socials": {
+    "facebook": "https://www.facebook.com/betty.wababu",
+    "instagram": "https://www.instagram.com/tafariconsulting",
+    "x": "https://x.com/bnwababu"
+   },
+   "socials_checked": "2026-12-31",
+   "jobs_checked": "2026-12-31"
   },
   {
    "id": "ab6f42b880",
@@ -16410,6 +16414,21 @@
    "jobs_checked": null
   },
   {
+   "id": "63b3cc516c",
+   "name": "ONE STOP CAREER AGENCY",
+   "licence": "PVT-LRUY669K",
+   "status": "expired",
+   "expires": "2026-12-30",
+   "email": "onestophrcareers@gmail.com",
+   "phone": null,
+   "office": null,
+   "service": null,
+   "website": null,
+   "socials": {},
+   "socials_checked": null,
+   "jobs_checked": null
+  },
+  {
    "id": "f2ae17d216",
    "name": "OPULENCE HIRES LTD",
    "licence": "PVT-6LUK6JYX",
@@ -18758,7 +18777,7 @@
    "service": null,
    "website": "spa-limited.com",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -18778,7 +18797,7 @@
     "x": "https://x.com/spectrumltd3",
     "whatsapp": "https://wa.me/254700159614?text=Hello%20Spectrum%20Network%20International%2C%20I%20would%20like%20to%20ask%20about%20your%20services."
    },
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -18838,7 +18857,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "stafflinkglobalrecruitment.com",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -19003,7 +19022,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "sunset.co.ke",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -19112,25 +19131,6 @@
    "jobs_checked": null
   },
   {
-   "id": "6961c76678",
-   "name": "Tafari consulting international",
-   "licence": "CPR2011/55678",
-   "status": "expired",
-   "expires": "2026-11-02",
-   "email": "info@tafari.consulting",
-   "phone": null,
-   "office": null,
-   "service": null,
-   "website": "tafari.consulting",
-   "socials": {
-    "facebook": "https://www.facebook.com/betty.wababu",
-    "instagram": "https://www.instagram.com/tafariconsulting",
-    "x": "https://x.com/bnwababu"
-   },
-   "socials_checked": "2026-12-24",
-   "jobs_checked": null
-  },
-  {
    "id": "98d7bced45",
    "name": "TAGALMA AGENCY LIMITED",
    "licence": "PVT-PJUYXMR9",
@@ -19202,7 +19202,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "talamu.org",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -19277,7 +19277,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL LICENSE",
    "website": "tqa.co.ke",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -19412,7 +19412,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "tawheed.co.ke",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -19442,7 +19442,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "techglobe.co.ke",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -19457,7 +19457,7 @@
    "service": null,
    "website": "teejobsandtravel.co.ke",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -19732,7 +19732,7 @@
     "youtube": "https://www.youtube.com/@AWTSummit",
     "whatsapp": "https://wa.me/+254741510510"
    },
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -19762,7 +19762,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "transtalconsulting.com",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -19867,7 +19867,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "tufahakhdaragency.com",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -19882,7 +19882,7 @@
    "service": null,
    "website": "tusanoafrica.com",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -20107,7 +20107,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "gmil.com",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -20216,7 +20216,7 @@
     "x": "https://x.com/volmse",
     "linkedin": "https://www.linkedin.com/company/volt-management-services"
    },
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -20561,7 +20561,7 @@
    "service": "BOTH LOCAL & INTERNATIONAL RENEWAL LICENSE",
    "website": "yjoblink.co.ke",
    "socials": {},
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {
@@ -20668,7 +20668,7 @@
    "socials": {
     "linkedin": "https://www.linkedin.com/company/companydotai"
    },
-   "socials_checked": "2026-12-24",
+   "socials_checked": "2026-12-31",
    "jobs_checked": null
   },
   {

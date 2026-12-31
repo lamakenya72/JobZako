@@ -10,7 +10,7 @@
  },
  "Ministry of Education": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.education.go.ke x",
    "https://psb.education.go.ke x",
@@ -19,18 +19,17 @@
   ]
  },
  "The National Treasury": {
-  "pages": [],
-  "checked": "2026-12-28",
+  "pages": [
+   "https://treasury.go.ke/vacancy"
+  ],
+  "checked": "2026-12-31",
   "tried": [
-   "https://cpsb.treasury.go.ke x",
-   "https://psb.treasury.go.ke x",
-   "https://recruitment.treasury.go.ke x",
-   "https://careers.treasury.go.ke x"
+   "https://treasury.go.ke ok"
   ]
  },
  "Ministry of Interior and National Administration": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.interior.go.ke x",
    "https://psb.interior.go.ke x",
@@ -39,18 +38,17 @@
   ]
  },
  "Ministry of Agriculture and Livestock Development": {
-  "pages": [],
-  "checked": "2026-12-28",
+  "pages": [
+   "https://kilimo.go.ke/advertisements/"
+  ],
+  "checked": "2026-12-31",
   "tried": [
-   "https://cpsb.kilimo.go.ke x",
-   "https://psb.kilimo.go.ke x",
-   "https://recruitment.kilimo.go.ke x",
-   "https://careers.kilimo.go.ke x"
+   "https://kilimo.go.ke ok"
   ]
  },
  "Ministry of Roads and Transport": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.transport.go.ke x",
    "https://psb.transport.go.ke x",
@@ -60,7 +58,7 @@
  },
  "Ministry of Energy and Petroleum": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.energy.go.ke x",
    "https://psb.energy.go.ke x",
@@ -70,7 +68,7 @@
  },
  "Ministry of Water, Sanitation and Irrigation": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.water.go.ke x",
    "https://psb.water.go.ke x",
@@ -80,7 +78,7 @@
  },
  "Ministry of Lands, Public Works, Housing and Urban Development": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.lands.go.ke x",
    "https://psb.lands.go.ke x",
@@ -90,7 +88,7 @@
  },
  "Ministry of ICT and the Digital Economy": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.ict.go.ke x",
    "https://psb.ict.go.ke x",
@@ -100,7 +98,7 @@
  },
  "Ministry of Foreign and Diaspora Affairs": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.mfa.go.ke x",
    "https://psb.mfa.go.ke x",
@@ -110,7 +108,7 @@
  },
  "Ministry of Labour and Social Protection": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.labour.go.ke x",
    "https://psb.labour.go.ke x",
@@ -120,7 +118,7 @@
  },
  "Ministry of Defence": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.mod.go.ke x",
    "https://psb.mod.go.ke x",
@@ -130,7 +128,7 @@
  },
  "Ministry of Trade, Investments and Industry": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.trade.go.ke x",
    "https://psb.trade.go.ke x",
@@ -140,7 +138,7 @@
  },
  "Ministry of Tourism and Wildlife": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.tourism.go.ke x",
    "https://psb.tourism.go.ke x",
@@ -150,7 +148,7 @@
  },
  "Ministry of Environment, Climate Change and Forestry": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.environment.go.ke x",
    "https://psb.environment.go.ke x",
@@ -160,7 +158,7 @@
  },
  "Ministry of Mining, Blue Economy and Maritime Affairs": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.mining.go.ke x",
    "https://psb.mining.go.ke x",
@@ -170,7 +168,7 @@
  },
  "Ministry of Youth Affairs, Creative Economy and Sports": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.sports.go.ke x",
    "https://psb.sports.go.ke x",
@@ -180,7 +178,7 @@
  },
  "Ministry of Public Service": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.publicservice.go.ke x",
    "https://psb.publicservice.go.ke x",
@@ -190,7 +188,7 @@
  },
  "Ministry of Gender, Culture and Children Services": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.gender.go.ke x",
    "https://psb.gender.go.ke x",
@@ -200,7 +198,7 @@
  },
  "Ministry of Co-operatives and MSMEs": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.cooperatives.go.ke x",
    "https://psb.cooperatives.go.ke x",
@@ -210,7 +208,7 @@
  },
  "Office of the Attorney General": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.statelaw.go.ke x",
    "https://psb.statelaw.go.ke x",
@@ -220,7 +218,7 @@
  },
  "Judiciary of Kenya": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.judiciary.go.ke x",
    "https://psb.judiciary.go.ke x",
@@ -230,7 +228,7 @@
  },
  "Parliamentary Service Commission": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.parliament.go.ke x",
    "https://psb.parliament.go.ke x",
@@ -240,7 +238,7 @@
  },
  "Kenya Revenue Authority": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.kra.go.ke x",
    "https://psb.kra.go.ke x",
@@ -250,7 +248,7 @@
  },
  "Kenya Power": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.kplc.co.ke x",
    "https://psb.kplc.co.ke x",
@@ -260,7 +258,7 @@
  },
  "KenGen": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.kengen.co.ke x",
    "https://psb.kengen.co.ke x",
@@ -270,7 +268,7 @@
  },
  "Kenya Ports Authority": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.kpa.co.ke x",
    "https://psb.kpa.co.ke x",
@@ -280,7 +278,7 @@
  },
  "Kenya Pipeline Company": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.kpc.co.ke x",
    "https://psb.kpc.co.ke x",
@@ -290,7 +288,7 @@
  },
  "Kenya Railways": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.krc.co.ke x",
    "https://psb.krc.co.ke x",
@@ -300,7 +298,7 @@
  },
  "Kenya Airports Authority": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.kaa.go.ke x",
    "https://psb.kaa.go.ke x",
@@ -310,7 +308,7 @@
  },
  "Kenya Urban Roads Authority": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.kura.go.ke x",
    "https://psb.kura.go.ke x",
@@ -330,7 +328,7 @@
  },
  "Kenya Rural Roads Authority": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.kerra.go.ke x",
    "https://psb.kerra.go.ke x",
@@ -340,7 +338,7 @@
  },
  "Kenya Wildlife Service": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.kws.go.ke x",
    "https://psb.kws.go.ke x",
@@ -350,7 +348,7 @@
  },
  "Kenya Forest Service": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.kenyaforestservice.org x",
    "https://psb.kenyaforestservice.org x",
@@ -360,7 +358,7 @@
  },
  "Social Health Authority": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.sha.go.ke x",
    "https://psb.sha.go.ke x",
@@ -370,7 +368,7 @@
  },
  "NSSF": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.nssf.or.ke x",
    "https://psb.nssf.or.ke x",
@@ -380,7 +378,7 @@
  },
  "Kenya Bureau of Standards": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.kebs.org x",
    "https://psb.kebs.org x",
@@ -411,7 +409,7 @@
  },
  "Moi Teaching and Referral Hospital": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.mtrh.go.ke x",
    "https://psb.mtrh.go.ke x",
@@ -421,7 +419,7 @@
  },
  "Kenya Medical Supplies Authority": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.kemsa.co.ke 2 links, no jobs",
    "https://psb.kemsa.co.ke 2 links, no jobs",
@@ -431,7 +429,7 @@
  },
  "Kenya Electricity Transmission Company": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.ketraco.co.ke x",
    "https://psb.ketraco.co.ke x",
@@ -441,7 +439,7 @@
  },
  "Rural Electrification and Renewable Energy Corporation": {
   "pages": [],
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "tried": [
    "https://cpsb.rerec.co.ke x",
    "https://psb.rerec.co.ke x",

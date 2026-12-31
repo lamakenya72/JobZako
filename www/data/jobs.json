@@ -1,6 +1,71 @@
 {
- "updated": "2026-12-30T03:55:09+00:00",
+ "updated": "2026-12-31T04:34:22+00:00",
  "jobs": [
+  {
+   "id": "f641f849d92d",
+   "auto": true,
+   "sector": null,
+   "type": "county",
+   "title": "Induction of Newly Recruited ECDE Teachers.",
+   "org": "Marsabit County Government",
+   "county": "Marsabit",
+   "url": "https://www.marsabitcpsb.go.ke/news/induction-of-newly-recruited-ecde-teachers",
+   "source": "www.marsabitcpsb.go.ke",
+   "closes": null,
+   "posted": "2026-12-31"
+  },
+  {
+   "id": "6767f5db52e5",
+   "auto": true,
+   "sector": null,
+   "type": "national",
+   "title": "ToR - Project Coordinator",
+   "org": "The National Treasury",
+   "county": null,
+   "url": "https://treasury.go.ke/sites/default/files/Vacancies/PROJECT%20COORDINATOR%20HRMD%20REVIEWED%20TOR%20%202.pdf",
+   "source": "treasury.go.ke",
+   "closes": null,
+   "posted": "2026-12-31"
+  },
+  {
+   "id": "51dd5cc575f2",
+   "auto": true,
+   "sector": null,
+   "type": "national",
+   "title": "ToR for Young Professional Officer",
+   "org": "The National Treasury",
+   "county": null,
+   "url": "https://treasury.go.ke/sites/default/files/Vacancies/ToRs%20for%20GFYE%20Young%20Professional%20Officer_v2%282%29%20granted%20No%20objection_0.pdf",
+   "source": "treasury.go.ke",
+   "closes": null,
+   "posted": "2026-12-31"
+  },
+  {
+   "id": "6cf484542135",
+   "auto": true,
+   "sector": null,
+   "type": "national",
+   "title": "VETERINARY SURGEONS AND VETERINARY PARAPROFESSIONALS INTERNSHIP VACANCIES 2026",
+   "org": "Ministry of Agriculture and Livestock Development",
+   "county": null,
+   "url": "https://kilimo.go.ke/wp-content/uploads/2026/10/Advert-Vet_Paraprof-interns-2026.pdf",
+   "source": "kilimo.go.ke",
+   "closes": null,
+   "posted": "2026-12-31"
+  },
+  {
+   "id": "55fb25fcdd17",
+   "auto": true,
+   "sector": null,
+   "type": "national",
+   "title": "Advertisement of Vacancies at State Department for Livestock Development February 2026",
+   "org": "Ministry of Agriculture and Livestock Development",
+   "county": null,
+   "url": "https://kilimo.go.ke/wp-content/uploads/2026/02/ADVERTISEMENT-OF-VACANCIES-IN-THE-STATE-DEPARTMENT-FOR-LIVESTOCK-DEVELOPMENT.pdf",
+   "source": "kilimo.go.ke",
+   "closes": null,
+   "posted": "2026-12-31"
+  },
   {
    "id": "10935832315e",
    "auto": true,
@@ -324,45 +389,6 @@
    "url": "https://www.nyandarua.go.ke/wp-content/uploads/2026/12/Advertisement-Addendum.pdf",
    "source": "www.nyandarua.go.ke",
    "closes": "2027-01-13",
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "eb9ee96ac339",
-   "auto": true,
-   "sector": null,
-   "type": "county",
-   "title": "DRIVER [3]",
-   "org": "Trans Nzoia County Government",
-   "county": "Trans Nzoia",
-   "url": "https://cpsbtransnzoia.co.ke/jobDetails?id=TCPSB%2FEX%2F63%2F2026",
-   "source": "cpsbtransnzoia.co.ke",
-   "closes": "2026-12-30",
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "53239aab63db",
-   "auto": true,
-   "sector": null,
-   "type": "county",
-   "title": "CLERICAL OFFICER [2]",
-   "org": "Trans Nzoia County Government",
-   "county": "Trans Nzoia",
-   "url": "https://cpsbtransnzoia.co.ke/jobDetails?id=TCPSB%2FEX%2F62%2F2026",
-   "source": "cpsbtransnzoia.co.ke",
-   "closes": "2026-12-30",
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "9e2197d60e51",
-   "auto": true,
-   "sector": null,
-   "type": "county",
-   "title": "RECEPTION ASSISTANT [3]",
-   "org": "Trans Nzoia County Government",
-   "county": "Trans Nzoia",
-   "url": "https://cpsbtransnzoia.co.ke/jobDetails?id=TCPSB%2FEX%2F61%2F2026",
-   "source": "cpsbtransnzoia.co.ke",
-   "closes": "2026-12-30",
    "posted": "2026-12-25"
   },
   {
@@ -2456,20 +2482,6 @@
    "posted": "2026-12-28"
   },
   {
-   "id": "4e764097f240",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Security Patrol and Intervention Assistant (Africa CDC)",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Security-Patrol-and-Intervention-Assistant-%28Africa-CDC%29/3152-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
-  },
-  {
    "id": "bc4b5d48ca83",
    "type": "embassy",
    "cat": "embassy",
@@ -2494,6 +2506,20 @@
    "embassy_country": "African Union",
    "closes": null,
    "url": "https://jobs.au.int/job/Security-Control-Room-Operation-Assistant-%28Africa-CDC%29/3151-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "4e764097f240",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Security Patrol and Intervention Assistant (Africa CDC)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Security-Patrol-and-Intervention-Assistant-%28Africa-CDC%29/3152-en_US",
    "source": "jobs.au.int",
    "posted": "2026-12-25"
   },
