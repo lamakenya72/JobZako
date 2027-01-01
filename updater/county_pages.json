@@ -24,7 +24,7 @@
    "https://bungoma.go.ke/jobs/",
    "https://www.bungoma.go.ke/v-no-2-2026-secretary-ceo-bungoma-county-public-service-board-1-post/"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://bungoma.go.ke ok"
   ]
@@ -44,7 +44,7 @@
    "https://elgeyomarakwet.go.ke/vacancies/",
    "https://elgeyomarakwet.go.ke/vacancies/"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://elgeyomarakwet.go.ke ok"
   ]
@@ -140,16 +140,13 @@
   ]
  },
  "Kirinyaga": {
-  "pages": [
-   "https://cpsb.kirinyaga.go.ke/jobs/job-re-advertisement-medical-drivers/",
-   "https://cpsb.kirinyaga.go.ke/jobs/job-re-advertisement-32-financial-analyst-kida/"
-  ],
-  "checked": "2026-12-25",
+  "pages": [],
+  "checked": "2027-01-01",
   "tried": [
-   "https://kirinyaga.go.ke x",
-   "https://www.kirinyaga.go.ke x",
-   "http://kirinyaga.go.ke x",
-   "https://cpsb.kirinyaga.go.ke ok"
+   "https://cpsb.kirinyaga.go.ke 3 links, no jobs",
+   "https://psb.kirinyaga.go.ke x",
+   "https://recruitment.kirinyaga.go.ke x",
+   "https://careers.kirinyaga.go.ke x"
   ]
  },
  "Kisii": {
@@ -176,7 +173,7 @@
   "pages": [
    "https://kwale.go.ke/career/interview-schedule-for-administrative-officers-and-legal-officers/"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://psb.kwalecountygov.com 0 links, no jobs",
    "https://recruitment.kwalecountygov.com 0 links, no jobs",
@@ -199,7 +196,7 @@
    "https://lamu.go.ke/careers/",
    "https://lamu.go.ke/careers/"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://lamu.go.ke ok"
   ]
@@ -247,9 +244,9 @@
  "Meru": {
   "pages": [
    "https://meru.go.ke/jobs-vacancies/",
-   "https://meru.go.ke/jobs-vacancies/?tk=1798220667&res=vac"
+   "https://meru.go.ke/jobs-vacancies/?tk=1798775805&res=vac"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://meru.go.ke ok"
   ]
@@ -328,7 +325,7 @@
   "pages": [
    "https://www.nyandarua.go.ke/?page_id=9944"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://nyandarua.go.ke ok"
   ]
@@ -394,12 +391,13 @@
   ]
  },
  "Trans Nzoia": {
-  "pages": [
-   "https://cpsbtransnzoia.co.ke/"
-  ],
-  "checked": "2026-12-25",
+  "pages": [],
+  "checked": "2027-01-01",
   "tried": [
-   "https://transnzoia.go.ke ok"
+   "https://cpsb.transnzoia.go.ke x",
+   "https://psb.transnzoia.go.ke x",
+   "https://recruitment.transnzoia.go.ke x",
+   "https://careers.transnzoia.go.ke x"
   ]
  },
  "Turkana": {
@@ -427,7 +425,7 @@
    "https://vihiga.go.ke/careers",
    "https://vihiga.go.ke/careers"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://vihiga.go.ke ok"
   ]
@@ -444,7 +442,7 @@
  },
  "West Pokot": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.westpokot.go.ke x",
    "https://psb.westpokot.go.ke x",

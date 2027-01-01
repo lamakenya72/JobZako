@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T04:34:22+00:00",
+ "updated": "2027-01-01T04:21:29+00:00",
  "agencies": [
   {
    "id": "903981b9d5",
@@ -4462,6 +4462,21 @@
    "socials": {},
    "socials_checked": null,
    "jobs_checked": null
+  },
+  {
+   "id": "6e185aa5a1",
+   "name": "OTE-Alsherari International Agency LTD",
+   "licence": "PVT-XYUL8R3",
+   "status": "valid",
+   "expires": "2027-12-31",
+   "email": "info@otesherainternational.co.ke",
+   "phone": null,
+   "office": null,
+   "service": null,
+   "website": "otesherainternational.co.ke",
+   "socials": {},
+   "socials_checked": "2026-12-30",
+   "jobs_checked": "2027-01-01"
   },
   {
    "id": "fec54d9119",
@@ -16486,21 +16501,6 @@
    "website": null,
    "socials": {},
    "socials_checked": null,
-   "jobs_checked": null
-  },
-  {
-   "id": "6e185aa5a1",
-   "name": "OTE-Alsherari International Agency LTD",
-   "licence": "PVT-XYUL8R3",
-   "status": "expired",
-   "expires": "2026-08-24",
-   "email": "info@otesherainternational.co.ke",
-   "phone": null,
-   "office": null,
-   "service": null,
-   "website": "otesherainternational.co.ke",
-   "socials": {},
-   "socials_checked": "2026-12-30",
    "jobs_checked": null
   },
   {

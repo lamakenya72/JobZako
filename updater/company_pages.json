@@ -20,22 +20,23 @@
   ]
  },
  "Co-operative Bank": {
-  "pages": [
-   "https://www.co-opbank.co.ke/careers/"
-  ],
-  "checked": "2026-12-25",
+  "pages": [],
+  "checked": "2027-01-01",
   "tried": [
-   "https://co-opbank.co.ke ok"
+   "https://cpsb.co-opbank.co.ke x",
+   "https://psb.co-opbank.co.ke x",
+   "https://recruitment.co-opbank.co.ke x",
+   "https://careers.co-opbank.co.ke x"
   ]
  },
  "NCBA Bank": {
-  "pages": [
-   "https://ncbagroup.com/careers/",
-   "https://ncbagroup.com/careers"
-  ],
-  "checked": "2026-12-25",
+  "pages": [],
+  "checked": "2027-01-01",
   "tried": [
-   "https://ncbagroup.com ok"
+   "https://cpsb.ncbagroup.com x",
+   "https://psb.ncbagroup.com x",
+   "https://recruitment.ncbagroup.com x",
+   "https://careers.ncbagroup.com x"
   ]
  },
  "Absa Bank Kenya": {
@@ -109,21 +110,23 @@
   ]
  },
  "Jubilee Insurance": {
-  "pages": [
-   "https://jubileeinsurance.com/group/jubilee-insurance-careers/"
-  ],
-  "checked": "2026-12-25",
+  "pages": [],
+  "checked": "2027-01-01",
   "tried": [
-   "https://jubileeinsurance.com ok"
+   "https://cpsb.jubileeinsurance.com x",
+   "https://psb.jubileeinsurance.com x",
+   "https://recruitment.jubileeinsurance.com x",
+   "https://careers.jubileeinsurance.com 5 links, no jobs"
   ]
  },
  "Britam": {
-  "pages": [
-   "https://britam.com/careers"
-  ],
-  "checked": "2026-12-25",
+  "pages": [],
+  "checked": "2027-01-01",
   "tried": [
-   "https://britam.com ok"
+   "https://cpsb.britam.com x",
+   "https://psb.britam.com x",
+   "https://recruitment.britam.com x",
+   "https://careers.britam.com x"
   ]
  },
  "CIC Insurance": {
@@ -167,13 +170,13 @@
   ]
  },
  "Telkom Kenya": {
-  "pages": [
-   "https://telkom.co.ke/about-us/careers/",
-   "https://telkom.co.ke/about-us/careers/"
-  ],
-  "checked": "2026-12-25",
+  "pages": [],
+  "checked": "2027-01-01",
   "tried": [
-   "https://telkom.co.ke ok"
+   "https://cpsb.telkom.co.ke x",
+   "https://psb.telkom.co.ke x",
+   "https://recruitment.telkom.co.ke x",
+   "https://careers.telkom.co.ke x"
   ]
  },
  "EABL": {
@@ -287,12 +290,13 @@
   ]
  },
  "KTDA": {
-  "pages": [
-   "https://e-recruit.ktdateas.com/"
-  ],
-  "checked": "2026-12-25",
+  "pages": [],
+  "checked": "2027-01-01",
   "tried": [
-   "https://ktdateas.com ok"
+   "https://cpsb.ktdateas.com x",
+   "https://psb.ktdateas.com x",
+   "https://recruitment.ktdateas.com 4 links, no jobs",
+   "https://careers.ktdateas.com x"
   ]
  },
  "Menengai Oil": {
@@ -376,13 +380,13 @@
   ]
  },
  "Rubis Energy Kenya": {
-  "pages": [
-   "https://rubiskenya.com/about-us/?tab=careers",
-   "https://rubiskenya.com/about-us/?tab=careers"
-  ],
-  "checked": "2026-12-25",
+  "pages": [],
+  "checked": "2027-01-01",
   "tried": [
-   "https://rubiskenya.com ok"
+   "https://cpsb.rubiskenya.com x",
+   "https://psb.rubiskenya.com x",
+   "https://recruitment.rubiskenya.com x",
+   "https://careers.rubiskenya.com x"
   ]
  },
  "Naivas": {
@@ -476,26 +480,23 @@
   ]
  },
  "M.P. Shah Hospital": {
-  "pages": [
-   "https://recruitment.mpshahhosp.org/",
-   "https://recruitment.mpshahhosp.org/job-list.php"
-  ],
-  "checked": "2026-12-25",
+  "pages": [],
+  "checked": "2027-01-01",
   "tried": [
-   "http://mpshahhosp.org x",
    "https://cpsb.mpshahhosp.org x",
    "https://psb.mpshahhosp.org x",
-   "https://recruitment.mpshahhosp.org ok"
+   "https://recruitment.mpshahhosp.org 3 links, no jobs",
+   "https://careers.mpshahhosp.org x"
   ]
  },
  "Kenya Red Cross": {
-  "pages": [
-   "https://redcross.or.ke/careers/",
-   "https://redcross.or.ke/careers/"
-  ],
-  "checked": "2026-12-25",
+  "pages": [],
+  "checked": "2027-01-01",
   "tried": [
-   "https://redcross.or.ke ok"
+   "https://cpsb.redcross.or.ke x",
+   "https://psb.redcross.or.ke x",
+   "https://recruitment.redcross.or.ke x",
+   "https://careers.redcross.or.ke x"
   ]
  },
  "Nation Media Group": {

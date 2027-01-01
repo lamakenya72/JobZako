@@ -1,6 +1,19 @@
 {
- "updated": "2026-12-31T04:34:22+00:00",
+ "updated": "2027-01-01T04:21:29+00:00",
  "jobs": [
+  {
+   "id": "6b0f8096ec69",
+   "auto": true,
+   "sector": null,
+   "type": "state",
+   "title": "Job Description",
+   "org": "KEMRI",
+   "county": null,
+   "url": "https://www.kemri.go.ke/wp-content/uploads/2026/11/KEMRI-INTERNSHIP-ADVERTISEMENT-2026.pdf",
+   "source": "www.kemri.go.ke",
+   "closes": null,
+   "posted": "2027-01-01"
+  },
   {
    "id": "f641f849d92d",
    "auto": true,
@@ -2476,52 +2489,10 @@
    "county": "Nairobi",
    "location": "Nairobi",
    "embassy_country": "South Korea",
-   "closes": null,
+   "closes": "2027-01-01",
    "url": "https://overseas.mofa.go.kr/ke-en/brd/m_10538/list.do",
    "source": "overseas.mofa.go.kr",
    "posted": "2026-12-28"
-  },
-  {
-   "id": "bc4b5d48ca83",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Finance Officer - Certification (AfCFTA) 1",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Finance-Officer-Certification-%28AfCFTA%29-1/3144-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "6d74881c1c4f",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Security Control Room Operation Assistant (Africa CDC)",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Security-Control-Room-Operation-Assistant-%28Africa-CDC%29/3151-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
-  },
-  {
-   "id": "4e764097f240",
-   "type": "embassy",
-   "cat": "embassy",
-   "title": "Security Patrol and Intervention Assistant (Africa CDC)",
-   "org": "African Union",
-   "county": null,
-   "location": "See advert",
-   "embassy_country": "African Union",
-   "closes": null,
-   "url": "https://jobs.au.int/job/Security-Patrol-and-Intervention-Assistant-%28Africa-CDC%29/3152-en_US",
-   "source": "jobs.au.int",
-   "posted": "2026-12-25"
   },
   {
    "id": "540f9e1442f6",
@@ -2548,6 +2519,48 @@
    "embassy_country": "African Union",
    "closes": null,
    "url": "https://jobs.au.int/job/Human-Resources-Officer-%28Recruitment%29/3142-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "4e764097f240",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Security Patrol and Intervention Assistant (Africa CDC)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Security-Patrol-and-Intervention-Assistant-%28Africa-CDC%29/3152-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "bc4b5d48ca83",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Finance Officer - Certification (AfCFTA) 1",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Finance-Officer-Certification-%28AfCFTA%29-1/3144-en_US",
+   "source": "jobs.au.int",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "6d74881c1c4f",
+   "type": "embassy",
+   "cat": "embassy",
+   "title": "Security Control Room Operation Assistant (Africa CDC)",
+   "org": "African Union",
+   "county": null,
+   "location": "See advert",
+   "embassy_country": "African Union",
+   "closes": null,
+   "url": "https://jobs.au.int/job/Security-Control-Room-Operation-Assistant-%28Africa-CDC%29/3151-en_US",
    "source": "jobs.au.int",
    "posted": "2026-12-25"
   }

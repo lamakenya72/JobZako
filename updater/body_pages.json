@@ -3,7 +3,7 @@
   "pages": [
    "https://health.go.ke/vacancies-internships"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://health.go.ke ok"
   ]
@@ -321,7 +321,7 @@
    "https://kenha.co.ke/careers/",
    "https://kenha.co.ke/careers/"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://kenha.co.ke ok"
   ]
@@ -391,20 +391,20 @@
    "https://www.kemri.go.ke/careers",
    "https://www.kemri.go.ke/careers"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://kemri.go.ke x",
    "https://www.kemri.go.ke ok"
   ]
  },
  "Kenyatta National Hospital": {
-  "pages": [
-   "https://knh.or.ke/index.php/careers/",
-   "https://knh.or.ke/index.php/careers/"
-  ],
-  "checked": "2026-12-25",
+  "pages": [],
+  "checked": "2027-01-01",
   "tried": [
-   "https://knh.or.ke ok"
+   "https://cpsb.knh.or.ke x",
+   "https://psb.knh.or.ke x",
+   "https://recruitment.knh.or.ke x",
+   "https://careers.knh.or.ke x"
   ]
  },
  "Moi Teaching and Referral Hospital": {
@@ -449,7 +449,7 @@
  },
  "Kenya Power Generation EPRA": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.epra.go.ke x",
    "https://psb.epra.go.ke x",
@@ -459,7 +459,7 @@
  },
  "Central Bank of Kenya": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.centralbank.go.ke x",
    "https://psb.centralbank.go.ke x",
@@ -479,7 +479,7 @@
  },
  "Postal Corporation of Kenya": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.posta.co.ke x",
    "https://psb.posta.co.ke x",
@@ -489,7 +489,7 @@
  },
  "Communications Authority of Kenya": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.ca.go.ke x",
    "https://psb.ca.go.ke x",
@@ -499,7 +499,7 @@
  },
  "ICT Authority": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.icta.go.ke x",
    "https://psb.icta.go.ke x",
@@ -509,7 +509,7 @@
  },
  "NEMA": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.nema.go.ke x",
    "https://psb.nema.go.ke x",
@@ -519,7 +519,7 @@
  },
  "Kenya Literature Bureau": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.klb.co.ke x",
    "https://psb.klb.co.ke x",
@@ -531,14 +531,14 @@
   "pages": [
    "https://kicd.ac.ke/media-centre/careers/"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://kicd.ac.ke ok"
   ]
  },
  "KNEC": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.knec.ac.ke x",
    "https://psb.knec.ac.ke x",
@@ -548,7 +548,7 @@
  },
  "HELB": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.helb.co.ke x",
    "https://psb.helb.co.ke x",
@@ -558,7 +558,7 @@
  },
  "Kenya Tourism Board": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.ktb.go.ke x",
    "https://psb.ktb.go.ke x",
@@ -568,7 +568,7 @@
  },
  "Kenya Ferry Services": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.kenyaferry.co.ke 0 links, no jobs",
    "https://psb.kenyaferry.co.ke 0 links, no jobs",
@@ -578,7 +578,7 @@
  },
  "Kenya Maritime Authority": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.kma.go.ke x",
    "https://psb.kma.go.ke x",
@@ -588,7 +588,7 @@
  },
  "National Transport and Safety Authority": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.ntsa.go.ke x",
    "https://psb.ntsa.go.ke x",
@@ -598,7 +598,7 @@
  },
  "Kenya Civil Aviation Authority": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.kcaa.or.ke x",
    "https://psb.kcaa.or.ke x",
@@ -611,14 +611,14 @@
    "https://kdb.go.ke/careers/",
    "https://www.kdb.go.ke/careers/"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://kdb.go.ke ok"
   ]
  },
  "Agriculture and Food Authority": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.afa.go.ke x",
    "https://psb.afa.go.ke x",
@@ -628,7 +628,7 @@
  },
  "Kenya Seed Company": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.kenyaseed.co.ke x",
    "https://psb.kenyaseed.co.ke x",
@@ -638,7 +638,7 @@
  },
  "Kenya Water Towers Agency": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.kwta.go.ke x",
    "https://psb.kwta.go.ke x",
@@ -651,14 +651,14 @@
    "https://wra.go.ke/careers/",
    "https://wra.go.ke/careers/"
   ],
-  "checked": "2026-12-25",
+  "checked": "2027-01-01",
   "tried": [
    "https://wra.go.ke ok"
   ]
  },
  "National Housing Corporation": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.nhckenya.go.ke x",
    "https://psb.nhckenya.go.ke x",
@@ -668,7 +668,7 @@
  },
  "Kenya Defence Forces recruitment": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.mod.go.ke x",
    "https://psb.mod.go.ke x",
@@ -678,7 +678,7 @@
  },
  "National Police Service": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.nationalpolice.go.ke x",
    "https://psb.nationalpolice.go.ke x",
@@ -688,7 +688,7 @@
  },
  "Kenya Prisons Service": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.prisons.go.ke x",
    "https://psb.prisons.go.ke x",
@@ -698,7 +698,7 @@
  },
  "National Youth Service": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.nys.go.ke x",
    "https://psb.nys.go.ke x",
@@ -708,7 +708,7 @@
  },
  "Teachers Service Commission": {
   "pages": [],
-  "checked": "2026-12-29",
+  "checked": "2027-01-01",
   "tried": [
    "https://cpsb.tsc.go.ke x",
    "https://psb.tsc.go.ke x",

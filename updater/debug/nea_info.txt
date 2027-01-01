@@ -2,9 +2,9 @@ url: https://neaims.go.ke/#/home/agencies-info
 feeds: 3
 200 https://translate-pa.googleapis.com/v1/supportedLanguages?client=te&display_language=en-US&key=AIzaSyBWDj0QJvVIx8XOhRegXX5_SrRWxhT5Hs4 lists=[249, 249] keys=['language', 'name']
 200 https://api.neaims.go.ke/api/v1/notices/public lists=[] keys=
-200 https://api.neaims.go.ke/api/v1/agencies/public/list lists=[426] keys=['instId', 'instCode', 'instName', 'instStatus', 'instEmail', 'instWorkTel', 'instExpiryDate', 'instIcon', 'instRegNo', 'instLicenseType']
-200 https://api.neaims.go.ke/api/v1/agencies/public/list lists=[426] keys=['instId', 'instCode', 'instName', 'instStatus', 'instEmail', 'instWorkTel', 'instExpiryDate', 'instIcon', 'instRegNo', 'instLicenseType']
-200 https://api.neaims.go.ke/api/v1/agencies/public/list lists=[944] keys=['instId', 'instCode', 'instName', 'instStatus', 'instEmail', 'instWorkTel', 'instExpiryDate', 'instIcon', 'instRegNo', 'instLicenseType']
+200 https://api.neaims.go.ke/api/v1/agencies/public/list lists=[427] keys=['instId', 'instCode', 'instName', 'instStatus', 'instEmail', 'instWorkTel', 'instExpiryDate', 'instIcon', 'instRegNo', 'instLicenseType']
+200 https://api.neaims.go.ke/api/v1/agencies/public/list lists=[427] keys=['instId', 'instCode', 'instName', 'instStatus', 'instEmail', 'instWorkTel', 'instExpiryDate', 'instIcon', 'instRegNo', 'instLicenseType']
+200 https://api.neaims.go.ke/api/v1/agencies/public/list lists=[943] keys=['instId', 'instCode', 'instName', 'instStatus', 'instEmail', 'instWorkTel', 'instExpiryDate', 'instIcon', 'instRegNo', 'instLicenseType']
 
 PAGE TEXT:
 X
@@ -22,7 +22,7 @@ Verify Employment Agency
 Verified Employment Agencies have been screened by all relevant authorities
 Registered
 Invalid Licenses
-944 results
+943 results
 Agency Name	Reg Number	Type of Service	Email	Registration Status	Expiry Date
 
 Agency Name
