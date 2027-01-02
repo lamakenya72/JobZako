@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T04:21:29+00:00",
+ "updated": "2027-01-02T03:48:47+00:00",
  "jobs": [
   {
    "id": "6b0f8096ec69",
@@ -1125,38 +1125,6 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "4e426dea4859",
-   "type": "overseas",
-   "title": "Caregiver",
-   "agency": "2e0b782d07",
-   "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
-   "country": "Qatar",
-   "closes": null,
-   "pay": 1800,
-   "currency": "QAR",
-   "url": "https://averdex.com/current-jobs/",
-   "source": "averdex.com",
-   "from_site": true,
-   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-24"
-  },
-  {
-   "id": "d50529a37aba",
-   "type": "overseas",
-   "title": "Warehouse",
-   "agency": "2e0b782d07",
-   "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
-   "country": "Kuwait",
-   "closes": null,
-   "pay": null,
-   "currency": null,
-   "url": "https://averdex.com/current-jobs/",
-   "source": "averdex.com",
-   "from_site": true,
-   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-24"
-  },
-  {
    "id": "8bbcf156a57b",
    "type": "overseas",
    "title": "Care Giver",
@@ -1283,38 +1251,6 @@
    "from_site": true,
    "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
    "posted": "2026-12-24"
-  },
-  {
-   "id": "0892f4e93470",
-   "type": "overseas",
-   "title": "Light driver",
-   "agency": "2e0b782d07",
-   "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
-   "country": "Kuwait",
-   "closes": null,
-   "pay": 190,
-   "currency": "KWD",
-   "url": "https://averdex.com/current-jobs/",
-   "source": "averdex.com",
-   "from_site": true,
-   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-24"
-  },
-  {
-   "id": "f798d5b7a42e",
-   "type": "overseas",
-   "title": "Heavy driver",
-   "agency": "2e0b782d07",
-   "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
-   "country": "Kuwait",
-   "closes": null,
-   "pay": 230,
-   "currency": "KWD",
-   "url": "https://averdex.com/current-jobs/",
-   "source": "averdex.com",
-   "from_site": true,
-   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-30"
   },
   {
    "id": "da42684e4be7",
@@ -1589,22 +1525,6 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "2d870c670423",
-   "type": "overseas",
-   "title": "Male Bus Drivers",
-   "agency": "2e0b782d07",
-   "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
-   "country": "United Arab Emirates",
-   "closes": null,
-   "pay": 105000,
-   "currency": "AED",
-   "url": "https://averdex.com/current-jobs/",
-   "source": "averdex.com",
-   "from_site": true,
-   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-30"
-  },
-  {
    "id": "111ce60e0291",
    "type": "overseas",
    "title": "Warehouse Worker",
@@ -1779,22 +1699,6 @@
    "from_site": true,
    "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
    "posted": "2026-12-24"
-  },
-  {
-   "id": "6f5a20d769b3",
-   "type": "overseas",
-   "title": "Female Housemaids",
-   "agency": "2e0b782d07",
-   "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
-   "country": "Qatar",
-   "closes": null,
-   "pay": 1200,
-   "currency": "QAR",
-   "url": "https://averdex.com/current-jobs/",
-   "source": "averdex.com",
-   "from_site": true,
-   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-30"
   },
   {
    "id": "95c3e065861e",
@@ -2181,38 +2085,6 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "6c8a71c8edd6",
-   "type": "overseas",
-   "title": "Hospital-Based Caregivers",
-   "agency": "2e0b782d07",
-   "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
-   "country": "Saudi Arabia",
-   "closes": null,
-   "pay": 1500,
-   "currency": "SAR",
-   "url": "https://averdex.com/current-jobs/",
-   "source": "averdex.com",
-   "from_site": true,
-   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-30"
-  },
-  {
-   "id": "24d6cba3472b",
-   "type": "overseas",
-   "title": "General werehouse helpers",
-   "agency": "ec6417238c",
-   "org": "MAVENTY SOLUTIONS LIMITED",
-   "country": "United Arab Emirates",
-   "closes": "2026-12-30",
-   "pay": 327,
-   "currency": "USD",
-   "url": "https://maventysolutions.com/jobs",
-   "source": "maventysolutions.com",
-   "from_site": true,
-   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-24"
-  },
-  {
    "id": "787c836398a3",
    "type": "overseas",
    "title": "HEAVY TRUCK DRIVERS (MALE)",
@@ -2304,22 +2176,6 @@
    "currency": null,
    "url": "https://lithiumhart.co.ke/jobs.php",
    "source": "lithiumhart.co.ke",
-   "from_site": true,
-   "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
-   "posted": "2026-12-24"
-  },
-  {
-   "id": "16ad22971d41",
-   "type": "overseas",
-   "title": "LICENSED PRACTICAL NURSE (LPN)",
-   "agency": "2e0b782d07",
-   "org": "AVERDEX RECRUITMENT AGENCY LIMITED",
-   "country": "Qatar",
-   "closes": null,
-   "pay": 2500,
-   "currency": "QAR",
-   "url": "https://averdex.com/current-jobs/",
-   "source": "averdex.com",
    "from_site": true,
    "details": "Found on the agency's own website. Contact the agency to confirm the job is still open and what it costs you.",
    "posted": "2026-12-24"
@@ -2489,7 +2345,7 @@
    "county": "Nairobi",
    "location": "Nairobi",
    "embassy_country": "South Korea",
-   "closes": "2027-01-01",
+   "closes": null,
    "url": "https://overseas.mofa.go.kr/ke-en/brd/m_10538/list.do",
    "source": "overseas.mofa.go.kr",
    "posted": "2026-12-28"
